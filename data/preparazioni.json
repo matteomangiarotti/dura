@@ -23,7 +23,7 @@
       "gara": "Milano Marathon",
       "data": "2027-04-04",
       "distanza": "Maratona",
-      "piano": "data/preparazioni/milano-2027.ics",
+      "piano": "data/piano.ics",
       "dal": "2026-11-30",
       "obiettivo": { "tempo": "2h47", "passo": "3:59/km" }
     }
