@@ -57,6 +57,7 @@ button{font-family:inherit;color:inherit;}
 .sync-btn{justify-self:end;display:flex;align-items:center;gap:6px;max-width:100%;padding:6px 0;border:none;background:none;color:var(--brand);font-size:13px;font-weight:500;cursor:pointer;white-space:nowrap;min-width:0;}
 .sync-btn #s-txt{overflow:hidden;text-overflow:ellipsis;}
 .sync-btn:hover{opacity:.7;}
+.sync-btn.busy{opacity:.55;cursor:default;}
 .sdot{width:6px;height:6px;border-radius:50%;background:var(--text3);flex-shrink:0;}
 .sdot.syncing{background:var(--amber);animation:blink 1s infinite;}
 .sdot.ok{background:var(--green);}
@@ -286,6 +287,10 @@ body[data-page="lifestyle"] .page-title-only{display:block;}
 .maplibregl-cooperative-gesture-screen{font-family:var(--font);font-size:15px;background:rgba(0,0,0,.35);}
 .map-countries{margin-top:10px;font-size:12px;line-height:1.6;color:var(--text2);}
 .map-countries:empty{display:none;}
+.mc-btn{display:block;padding:2px 0;border:none;background:none;font:inherit;color:var(--brand);cursor:pointer;text-align:left;}
+.mc-btn span{color:var(--text2);}
+.mc-btn[aria-pressed="true"]{font-weight:600;}
+.mc-btn:hover{opacity:.7;}
 .heatmap-lock{background:var(--fill);border-radius:12px;padding:24px 0 16px;}
 .act-map-empty{width:100%;height:90px;border-radius:12px;background:var(--fill);display:flex;align-items:center;justify-content:center;color:var(--text2);font-size:13px;margin-bottom:16px;}
 .act-metrics-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:6px;}
@@ -876,7 +881,17 @@ function plannedKm(p){
   return 8;
 }
 
-const setStatus=(st,msg)=>{document.getElementById('sdot').className='sdot '+st;document.getElementById('s-txt').textContent=msg;};
+// Pulsante minimal: la scritta resta "Aggiorna", lo stato lo dice il pallino
+// (lampeggia mentre scarica). Il dettaglio va solo nel tooltip/lettore schermo.
+let _stTimer=null;
+const setStatus=(st,msg,label)=>{
+  const btn=document.querySelector('.sync-btn'),txt=document.getElementById('s-txt');
+  document.getElementById('sdot').className='sdot '+st;
+  btn.title=msg;btn.setAttribute('aria-label',msg);btn.classList.toggle('busy',st==='syncing');
+  clearTimeout(_stTimer);
+  txt.textContent=label||(st==='err'?'Riprova':'Aggiorna');
+  if(label)_stTimer=setTimeout(()=>{txt.textContent='Aggiorna';},4000);
+};
 
 // ── BUILD DASHBOARD ───────────────────────────────────────────────────────────
 function buildDashboard(activities){
@@ -1521,7 +1536,7 @@ async function scaricaGarmin(){
     await sync();
     if(unlocked)await restorePrivateUnlock();
     const nuove=ALL_ACTIVITIES.length-corseprima;
-    setStatus('ok',nuove>0?(nuove===1?'1 corsa nuova':nuove+' corse nuove'):'Nessuna corsa nuova');
+    setStatus('ok',nuove>0?(nuove===1?'1 corsa nuova':nuove+' corse nuove'):'Nessuna corsa nuova',nuove>0?'+'+nuove:'');
   }catch(e){
     console.error('Scarica da Garmin:',e);
     setStatus('err',e.message);
@@ -1763,9 +1778,12 @@ const MAP_LOCALE={
   'CooperativeGesturesHandler.MobileHelpText':'Usa due dita per muovere la mappa',
   'NavigationControl.ZoomIn':'Ingrandisci','NavigationControl.ZoomOut':'Riduci',
 };
+// Su telefono la mappa si sposta con un dito (e si ingrandisce con due);
+// col mouse resta Ctrl/⌘ + rotella, cosi' la rotella fa scorrere la pagina.
+const TOUCH=matchMedia('(pointer:coarse)').matches;
 async function makeMap(container,opts={}){
   const map=new maplibregl.Map({container,style:await mapStyle(),attributionControl:{compact:true},
-    cooperativeGestures:true,dragRotate:false,pitchWithRotate:false,touchPitch:false,maxZoom:18,locale:MAP_LOCALE,...opts});
+    cooperativeGestures:!TOUCH,dragRotate:false,pitchWithRotate:false,touchPitch:false,maxZoom:18,locale:MAP_LOCALE,...opts});
   map.touchZoomRotate.disableRotation();
   map.keyboard.disableRotation();
   // crediti chiusi dietro la (i): si aprono toccandola
@@ -1876,13 +1894,32 @@ function countryOf(pt,countries){
   })));
   return best;
 }
+// Toccando un paese la mappa vola a inquadrarlo tutto. Per i paesi con
+// territori lontani (Francia, Paesi Bassi...) conta il poligono piu' grande,
+// allargato alle corse fatte li', cosi' non si finisce a vedere mezzo mondo.
+let _countryView={};
+function ringArea(r){let a=0;for(let i=0,j=r.length-1;i<r.length;j=i++)a+=(r[j][0]+r[i][0])*(r[j][1]-r[i][1]);return Math.abs(a/2);}
+function countryBounds(c,starts){
+  const main=c.polys.slice().sort((a,b)=>ringArea(b[0])-ringArea(a[0]))[0][0];
+  return boundsOf(main.concat(starts));
+}
+function flyToCountry(name){
+  const v=_countryView[name];if(!_heatMap||!v)return;
+  _heatMap.fitBounds(v,{padding:24,duration:900,maxZoom:12});
+  document.querySelectorAll('#heatmap-countries .mc-btn').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===name));
+}
 async function renderCountries(runs){
   const countries=await worldCountries();
   const by={};
-  runs.forEach(r=>{const c=countryOf(r.coords[0],countries);if(c)by[c.name]=(by[c.name]||0)+1;});
-  const list=Object.entries(by).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0],'it'));
+  runs.forEach(r=>{
+    const c=countryOf(r.coords[0],countries);if(!c)return;
+    const o=by[c.name]||(by[c.name]={c,n:0,starts:[]});o.n++;o.starts.push(r.coords[0]);
+  });
+  const list=Object.entries(by).sort((a,b)=>b[1].n-a[1].n||a[0].localeCompare(b[0],'it'));
   if(!_heatMap||!list.length)return;
-  document.getElementById('heatmap-countries').innerHTML=`<div>${runs.length} corse con GPS</div>`+list.map(([n,k])=>`<div>${n} ${k}</div>`).join('');
+  _countryView={};list.forEach(([n,o])=>{_countryView[n]=countryBounds(o.c,o.starts);});
+  document.getElementById('heatmap-countries').innerHTML=`<div>${runs.length} corse con GPS</div>`+list.map(([n,o])=>
+    `<button class="mc-btn" data-c="${escGear(n)}" aria-pressed="false" onclick="flyToCountry(this.dataset.c)">${escGear(n)} <span>${o.n}</span></button>`).join('');
 }
 
 function fmtHMS(totSec){

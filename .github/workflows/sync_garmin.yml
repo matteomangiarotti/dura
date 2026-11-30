@@ -1,18 +1,46 @@
 name: Scarica dati Garmin
 
-# Parte dal pulsante "Scarica da Garmin" della dashboard (o a mano da GitHub).
-# E' l'unico download automatico: scarica, cifra GPS e salute, pubblica.
+# Parte ogni mattina alle 8 (ora italiana), dal pulsante "Aggiorna" della
+# dashboard o a mano da GitHub: scarica, cifra GPS e salute, pubblica.
 # (scripts/scarica_garmin.py si puo' sempre lanciare anche a mano dal PC.) Il repo e' pubblico, quindi anche questi log: lo script stampa
 # solo avvisi ed errori, mai i dati delle corse.
 on:
   workflow_dispatch:
+  # GitHub ragiona in UTC: le 8 italiane sono le 7 UTC d'inverno e le 6 UTC
+  # d'estate. Partono entrambi, il job "orario" lascia passare solo quello giusto.
+  schedule:
+    - cron: '0 6 * * *'
+    - cron: '0 7 * * *'
 
 concurrency:
   group: garmin-sync
   cancel-in-progress: false
 
 jobs:
+  orario:
+    runs-on: ubuntu-latest
+    outputs:
+      vai: ${{ steps.check.outputs.vai }}
+    steps:
+      - id: check
+        env:
+          EVENTO: ${{ github.event_name }}
+          CRON: ${{ github.event.schedule }}
+        run: |
+          # Anche se GitHub parte in ritardo conta quale orario e' scattato,
+          # non l'ora in cui gira: +0200 = ora legale, +0100 = ora solare.
+          OFF=$(TZ=Europe/Rome date +%z)
+          if [ "$EVENTO" != "schedule" ] \
+             || { [ "$OFF" = "+0200" ] && [ "$CRON" = "0 6 * * *" ]; } \
+             || { [ "$OFF" = "+0100" ] && [ "$CRON" = "0 7 * * *" ]; }; then
+            echo "vai=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "vai=false" >> "$GITHUB_OUTPUT"
+          fi
+
   sync:
+    needs: orario
+    if: needs.orario.outputs.vai == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
