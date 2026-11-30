@@ -678,7 +678,7 @@ function planHtml(p,isRace){
   if(p.hrPctMin&&p.hrPctMax)fcTxt=`${Math.round(fc*p.hrPctMin)}–${Math.round(fc*p.hrPctMax)} bpm`;
   else if(p.hrMin&&p.hrMax)fcTxt=`${p.hrMin}–${p.hrMax} bpm`;
   const gel=GEL_MAP[p.date]&&GEL_MAP[p.date].count>0?GEL_MAP[p.date].note:'';
-  const kv=[ritmo&&ritmo!=='—'?['Passo',ritmo]:null,fcTxt?['FC',fcTxt]:null].filter(Boolean);
+  const kv=[ritmo&&ritmo!=='—'?['Passo',ritmo]:null,fcTxt?['FC',fcTxt]:null,p.durata?['Durata',p.durata]:null].filter(Boolean);
   const steps=planSteps(p,ritmo);
   const type=isRace?'race':p.type;
   const tl=isRace?'Gara':TL[p.type];
@@ -740,6 +740,7 @@ function parseICS(text){
     const dettaglio=getField(descRaw,'Dettaglio');
     const fcRaw=getField(descRaw,'FC');
     const gelRaw=getField(descRaw,'Gel');
+    const durata=getField(descRaw,'Durata');
     let type='easy';
     if(/riposo/i.test(summary))type='rest';
     else if(/recovery|recupero/i.test(tipo))type='recovery';
@@ -760,7 +761,7 @@ function parseICS(text){
     if(dettaglio)desc+=(desc?' ':'')+dettaglio;
     const ritmoStr=ritmo?'Ritmo: '+ritmo+'.':'';
     const dettaglioStr=dettaglio||'';
-    const event={date:dateStr,summary,desc,ritmo:ritmoStr,dettaglio:dettaglioStr,fcDesc:fcRaw?'FC: '+fcRaw:'',type,hrMin,hrMax,hrPctMin,hrPctMax};
+    const event={date:dateStr,summary,desc,ritmo:ritmoStr,dettaglio:dettaglioStr,fcDesc:fcRaw?'FC: '+fcRaw:'',durata,type,hrMin,hrMax,hrPctMin,hrPctMax};
     if(type==='lungo'&&gelRaw){event._gelNote=gelRaw;event._gelCount=parseInt(gelRaw)||0;}
     events.push(event);
   }
