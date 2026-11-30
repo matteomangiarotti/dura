@@ -1,0 +1,473 @@
+BEGIN:VCALENDAR
+PRODID:-//Dura//Bozza preparazione//IT
+VERSION:2.0
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Milano Marathon 2027 (bozza)
+X-WR-TIMEZONE:Europe/Rome
+BEGIN:VEVENT
+DTSTART:20261130T070000Z
+DTEND:20261130T080000Z
+DTSTAMP:20261130T121315Z
+UID:2026-11-30-riposo@dura
+DESCRIPTION:Tipo: Riposo\nRitmo: —\nDettaglio: Totale settimana indicativ
+ o: 22 km. Recupero post maratona. Niente ritmo: si riassorbono i 42 km.\nF
+ C: Nessun target\; eventuale mobilità/camminata in Z1 (65.2-74.2% Fmax).\
+ nGel: 0
+STATUS:CONFIRMED
+SUMMARY:Riposo
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20261201T070000Z
+DTEND:20261201T080000Z
+DTSTAMP:20261130T121315Z
+UID:2026-12-01-riposo-o-camminata-30@dura
+DESCRIPTION:Tipo: Riposo\nRitmo: —\nDettaglio: Camminata facoltativa 30'.
+  Nessuna corsa.\nFC: Nessun target\; eventuale mobilità/camminata in Z1 (
+ 65.2-74.2% Fmax).\nGel: 0
+STATUS:CONFIRMED
+SUMMARY:Riposo o camminata 30'
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20261202T070000Z
+DTEND:20261202T073000Z
+DTSTAMP:20261130T121315Z
+UID:2026-12-02-recovery-30@dura
+DESCRIPTION:Tipo: Recovery\nRitmo: 5:30–5:50/km\nDettaglio: Prima corsa d
+ opo Firenze. Se senti dolore localizzato fermati e cammina.\nFC: Z1 (65.2-
+ 74.2% Fmax)\, recupero vero.\nGel: 0\n\nNota Strava:\n30' @ 5:30-5:50/km
+STATUS:CONFIRMED
+SUMMARY:Recovery 30'
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20261203T070000Z
+DTEND:20261203T080000Z
+DTSTAMP:20261130T121315Z
+UID:2026-12-03-riposo-mobilità@dura
+DESCRIPTION:Tipo: Riposo\nRitmo: —\nDettaglio: Mobilità 15-20'. Anche\, 
+ polpacci\, caviglie.\nFC: Nessun target\; eventuale mobilità/camminata in
+  Z1 (65.2-74.2% Fmax).\nGel: 0
+STATUS:CONFIRMED
+SUMMARY:Riposo + mobilità
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20261204T070000Z
+DTEND:20261204T074000Z
+DTSTAMP:20261130T121315Z
+UID:2026-12-04-corsa-facile-40@dura
+DESCRIPTION:Tipo: Facile\nRitmo: 5:20–5:40/km\nDettaglio: Corsa facile co
+ ntinua.\nFC: Corsa in Z1-Z2 bassa (65.2-78.3% Fmax).\nGel: 0\n\nNota Strav
+ a:\n40' @ 5:20-5:40/km
+STATUS:CONFIRMED
+SUMMARY:Corsa facile 40'
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20261205T070000Z
+DTEND:20261205T081500Z
+DTSTAMP:20261130T121315Z
+UID:2026-12-05-riposo-forza-leggera@dura
+DESCRIPTION:Tipo: Riposo\nRitmo: —\nDettaglio: Forza 25': squat a corpo l
+ ibero\, affondi\, polpacci\, ponte glutei\, core. Carichi leggeri.\nFC: Ne
+ ssun target.\nGel: 0
+STATUS:CONFIRMED
+SUMMARY:Riposo + forza leggera
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20261206T070000Z
+DTEND:20261206T075000Z
+DTSTAMP:20261130T121315Z
+UID:2026-12-06-corsa-facile-50-allunghi@dura
+DESCRIPTION:Tipo: Facile\nRitmo: 5:15–5:35/km\nDettaglio: Corsa facile co
+ ntinua. Poi 4 allunghi da 15" sciolti.\nFC: Corsa in Z1-Z2 bassa (65.2-78.
+ 3% Fmax)\; allunghi sciolti\, non guidati dalla FC.\nGel: 0\n\nNota Strava
+ :\n50' @ 5:15-5:35/km\n4 allunghi
+STATUS:CONFIRMED
+SUMMARY:Corsa facile 50' + allunghi
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20261207T070000Z
+DTEND:20261207T080000Z
+DTSTAMP:20261130T121315Z
+UID:2026-12-07-riposo@dura
+DESCRIPTION:Tipo: Riposo\nRitmo: —\nDettaglio: Totale settimana indicativ
+ o: 52 km. Ripresa. Torna la frequenza delle uscite\, primi stimoli veloci 
+ brevi.\nFC: Nessun target\; eventuale mobilità/camminata in Z1 (65.2-74.2
+ % Fmax).\nGel: 0
+STATUS:CONFIRMED
+SUMMARY:Riposo
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20261208T070000Z
+DTEND:20261208T075000Z
+DTSTAMP:20261130T121315Z
+UID:2026-12-08-corsa-facile-9-km-allunghi@dura
+DESCRIPTION:Tipo: Facile\nRitmo: 5:05–5:25/km\nDettaglio: Corsa facile co
+ ntinua. Poi 6 allunghi da 20".\nFC: Corsa in Z1-Z2 bassa (65.2-78.3% Fmax)
+ \; allunghi sciolti\, non guidati dalla FC.\nGel: 0\n\nNota Strava:\n9km @
+  5:05-5:25/km\n6 allunghi
+STATUS:CONFIRMED
+SUMMARY:Corsa facile 9 km + allunghi
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20261209T070000Z
+DTEND:20261209T082000Z
+DTSTAMP:20261130T121315Z
+UID:2026-12-09-corsa-facile-10-km-forza@dura
+DESCRIPTION:Tipo: Facile\nRitmo: 5:05–5:25/km\nDettaglio: Corsa facile co
+ ntinua. Poi forza 30': squat\, affondi\, stacchi rumeni\, polpacci\, core.
+ \nFC: Corsa in Z1-Z2 bassa (65.2-78.3% Fmax).\nGel: 0\n\nNota Strava:\n10k
+ m @ 5:05-5:25/km\nforza 30'
+STATUS:CONFIRMED
+SUMMARY:Corsa facile 10 km + forza
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20261210T070000Z
+DTEND:20261210T074500Z
+DTSTAMP:20261130T121315Z
+UID:2026-12-10-recovery-8-km@dura
+DESCRIPTION:Tipo: Recovery\nRitmo: 5:20–5:40/km\nDettaglio: Recupero vero
+ .\nFC: Z1 (65.2-74.2% Fmax)\, recupero vero.\nGel: 0\n\nNota Strava:\n8km 
+ @ 5:20-5:40/km
+STATUS:CONFIRMED
+SUMMARY:Recovery 8 km
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20261211T070000Z
+DTEND:20261211T080000Z
+DTSTAMP:20261130T121315Z
+UID:2026-12-11-riposo-mobilità@dura
+DESCRIPTION:Tipo: Riposo\nRitmo: —\nDettaglio: Mobilità 15-20'.\nFC: Nes
+ sun target\; eventuale mobilità/camminata in Z1 (65.2-74.2% Fmax).\nGel: 
+ 0
+STATUS:CONFIRMED
+SUMMARY:Riposo + mobilità
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20261212T070000Z
+DTEND:20261212T075500Z
+DTSTAMP:20261130T121315Z
+UID:2026-12-12-corsa-facile-9-km-sprint-in-salita@dura
+DESCRIPTION:Tipo: Facile\nRitmo: 5:05–5:25/km\nDettaglio: Corsa facile. A
+ lla fine 6 sprint in salita da 10" (pendenza 6-8%). Recupero camminando in
+  discesa.\nFC: Corsa in Z1-Z2 bassa (65.2-78.3% Fmax)\; sprint non guidati
+  dalla FC.\nGel: 0\n\nNota Strava:\n9km @ 5:05-5:25/km\n6 sprint salita 10
+ "
+STATUS:CONFIRMED
+SUMMARY:Corsa facile 9 km + sprint in salita
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20261213T070000Z
+DTEND:20261213T082500Z
+DTSTAMP:20261130T121315Z
+UID:2026-12-13-lungo-facile-16-km@dura
+DESCRIPTION:Tipo: Lungo\nRitmo: 5:05–5:25/km\nDettaglio: Lungo facile con
+ tinuo.\nFC: Z2 controllata (74.2-80.8% Fmax)\; se sei stanco resta in Z1-Z
+ 2 bassa (65.2-78.3% Fmax).\nGel: 1 - 60'. Sempre con acqua.\n\nNota Strava
+ :\n16km @ 5:05-5:25/km
+STATUS:CONFIRMED
+SUMMARY:Lungo facile 16 km
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20261214T070000Z
+DTEND:20261214T080000Z
+DTSTAMP:20261130T121315Z
+UID:2026-12-14-riposo@dura
+DESCRIPTION:Tipo: Riposo\nRitmo: —\nDettaglio: Totale settimana indicativ
+ o: 63 km. Base. Primo fartlek veloce martedì\, salite giovedì.\nFC: Ness
+ un target\; eventuale mobilità/camminata in Z1 (65.2-74.2% Fmax).\nGel: 0
+STATUS:CONFIRMED
+SUMMARY:Riposo
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20261215T070000Z
+DTEND:20261215T075000Z
+DTSTAMP:20261130T121315Z
+UID:2026-12-15-fartlek-12-x-1-1@dura
+DESCRIPTION:Tipo: Qualità\nRitmo: 3:30–3:40/km\nDettaglio: 2 km risc. 12
+  x (1' a 3:30–3:40/km + 1' a 5:00–5:15/km). 2 km defat.\nFC: tratti fa
+ cili Z1-Z2 (65.2-80.8% Fmax)\; tratti veloci Z4-Z5 (87.9-100.0% Fmax) a se
+ nsazione\, la FC può arrivare in ritardo.\nStruttura: WU2km 12x1' REC1 CD
+ 2km\nGel: 0\n\nNota Strava:\n2km wu\n12x1' @ 3:30-3:40/km\n2km cd
+STATUS:CONFIRMED
+SUMMARY:Fartlek 12 x 1' / 1'
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20261216T070000Z
+DTEND:20261216T081500Z
+DTSTAMP:20261130T121315Z
+UID:2026-12-16-corsa-facile-10-km-forza@dura
+DESCRIPTION:Tipo: Facile\nRitmo: 5:00–5:20/km\nDettaglio: Corsa facile co
+ ntinua. Poi forza 30'.\nFC: Corsa in Z1-Z2 bassa (65.2-78.3% Fmax).\nGel: 
+ 0\n\nNota Strava:\n10km @ 5:00-5:20/km\nforza 30'
+STATUS:CONFIRMED
+SUMMARY:Corsa facile 10 km + forza
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20261217T070000Z
+DTEND:20261217T075000Z
+DTSTAMP:20261130T121315Z
+UID:2026-12-17-salite-8-x-45@dura
+DESCRIPTION:Tipo: Qualità\nRitmo: forte\, sui 3:20–3:30/km di sforzo\nDe
+ ttaglio: 3 km risc. 8 salite da 45" (pendenza 5-7%)\, spinta di braccia e 
+ ginocchia alte. Recupero jog in discesa. 2 km defat.\nFC: risc/defat Z1-Z2
+  (65.2-80.8% Fmax)\; salite Z4-Z5 (87.9-100.0% Fmax) a sensazione.\nStrutt
+ ura: WU3km 8x45" RECjog CD2km\nGel: 0\n\nNota Strava:\n3km wu\n8x45" salit
+ a\n2km cd
+STATUS:CONFIRMED
+SUMMARY:Salite 8 x 45"
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20261218T070000Z
+DTEND:20261218T074000Z
+DTSTAMP:20261130T121315Z
+UID:2026-12-18-recovery-7-km@dura
+DESCRIPTION:Tipo: Recovery\nRitmo: 5:20–5:40/km\nDettaglio: Recupero vero
+ .\nFC: Z1 (65.2-74.2% Fmax)\, recupero vero.\nGel: 0\n\nNota Strava:\n7km 
+ @ 5:20-5:40/km
+STATUS:CONFIRMED
+SUMMARY:Recovery 7 km
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20261219T070000Z
+DTEND:20261219T074500Z
+DTSTAMP:20261130T121315Z
+UID:2026-12-19-corsa-facile-7-km-allunghi@dura
+DESCRIPTION:Tipo: Facile\nRitmo: 5:00–5:20/km\nDettaglio: Corsa facile co
+ ntinua. Poi 6 allunghi.\nFC: Corsa in Z1-Z2 bassa (65.2-78.3% Fmax)\; allu
+ nghi sciolti\, non guidati dalla FC.\nGel: 0\n\nNota Strava:\n7km @ 5:00-5
+ :20/km\n6 allunghi
+STATUS:CONFIRMED
+SUMMARY:Corsa facile 7 km + allunghi
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20261220T070000Z
+DTEND:20261220T084500Z
+DTSTAMP:20261130T121315Z
+UID:2026-12-20-lungo-facile-20-km@dura
+DESCRIPTION:Tipo: Lungo\nRitmo: 5:00–5:20/km\nDettaglio: Lungo facile con
+ tinuo. Ultimi 2 km a 4:40–4:45/km se le gambe ci sono.\nFC: Z2 controlla
+ ta (74.2-80.8% Fmax)\; se sei stanco resta in Z1-Z2 bassa (65.2-78.3% Fmax
+ ).\nGel: 1 - 60'. Sempre con acqua.\n\nNota Strava:\n18km @ 5:00-5:20/km\n
+ 2km @ 4:40-4:45/km
+STATUS:CONFIRMED
+SUMMARY:Lungo facile 20 km
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20261221T070000Z
+DTEND:20261221T080000Z
+DTSTAMP:20261130T121315Z
+UID:2026-12-21-riposo@dura
+DESCRIPTION:Tipo: Riposo\nRitmo: —\nDettaglio: Totale settimana indicativ
+ o: 70 km. Settimana di Natale. 400 veloci martedì\, medio progressivo gio
+ vedì.\nFC: Nessun target\; eventuale mobilità/camminata in Z1 (65.2-74.2
+ % Fmax).\nGel: 0
+STATUS:CONFIRMED
+SUMMARY:Riposo
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20261222T070000Z
+DTEND:20261222T075500Z
+DTSTAMP:20261130T121315Z
+UID:2026-12-22-10-x-400-m@dura
+DESCRIPTION:Tipo: Qualità\nRitmo: 3:15–3:20/km\nDettaglio: 3 km risc + 4
+  allunghi. 10 x 400 m a 3:15–3:20/km (78-80")\, recupero 200 m jog. 2\,5
+  km defat.\nFC: risc/defat Z1-Z2 (65.2-80.8% Fmax)\; ripetute Z5 (93.9-100
+ .0% Fmax) a sensazione\, non inseguire la FC.\nStruttura: WU3km 10x400m RE
+ C200m CD2.5km\nGel: 0\n\nNota Strava:\n3km wu\n10x400m @ 3:15-3:20/km\n2.5
+ km cd
+STATUS:CONFIRMED
+SUMMARY:10 x 400 m
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20261223T070000Z
+DTEND:20261223T081500Z
+DTSTAMP:20261130T121315Z
+UID:2026-12-23-corsa-facile-10-km-forza@dura
+DESCRIPTION:Tipo: Facile\nRitmo: 5:00–5:20/km\nDettaglio: Corsa facile co
+ ntinua. Poi forza 30'.\nFC: Corsa in Z1-Z2 bassa (65.2-78.3% Fmax).\nGel: 
+ 0\n\nNota Strava:\n10km @ 5:00-5:20/km\nforza 30'
+STATUS:CONFIRMED
+SUMMARY:Corsa facile 10 km + forza
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20261224T070000Z
+DTEND:20261224T080000Z
+DTSTAMP:20261130T121315Z
+UID:2026-12-24-medio-progressivo-12-km@dura
+DESCRIPTION:Tipo: Qualità\nRitmo: 4:55 → 4:20/km\nDettaglio: 2 km a 4:55
+ /km. Poi ogni 2 km 6-7" più veloce. Ultimi 2 km a 4:20–4:25/km.\nFC: da
+  Z2 (74.2-80.8% Fmax) a Z3 alta (84.8-87.9% Fmax).\nStruttura: WU0 6x2km p
+ rogressivo CD0\nGel: 0\n\nNota Strava:\n12km progressivo 4:55 -> 4:20/km
+STATUS:CONFIRMED
+SUMMARY:Medio progressivo 12 km
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20261225T070000Z
+DTEND:20261225T074000Z
+DTSTAMP:20261130T121315Z
+UID:2026-12-25-recovery-7-km-natale@dura
+DESCRIPTION:Tipo: Recovery\nRitmo: 5:20–5:40/km\nDettaglio: Recupero vero
+ . Se è una giornata piena\, salta senza problemi.\nFC: Z1 (65.2-74.2% Fma
+ x)\, recupero vero.\nGel: 0\n\nNota Strava:\n7km @ 5:20-5:40/km
+STATUS:CONFIRMED
+SUMMARY:Recovery 7 km (Natale)
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20261226T070000Z
+DTEND:20261226T075000Z
+DTSTAMP:20261130T121315Z
+UID:2026-12-26-corsa-facile-8-km-sprint-in-salita@dura
+DESCRIPTION:Tipo: Facile\nRitmo: 5:00–5:20/km\nDettaglio: Corsa facile. A
+ lla fine 8 sprint in salita da 10". Recupero camminando in discesa.\nFC: C
+ orsa in Z1-Z2 bassa (65.2-78.3% Fmax)\; sprint non guidati dalla FC.\nGel:
+  0\n\nNota Strava:\n8km @ 5:00-5:20/km\n8 sprint salita 10"
+STATUS:CONFIRMED
+SUMMARY:Corsa facile 8 km + sprint in salita
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20261227T070000Z
+DTEND:20261227T085000Z
+DTSTAMP:20261130T121315Z
+UID:2026-12-27-lungo-progressivo-22-km@dura
+DESCRIPTION:Tipo: Lungo\nRitmo: facile 5:00–5:15/km + steady 4:25–4:35/
+ km\nDettaglio: 15 km a 5:00–5:15/km. 7 km a 4:25–4:35/km.\nFC: Tratti 
+ facili Z2 controllata (74.2-80.8% Fmax)\; finale steady in Z3 bassa (81.3-
+ 84.8% Fmax).\nGel: 2 - 60' + 90'. Sempre con acqua.\n\nNota Strava:\n15km 
+ @ 5:00-5:15/km\n7km @ 4:25-4:35/km
+STATUS:CONFIRMED
+SUMMARY:Lungo progressivo 22 km
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20261228T070000Z
+DTEND:20261228T080000Z
+DTSTAMP:20261130T121315Z
+UID:2026-12-28-riposo@dura
+DESCRIPTION:Tipo: Riposo\nRitmo: —\nDettaglio: Totale settimana indicativ
+ o: 76 km. Consolidamento. Soglia martedì\, steady giovedì\, primo lungo 
+ con tratti a RM.\nFC: Nessun target\; eventuale mobilità/camminata in Z1 
+ (65.2-74.2% Fmax).\nGel: 0
+STATUS:CONFIRMED
+SUMMARY:Riposo
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20261229T070000Z
+DTEND:20261229T075500Z
+DTSTAMP:20261130T121315Z
+UID:2026-12-29-5-x-1-2-km-soglia@dura
+DESCRIPTION:Tipo: Qualità\nRitmo: 3:42–3:48/km\nDettaglio: 3 km risc. 5 
+ x 1\,2 km a 3:42–3:48/km\, recupero 1'15" jog. 2\,5 km defat.\nFC: blocc
+ hi Z4 (87.9-93.9% Fmax)\; recuperi Z1-Z2 (65.2-80.8% Fmax).\nStruttura: WU
+ 3km 5x1200m REC1:15 CD2.5km\nGel: 0\n\nNota Strava:\n3km wu\n5x1.2km @ 3:4
+ 2-3:48/km\n2.5km cd
+STATUS:CONFIRMED
+SUMMARY:5 x 1\,2 km soglia
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20261230T070000Z
+DTEND:20261230T081000Z
+DTSTAMP:20261130T121315Z
+UID:2026-12-30-corsa-facile-12-km-forza@dura
+DESCRIPTION:Tipo: Facile\nRitmo: 5:00–5:20/km\nDettaglio: Corsa facile co
+ ntinua. Poi forza 30'.\nFC: Corsa in Z1-Z2 bassa (65.2-78.3% Fmax).\nGel: 
+ 0\n\nNota Strava:\n12km @ 5:00-5:20/km\nforza 30'
+STATUS:CONFIRMED
+SUMMARY:Corsa facile 12 km + forza
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20261231T070000Z
+DTEND:20261231T080000Z
+DTSTAMP:20261130T121315Z
+UID:2026-12-31-12-km-con-6-km-steady@dura
+DESCRIPTION:Tipo: Qualità\nRitmo: 4:25–4:35/km\nDettaglio: 3 km a 5:00
+ –5:15/km. 6 km a 4:25–4:35/km. 3 km a 5:00–5:20/km.\nFC: tratti faci
+ li Z1-Z2 (65.2-80.8% Fmax)\; blocco steady in Z3 bassa (81.3-84.8% Fmax).\
+ nStruttura: WU3km 1x6km CD3km\nGel: 0\n\nNota Strava:\n3km wu\n6km @ 4:25-
+ 4:35/km\n3km cd
+STATUS:CONFIRMED
+SUMMARY:12 km con 6 km steady
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20270101T070000Z
+DTEND:20270101T074500Z
+DTSTAMP:20261130T121315Z
+UID:2027-01-01-recovery-8-km@dura
+DESCRIPTION:Tipo: Recovery\nRitmo: 5:20–5:40/km\nDettaglio: Recupero vero
+ . Capodanno: va bene anche nel pomeriggio.\nFC: Z1 (65.2-74.2% Fmax)\, rec
+ upero vero.\nGel: 0\n\nNota Strava:\n8km @ 5:20-5:40/km
+STATUS:CONFIRMED
+SUMMARY:Recovery 8 km
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20270102T070000Z
+DTEND:20270102T075000Z
+DTSTAMP:20261130T121315Z
+UID:2027-01-02-corsa-facile-8-km-allunghi@dura
+DESCRIPTION:Tipo: Facile\nRitmo: 5:00–5:20/km\nDettaglio: Corsa facile co
+ ntinua. Poi 6 allunghi.\nFC: Corsa in Z1-Z2 bassa (65.2-78.3% Fmax)\; allu
+ nghi sciolti\, non guidati dalla FC.\nGel: 0\n\nNota Strava:\n8km @ 5:00-5
+ :20/km\n6 allunghi
+STATUS:CONFIRMED
+SUMMARY:Corsa facile 8 km + allunghi
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20270103T070000Z
+DTEND:20270103T090500Z
+DTSTAMP:20261130T121315Z
+UID:2027-01-03-lungo-fartlek-24-km@dura
+DESCRIPTION:Tipo: Lungo\nRitmo: facile 5:00–5:15/km + 2' a 3:55–4:00/km
+ \nDettaglio: Lungo facile a 5:00–5:15/km. Dal km 8 al km 20: 8 x 2' a 3:
+ 55–4:00/km\, uno ogni 8-9' circa. Poi chiudi facile.\nFC: Tratti facili 
+ Z2 controllata (74.2-80.8% Fmax)\; variazioni in Z3 alta (84.8-87.9% Fmax)
+ \, senza forzare.\nGel: 2 - 60' + 90'. Sempre con acqua.\n\nNota Strava:\n
+ 24km @ 5:00-5:15/km\n8x2' @ 3:55-4:00/km (km 8-20)
+STATUS:CONFIRMED
+SUMMARY:Lungo fartlek 24 km
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20270404T061500Z
+DTEND:20270404T091500Z
+DTSTAMP:20261130T121315Z
+UID:2027-04-04-milano-marathon@dura
+DESCRIPTION:Tipo: Gara\nObiettivo: sub 2h49 (2:48:47 = 4:00/km reale\, GPS 
+ circa 3:57–3:58/km)\n\nStrategia\, gel e piano B da definire nelle ultim
+ e settimane.\n\nNota Strava:\nMilano Marathon
+STATUS:CONFIRMED
+SUMMARY:MILANO MARATHON
+TRANSP:OPAQUE
+END:VEVENT
+END:VCALENDAR

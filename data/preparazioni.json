@@ -14,9 +14,18 @@
       "gara": "Firenze Marathon",
       "data": "2026-11-29",
       "distanza": "Maratona",
-      "piano": "data/piano.ics",
+      "piano": "data/preparazioni/firenze-2026.ics",
       "dal": "2026-04-20",
-      "obiettivo": { "tempo": "sub 3h00", "passo": "4:16/km" }
+      "risultato": { "tempo": "2h54'37\"", "passo": "4:08/km", "fc": 176 }
+    },
+    {
+      "id": "milano-2027",
+      "gara": "Milano Marathon",
+      "data": "2027-04-04",
+      "distanza": "Maratona",
+      "piano": "data/preparazioni/milano-2027.ics",
+      "dal": "2026-11-30",
+      "obiettivo": { "tempo": "sub 2h49", "passo": "4:00/km" }
     }
   ]
 }
