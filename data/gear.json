@@ -1,37 +1,19 @@
 [
   {
-    "name": "Nike Alphafly",
-    "label": "Nike Alphafly 3 rosa",
-    "km": 75.6,
-    "activities": 2,
-    "max_km": 500,
-    "first_used": "2026-11-08",
-    "last_used": "2026-11-29",
-    "photo": "./data/gear/5e730df0.jpg",
-    "runs": [
-      {
-        "date": "2026-11-29",
-        "name": "Florence - estra Florence Marathon (Firenze Marathon)",
-        "km": 42.56
-      },
-      {
-        "date": "2026-11-08",
-        "name": "Caronno Pertusella - Lungo chiave 32 km con ultimi 12",
-        "km": 33.01
-      }
-    ],
-    "status": "active"
-  },
-  {
     "name": "Nike Vomero",
     "label": "Nike Vomero Plus bianche",
-    "km": 889.7,
-    "activities": 83,
+    "km": 895.5,
+    "activities": 84,
     "max_km": 800,
     "first_used": "2026-04-23",
-    "last_used": "2026-11-27",
+    "last_used": "2026-12-03",
     "photo": "./data/gear/b0ed86a1.jpg",
     "runs": [
+      {
+        "date": "2026-12-03",
+        "name": "Caronno Pertusella Running",
+        "km": 5.75
+      },
       {
         "date": "2026-11-27",
         "name": "Florence Running",
@@ -446,6 +428,29 @@
         "date": "2026-04-23",
         "name": "Leuven Running",
         "km": 5.31
+      }
+    ],
+    "status": "active"
+  },
+  {
+    "name": "Nike Alphafly",
+    "label": "Nike Alphafly 3 rosa",
+    "km": 75.6,
+    "activities": 2,
+    "max_km": 500,
+    "first_used": "2026-11-08",
+    "last_used": "2026-11-29",
+    "photo": "./data/gear/5e730df0.jpg",
+    "runs": [
+      {
+        "date": "2026-11-29",
+        "name": "Florence - estra Florence Marathon (Firenze Marathon)",
+        "km": 42.56
+      },
+      {
+        "date": "2026-11-08",
+        "name": "Caronno Pertusella - Lungo chiave 32 km con ultimi 12",
+        "km": 33.01
       }
     ],
     "status": "active"
