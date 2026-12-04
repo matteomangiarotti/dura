@@ -2,13 +2,18 @@
   {
     "name": "Nike Vomero",
     "label": "Nike Vomero Plus bianche",
-    "km": 895.5,
-    "activities": 84,
+    "km": 903.1,
+    "activities": 85,
     "max_km": 800,
     "first_used": "2026-04-23",
-    "last_used": "2026-12-03",
+    "last_used": "2026-12-04",
     "photo": "./data/gear/b0ed86a1.jpg",
     "runs": [
+      {
+        "date": "2026-12-04",
+        "name": "Milan Running",
+        "km": 7.6
+      },
       {
         "date": "2026-12-03",
         "name": "Caronno Pertusella Running",
