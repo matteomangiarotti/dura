@@ -1264,8 +1264,23 @@ function renderForma(activities){
   // Tabella zone
   const zones=buildZones();
   const keys=['z1','z2','z3','z4','z5'];
-  const zoneActs=acts.filter(a=>a.date>=WATCH_DATA_FROM);
-  const secs=keys.map(k=>zoneActs.reduce((s,a)=>s+((a.hr_zones&&a.hr_zones[k])||0),0));
+  // Tempo in zona con le soglie attuali dell'orologio. Dal 5/9/2026 (WATCH_DATA_FROM) e' il dato Garmin;
+  // prima l'orologio usava altre soglie, quindi lo si stima dai parziali al km:
+  // la durata di ogni parziale va nella zona della sua FC media (sotto Z1 non conta).
+  const lapZones=a=>{
+    const z={z1:0,z2:0,z3:0,z4:0,z5:0},fl=WATCH_ZONES.floors;
+    (a.laps||[]).forEach(l=>{
+      if(!l.avg_hr||!l.duration_s)return;
+      let i=-1;for(let j=0;j<5;j++)if(l.avg_hr>=fl[j])i=j;
+      if(i>=0)z[keys[i]]+=l.duration_s;
+    });
+    return z;
+  };
+  const isEst=a=>a.date<WATCH_DATA_FROM;
+  const zoneOf=a=>isEst(a)?lapZones(a):(a.hr_zones||{});
+  const zoneActs=acts.map(a=>({a,z:zoneOf(a)}));
+  const secs=keys.map(k=>zoneActs.reduce((s,x)=>s+(x.z[k]||0),0));
+  const anyEst=acts.some(isEst);
   const totSec=secs.reduce((s,x)=>s+x,0);
   document.getElementById('forma-zones').innerHTML=!totSec?'<div class="ls-empty">Nessun tempo in zona con le soglie dell\'orologio in questa preparazione</div>':`<table class="zone-tbl">
     <thead><tr><th>Zona</th><th>Tempo</th><th>Quota</th></tr></thead>
@@ -1280,27 +1295,28 @@ function renderForma(activities){
 
   document.getElementById('forma-zones-note').textContent=
     `Soglie dell'orologio Garmin: FC max ${WATCH_ZONES.fcMax}, FC a riposo ${WATCH_ZONES.rest}.`+
-    (from<WATCH_DATA_FROM?` Tempo in zona dal ${fmtDtShort(WATCH_DATA_FROM)}: prima l'orologio usava altre soglie.`:'');
+    (anyEst?` Prima del ${fmtDtShort(WATCH_DATA_FROM)} l'orologio usava altre soglie: il tempo in zona di quelle corse è stimato dai parziali al km.`:'');
 
   // Tempo in zona per settimana
   const byWeek={};
-  zoneActs.forEach(a=>{
-    const tot=keys.reduce((s,k)=>s+((a.hr_zones&&a.hr_zones[k])||0),0);
+  const estWeek=new Set();
+  zoneActs.forEach(({a,z})=>{
+    const tot=keys.reduce((s,k)=>s+(z[k]||0),0);
     if(!tot)return;
     const w=getWMon(a.date);
     if(!byWeek[w])byWeek[w]={z1:0,z2:0,z3:0,z4:0,z5:0};
-    keys.forEach(k=>byWeek[w][k]+=(a.hr_zones[k]||0));
+    keys.forEach(k=>byWeek[w][k]+=(z[k]||0));
+    if(isEst(a))estWeek.add(w);
   });
   document.getElementById('cZoneW').closest('.chart-wrap').style.display=totSec?'':'none';
   // valori non arrotondati, cosi' ogni barra arriva esattamente al 100%
   const weekPct=(w,k)=>{if(!byWeek[w])return null;const t=keys.reduce((s,x)=>s+byWeek[w][x],0);return byWeek[w][k]/t*100;};
-  // solo le settimane con le soglie attuali dell'orologio: prima non c'e' tempo in zona confrontabile
-  const zWeeks=weeks.filter(w=>dateAdd(w,6)>=WATCH_DATA_FROM);
+  const zWeeks=weeks; // tutte le settimane della preparazione
   newChart('cZoneW',{type:'bar',data:{
     labels:zWeeks.map(wLabel),
     datasets:keys.map(k=>({label:HRZONE_LABELS[k],data:zWeeks.map(w=>weekPct(w,k)),backgroundColor:HRZONE_COLORS[k],borderWidth:0,borderRadius:0}))
   },options:{responsive:true,maintainAspectRatio:false,interaction:{mode:'index',intersect:false},datasets:{bar:{barPercentage:.75,categoryPercentage:.9,maxBarThickness:28}},
-    plugins:{legend:LEGEND_BOTTOM,tooltip:{filter:c=>c.parsed.y>=0.5,callbacks:{title:i=>`${i[0].label} · settimana del ${fmtDtShort(zWeeks[i[0].dataIndex])}`,label:c=>`${c.dataset.label}: ${c.parsed.y.toFixed(0)}%`}}},
+    plugins:{legend:LEGEND_BOTTOM,tooltip:{filter:c=>c.parsed.y>=0.5,callbacks:{title:i=>{const w=zWeeks[i[0].dataIndex];return `${i[0].label} · settimana del ${fmtDtShort(w)}${estWeek.has(w)?' · stima dai parziali':''}`;},label:c=>`${c.dataset.label}: ${c.parsed.y.toFixed(0)}%`}}},
     scales:{x:{...AXIS_X,stacked:true},y:{stacked:true,min:0,max:100,ticks:{callback:v=>v+'%',font:{size:12}},grid:GRID_Y}}}});
 
   // Training effect
