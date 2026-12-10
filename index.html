@@ -128,7 +128,7 @@ body[data-page="lifestyle"] .page-title-only{display:block;}
 
 /* Zone cardio */
 .zone-legend{margin-bottom:30px;}
-.zone-legend-chips{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;}
+.zone-legend-chips{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;}
 .zl-bar{height:4px;border-radius:2px;margin-bottom:7px;}
 .zl-n{font-size:13px;font-weight:600;}
 .zl-b{font-size:13px;color:var(--text2);font-variant-numeric:tabular-nums;}
@@ -849,7 +849,11 @@ function renderZoneLegend(){
   const zones=buildZones();
   document.getElementById('zone-legend-fcmax-label').textContent=`FC max ${fc} bpm`;
   const chips=document.getElementById('zone-legend-chips');
-  if(chips) chips.innerHTML=zones.map((z,i)=>
+  if(!chips) return;
+  // larghezza di ogni zona proporzionale ai bpm che copre (quota dell'intervallo Z1 min → FC max);
+  // minimo 52px così l'etichetta "127–136" non va a capo su schermi stretti
+  chips.style.gridTemplateColumns=zones.map(z=>`minmax(52px,${z.max-z.min+1}fr)`).join(' ');
+  chips.innerHTML=zones.map((z,i)=>
     `<div class="zl" title="${z.label} · ${z.pctLabel} FC max"><div class="zl-bar" style="background:${HRZONE_COLORS['z'+(i+1)]};"></div>`+
     `<div class="zl-n">${z.name}</div><div class="zl-b">${z.min}–${z.max}</div></div>`
   ).join('');
