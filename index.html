@@ -2645,7 +2645,7 @@ function wrDrawFrame(ctx,imgs,t,hold,fade){
 // Video: con WebCodecs ogni fotogramma ha il suo istante preciso, quindi il
 // video e' fluido e lungo giusto anche se il telefono e' lento (e si fa piu'
 // in fretta del tempo reale). Senza WebCodecs si registra il canvas dal vivo.
-const WR_FPS=30,WR_HOLD=3,WR_FADE=.5;
+const WR_FPS=30,WR_HOLD=2,WR_FADE=.5;
 const wrTotal=n=>n*(WR_HOLD+WR_FADE)-WR_FADE+1.5; // il riepilogo resta un po' di piu'
 async function wrEncodeMp4(imgs,progress){
   if(!window.Mp4Muxer)await loadScript('https://cdn.jsdelivr.net/npm/mp4-muxer@5.2.2/build/mp4-muxer.min.js');
