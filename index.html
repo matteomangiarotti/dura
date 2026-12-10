@@ -912,9 +912,56 @@ function buildDashboard(activities){
   document.getElementById('h-sub').textContent=LAST_UPDATED
     ?`Dati Garmin del ${new Date(LAST_UPDATED).toLocaleString('it-IT',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}`:'Garmin Connect';
 
-  // ── PIANO TAB ──
+  // ── SEDUTE SPOSTATE ──
+  // Abbina ogni seduta pianificata a un'attivita' Garmin. Usato sia dalle card
+  // delle settimane sia dalla scheda Compliance, cosi' i due numeri coincidono.
+  //  1. stesso giorno;
+  //  2. rimandata al giorno dopo (anche a cavallo di due settimane). Se il giorno
+  //     dopo aveva gia' la sua seduta, si guarda fino a due giorni avanti: chi
+  //     slitta di un giorno di solito fa slittare anche la seduta successiva;
+  //  3. recuperata in un giorno di riposo della stessa settimana.
+  // Una seduta abbinata in 2 o 3 conta come fatta e il giorno appare "Spostata".
   const weekMap={};
   PIANO.forEach(p=>{const w=getWMon(p.date);if(!weekMap[w])weekMap[w]=[];weekMap[w].push(p);});
+  // Si conta per giorno: due eventi nello stesso giorno valgono una seduta, e
+  // nuoto/bici/palestra non contano (da Garmin arrivano solo le corse).
+  const MOVED=new Set();      // giorni da mostrare come "Spostata"
+  const WEEK_DONE={};         // lunedi' -> giorni di corsa fatti (comprese le sedute spostate)
+  const WEEK_PLANNED={};      // lunedi' -> giorni di corsa pianificati (con dati Garmin)
+  const WEEK_DUE={};          // lunedi' -> giorni di corsa gia' dovuti (passati, o oggi se fatto)
+  {
+    const CROSS=/\b(nuoto|bici|ciclismo|palestra|yoga|pilates)\b/i;
+    const isRunPlan=p=>p.type!=='rest'&&!(CROSS.test(p.summary||'')&&!/corsa|corri/i.test(p.summary||''));
+    const runDays=[...new Set(PIANO.filter(p=>isRunPlan(p)&&p.date>=DATA_FROM).map(p=>p.date))].sort();
+    const isRunDay=new Set(runDays);
+    const avail={};Object.keys(byDate).forEach(ds=>{avail[ds]=byDate[ds].length;});
+    const done=new Set();
+    runDays.forEach(ds=>{if(avail[ds]>0){avail[ds]--;done.add(ds);}});
+    const ownDone=new Set(done);
+    const missed=runDays.filter(ds=>!done.has(ds)&&ds<TODAY&&!(PREP&&ds===PREP.data));
+    const left=[];
+    missed.forEach(ds=>{
+      for(let j=1;j<=2;j++){
+        const nx=dateAdd(ds,j);
+        if(avail[nx]>0){avail[nx]--;done.add(ds);MOVED.add(ds);MOVED.add(nx);return;}
+        // si va oltre solo se quel giorno aveva una seduta propria fatta regolarmente
+        if(!ownDone.has(nx))break;
+      }
+      left.push(ds);
+    });
+    left.forEach(ds=>{
+      const mon=getWMon(ds);
+      for(let j=0;j<7;j++){
+        const r=dateAdd(mon,j);
+        if(!isRunDay.has(r)&&avail[r]>0){avail[r]--;done.add(ds);MOVED.add(ds);MOVED.add(r);break;}
+      }
+    });
+    const inc=(o,ds)=>{const m=getWMon(ds);o[m]=(o[m]||0)+1;};
+    runDays.forEach(ds=>{inc(WEEK_PLANNED,ds);if(ds<TODAY||done.has(ds))inc(WEEK_DUE,ds);});
+    done.forEach(ds=>inc(WEEK_DONE,ds));
+  }
+
+  // ── PIANO TAB ──
   const sortedW=Object.keys(weekMap).sort();
   // Periodo della preparazione scelta: da lunedi' della S1 a oggi, o fino alla gara se e' finita.
   const lastDay=PIANO.reduce((m,p)=>p.date>m?p.date:m,'');
@@ -925,25 +972,16 @@ function buildDashboard(activities){
 
   sortedW.forEach((mon,wi)=>{
     const days=weekMap[mon];
-    const runDays=days.filter(d=>d.type!=='rest');
-    // Contano solo i giorni con dati Garmin disponibili.
-    const countable=runDays.filter(d=>d.date>=DATA_FROM);
-    const done=countable.filter(d=>byDate[d.date]&&byDate[d.date].length>0);
-    // Seduta spostata: un giorno di corsa saltato e una corsa fatta in un giorno
-    // di riposo della stessa settimana. Si abbinano in ordine e contano come fatte.
-    const hasRun=ds=>!!(byDate[ds]&&byDate[ds].length);
-    const missedDays=countable.filter(d=>d.date<TODAY&&!hasRun(d.date)&&!(PREP&&d.date===PREP.data));
-    const extraDays=days.filter(d=>d.type==='rest'&&hasRun(d.date));
-    const nMoved=Math.min(missedDays.length,extraDays.length);
-    const MOVED=new Set([...missedDays.slice(0,nMoved),...extraDays.slice(0,nMoved)].map(d=>d.date));
-    const doneN=Math.min(done.length+nMoved,countable.length);
+    const plannedN=WEEK_PLANNED[mon]||0; // giorni di corsa con dati Garmin
+    // Fatte = stesso giorno + spostate (vedi "SEDUTE SPOSTATE" sopra).
+    const doneN=WEEK_DONE[mon]||0;
     const end=new Date(mon);end.setDate(end.getDate()+6);
     const endStr=end.toISOString().slice(0,10);
     const isCurr=wi===currentWeekIdx;
     const isFutW=mon>TODAY,noData=endStr<DATA_FROM;
-    const pct=countable.length&&!isFutW&&!noData?Math.round(doneN/countable.length*100):null;
+    const pct=plannedN&&!isFutW&&!noData?Math.round(doneN/plannedN*100):null;
     const pctStr=pct!==null?pct+'%':'';
-    const metaTxt=isFutW?`${runDays.length} sedute`:noData?'nessun dato':`${doneN}/${countable.length} sedute`;
+    const metaTxt=isFutW?`${plannedN} sedute`:noData?'nessun dato':`${doneN}/${plannedN} sedute`;
 
     const rowsAndCards=days.map(p=>{
       const d=new Date(p.date);
@@ -1031,13 +1069,14 @@ function buildDashboard(activities){
   const compW=sortedW.map((mon,wi)=>{
     const days=weekMap[mon];
     const run=days.filter(d=>d.type!=='rest');
-    const dn=run.filter(d=>byDate[d.date]&&byDate[d.date].length>0);
+    const dn=WEEK_DONE[mon]||0;  // sedute fatte, comprese quelle spostate
+    const due=WEEK_DUE[mon]||0;  // solo sedute gia' dovute: le future non abbassano la media
     const kmR=days.reduce((s,p)=>(s+(byDate[p.date]||[]).reduce((ss,a)=>ss+(a.distance_km||0),0)),0);
     const kmP=run.reduce((s,p)=>s+plannedKm(p),0);
     const end=new Date(mon);end.setDate(end.getDate()+6);
     const isPastW=end.toISOString().slice(0,10)<TODAY;
-    return{label:`S${wi+1}`,pct:run.length?Math.round(dn.length/run.length*100):null,kmR:+kmR.toFixed(1),kmP:+kmP.toFixed(1),run:run.length,done:dn.length,isPast:isPastW};
-  }).filter(d=>d.pct!==null);
+    return{label:`S${wi+1}`,pct:due?Math.round(dn/due*100):null,kmR:+kmR.toFixed(1),kmP:+kmP.toFixed(1),run:due,done:dn,isPast:isPastW,hasRun:run.length>0};
+  }).filter(d=>d.hasRun);
 
   const totP=compW.reduce((s,w)=>s+w.run,0),totD=compW.reduce((s,w)=>s+w.done,0);
 
@@ -1253,12 +1292,15 @@ function renderForma(activities){
     keys.forEach(k=>byWeek[w][k]+=(a.hr_zones[k]||0));
   });
   document.getElementById('cZoneW').closest('.chart-wrap').style.display=totSec?'':'none';
-  const weekPct=(w,k)=>{if(!byWeek[w])return null;const t=keys.reduce((s,x)=>s+byWeek[w][x],0);return +(byWeek[w][k]/t*100).toFixed(1);};
+  // valori non arrotondati, cosi' ogni barra arriva esattamente al 100%
+  const weekPct=(w,k)=>{if(!byWeek[w])return null;const t=keys.reduce((s,x)=>s+byWeek[w][x],0);return byWeek[w][k]/t*100;};
+  // solo le settimane con le soglie attuali dell'orologio: prima non c'e' tempo in zona confrontabile
+  const zWeeks=weeks.filter(w=>dateAdd(w,6)>=WATCH_DATA_FROM);
   newChart('cZoneW',{type:'bar',data:{
-    labels:weeks.map(wLabel),
-    datasets:keys.map(k=>({label:HRZONE_LABELS[k],data:weeks.map(w=>weekPct(w,k)),backgroundColor:HRZONE_COLORS[k],borderColor:'#fff',borderWidth:1,borderRadius:3}))
-  },options:{responsive:true,maintainAspectRatio:false,interaction:{mode:'index',intersect:false},
-    plugins:{legend:LEGEND_BOTTOM,tooltip:{callbacks:{title:i=>`${i[0].label} · settimana del ${fmtDtShort(weeks[i[0].dataIndex])}`,label:c=>`${c.dataset.label}: ${c.parsed.y.toFixed(0)}%`}}},
+    labels:zWeeks.map(wLabel),
+    datasets:keys.map(k=>({label:HRZONE_LABELS[k],data:zWeeks.map(w=>weekPct(w,k)),backgroundColor:HRZONE_COLORS[k],borderWidth:0,borderRadius:0}))
+  },options:{responsive:true,maintainAspectRatio:false,interaction:{mode:'index',intersect:false},datasets:{bar:{barPercentage:.75,categoryPercentage:.9,maxBarThickness:28}},
+    plugins:{legend:LEGEND_BOTTOM,tooltip:{filter:c=>c.parsed.y>=0.5,callbacks:{title:i=>`${i[0].label} · settimana del ${fmtDtShort(zWeeks[i[0].dataIndex])}`,label:c=>`${c.dataset.label}: ${c.parsed.y.toFixed(0)}%`}}},
     scales:{x:{...AXIS_X,stacked:true},y:{stacked:true,min:0,max:100,ticks:{callback:v=>v+'%',font:{size:12}},grid:GRID_Y}}}});
 
   // Training effect

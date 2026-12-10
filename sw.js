@@ -44,9 +44,12 @@ self.addEventListener('fetch', event => {
     return;
   }
 
-  // Tutto il resto (index.html, piano.ics, sw.js ecc): network-first
+  // Tutto il resto (index.html, piano.ics, sw.js ecc): network-first.
+  // cache:'no-cache' chiede sempre a GitHub Pages se il file e' cambiato
+  // (risposta leggera se non lo e'): senza, il browser riusa la copia per
+  // 10 minuti e dopo un push si vede ancora la versione vecchia.
   event.respondWith(
-    fetch(event.request).then(response => {
+    fetch(event.request, { cache: 'no-cache' }).then(response => {
       // Aggiorna la cache con la versione fresca
       if (response && response.status === 200) {
         const clone = response.clone();
