@@ -525,6 +525,15 @@ html[data-dir="back"]::view-transition-new(root){animation-name:vt-in-back;}
 .wr-sum .wr-list{margin-top:10px;border-top:none;}
 .wr-sum .wr-row:last-child{border-bottom:none;}
 .wr-hint{font-size:12px;color:var(--text3);text-align:center;padding:0 0 14px;}
+.wr-dl{width:36px;height:36px;display:flex;align-items:center;justify-content:center;border:none;background:none;border-radius:50%;cursor:pointer;color:var(--text);}
+.wr-dl:hover{background:var(--fill);}
+.wr-dl svg{width:20px;height:20px;}
+.wr-dl[disabled]{opacity:.35;cursor:default;}
+.wr-hint.busy{color:var(--brand);visibility:visible!important;}
+/* copia fuori schermo da cui si ricavano i fotogrammi del video (9:16) */
+.wr-export{position:fixed;left:-10000px;top:0;width:432px;height:768px;background:#fff;overflow:hidden;}
+.wr-export .wr-slide{opacity:1;transform:none;transition:none;padding:64px 30px 56px;}
+.wr-export .wr-m i{transition:none;}
 @media (prefers-reduced-motion:reduce){.wr-slide,.wr-m i,.wr-bar i{transition:none;}}
 </style>
 
@@ -2543,10 +2552,11 @@ function openWrapped(){
   toggleMenu(false);
   let el=document.getElementById('wr');
   if(!el){el=document.createElement('div');el.id='wr';el.className='wr';el.setAttribute('role','dialog');el.setAttribute('aria-label','Il tuo anno');document.body.appendChild(el);
-    el.addEventListener('click',e=>{if(e.target.closest('.icon-btn'))return;const x=e.clientX/window.innerWidth;wrGo(x<.3?-1:1);});}
+    el.addEventListener('click',e=>{if(e.target.closest('button'))return;const x=e.clientX/window.innerWidth;wrGo(x<.3?-1:1);});}
   const slides=wrappedSlides(S);
-  WR={i:0,n:slides.length,year:S.year};
+  WR={i:0,n:slides.length,year:S.year,slides};
   el.innerHTML=`<div class="wr-top"><div class="wr-bars">${slides.map(()=>'<div class="wr-bar"><i></i></div>').join('')}</div>
+      <button class="wr-dl" id="wr-dl" onclick="downloadWrappedVideo()" aria-label="Scarica il video" title="Scarica il video"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10.5l5 5 5-5M5 19.5h14"/></svg></button>
       <button class="icon-btn" onclick="closeWrapped()" aria-label="Chiudi"><span class="close-x"></span></button></div>
     <div class="wr-stage">${slides.map(h=>`<section class="wr-slide">${h}</section>`).join('')}</div>
     <div class="wr-hint">Tocca per andare avanti</div>`;
@@ -2571,7 +2581,7 @@ function wrShow(){
   const el=document.getElementById('wr');
   el.querySelectorAll('.wr-slide').forEach((s,k)=>{s.classList.toggle('on',k===WR.i);s.classList.toggle('past',k<WR.i);});
   el.querySelectorAll('.wr-bar').forEach((b,k)=>b.classList.toggle('on',k<=WR.i));
-  el.querySelector('.wr-hint').style.visibility=WR.i===0?'visible':'hidden';
+  const hint=el.querySelector('.wr-hint');if(!hint.classList.contains('busy'))hint.style.visibility=WR.i===0?'visible':'hidden';
   const s=el.querySelectorAll('.wr-slide')[WR.i];
   const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
   // barre dei mesi che crescono e numeri che contano fino al valore
@@ -2583,6 +2593,138 @@ function wrShow(){
     const step=t=>{const k=Math.min((t-t0)/dur,1),e=1-Math.pow(1-k,3);n.textContent=fmt(to*e);if(k<1)requestAnimationFrame(step);};
     requestAnimationFrame(step);
   });
+}
+// ── Video del Wrapped ──
+// Ogni schermata diventa un'immagine 1080x1920 (html2canvas, caricato solo
+// qui); poi un canvas le fa scorrere con la stessa transizione dell'app e le
+// barre in alto che si riempiono, e MediaRecorder registra il video.
+// Tutto nel browser: i dati non escono dal dispositivo.
+const WR_VW=1080,WR_VH=1920,WR_SCALE=WR_VW/432;
+function loadScript(src){return new Promise((ok,ko)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=()=>ko(new Error('Libreria non caricata'));document.head.appendChild(s);});}
+function wrVideoType(){
+  const types=['video/mp4;codecs=avc1.42E01E','video/mp4','video/webm;codecs=vp9','video/webm'];
+  return window.MediaRecorder?types.find(t=>MediaRecorder.isTypeSupported(t))||'':'';
+}
+async function wrSlideImages(onStep){
+  if(!window.html2canvas)await loadScript('https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js');
+  const box=document.createElement('div');box.className='wr-export';document.body.appendChild(box);
+  // il logo e' un <use> verso un simbolo: html2canvas lo vuole disegnato per intero
+  const word=document.getElementById('dura-word');
+  const inlineWord=h=>h.replace(/<svg class="brand-word"[^>]*><use href="#dura-word"\/><\/svg>/g,
+    `<svg class="brand-word" viewBox="${word.getAttribute('viewBox')}" style="color:var(--brand)">${word.innerHTML}</svg>`);
+  const imgs=[];
+  try{
+    for(let i=0;i<WR.slides.length;i++){
+      box.innerHTML=`<section class="wr-slide on">${inlineWord(WR.slides[i])}</section>`;
+      box.querySelectorAll('[data-count]').forEach(n=>{const v=+n.dataset.count;n.textContent=n.dataset.dec?wrKm1(v):wrKm(v);});
+      box.querySelectorAll('.wr-m i[data-h]').forEach(b=>b.style.height=b.dataset.h+'px');
+      imgs.push(await html2canvas(box,{scale:WR_SCALE,backgroundColor:'#ffffff',logging:false}));
+      onStep(i+1,WR.slides.length);
+    }
+  }finally{box.remove();}
+  return imgs;
+}
+function wrDrawFrame(ctx,imgs,t,hold,fade){
+  // t in secondi dall'inizio: indice della schermata e avanzamento della transizione
+  const per=hold+fade,i=Math.min(Math.floor(t/per),imgs.length-1),local=t-i*per;
+  const k=i<imgs.length-1&&local>hold?(local-hold)/fade:0;
+  const ease=x=>1-Math.pow(1-x,3),e=ease(k),dx=24*WR_SCALE;
+  ctx.fillStyle='#fff';ctx.fillRect(0,0,WR_VW,WR_VH);
+  ctx.globalAlpha=1-e;ctx.drawImage(imgs[i],-dx*e,0,WR_VW,WR_VH);
+  if(k>0){ctx.globalAlpha=e;ctx.drawImage(imgs[i+1],dx*(1-e),0,WR_VW,WR_VH);}
+  ctx.globalAlpha=1;
+  // barre in alto come nell'app: quella corrente si riempie mentre la schermata resta
+  const n=imgs.length,pad=16*WR_SCALE,gap=4*WR_SCALE,y=24*WR_SCALE,h=3*WR_SCALE;
+  const w=(WR_VW-2*pad-gap*(n-1))/n;
+  for(let j=0;j<n;j++){
+    const x=pad+j*(w+gap),fill=j<i?1:j>i?0:Math.min(local/hold,1);
+    ctx.fillStyle='#E5E5EA';ctx.beginPath();ctx.roundRect(x,y,w,h,h/2);ctx.fill();
+    if(fill>0){ctx.fillStyle='#007AFF';ctx.beginPath();ctx.roundRect(x,y,w*fill,h,h/2);ctx.fill();}
+  }
+}
+// Video: con WebCodecs ogni fotogramma ha il suo istante preciso, quindi il
+// video e' fluido e lungo giusto anche se il telefono e' lento (e si fa piu'
+// in fretta del tempo reale). Senza WebCodecs si registra il canvas dal vivo.
+const WR_FPS=30,WR_HOLD=3,WR_FADE=.5;
+const wrTotal=n=>n*(WR_HOLD+WR_FADE)-WR_FADE+1.5; // il riepilogo resta un po' di piu'
+async function wrEncodeMp4(imgs,progress){
+  if(!window.Mp4Muxer)await loadScript('https://cdn.jsdelivr.net/npm/mp4-muxer@5.2.2/build/mp4-muxer.min.js');
+  const base={width:WR_VW,height:WR_VH,bitrate:6e6,framerate:WR_FPS};
+  let config=null;
+  for(const codec of ['avc1.640028','avc1.4d0028','avc1.42e028','avc1.640033']){
+    const c={...base,codec};
+    try{if((await VideoEncoder.isConfigSupported(c)).supported){config=c;break;}}catch(e){}
+  }
+  if(!config)return null;
+  const target=new Mp4Muxer.ArrayBufferTarget();
+  const muxer=new Mp4Muxer.Muxer({target,video:{codec:'avc',width:WR_VW,height:WR_VH},fastStart:'in-memory'});
+  let failure=null;
+  const enc=new VideoEncoder({output:(chunk,meta)=>muxer.addVideoChunk(chunk,meta),error:e=>{failure=e;}});
+  enc.configure(config);
+  const canvas=document.createElement('canvas');canvas.width=WR_VW;canvas.height=WR_VH;
+  const ctx=canvas.getContext('2d');
+  const frames=Math.ceil(wrTotal(imgs.length)*WR_FPS);
+  for(let f=0;f<frames;f++){
+    if(failure)throw failure;
+    wrDrawFrame(ctx,imgs,f/WR_FPS,WR_HOLD,WR_FADE);
+    const frame=new VideoFrame(canvas,{timestamp:Math.round(f*1e6/WR_FPS),duration:Math.round(1e6/WR_FPS)});
+    enc.encode(frame,{keyFrame:f%(WR_FPS*2)===0});frame.close();
+    if(enc.encodeQueueSize>8||f%10===0){progress(f/frames);await new Promise(r=>setTimeout(r,0));}
+    while(enc.encodeQueueSize>8)await new Promise(r=>setTimeout(r,5));
+  }
+  await enc.flush();
+  if(failure)throw failure;
+  muxer.finalize();enc.close();
+  return new File([target.buffer],`dura-${WR.year}.mp4`,{type:'video/mp4'});
+}
+async function wrRecordRealtime(imgs,type,progress){
+  const canvas=document.createElement('canvas');canvas.width=WR_VW;canvas.height=WR_VH;
+  const ctx=canvas.getContext('2d'),total=wrTotal(imgs.length);
+  wrDrawFrame(ctx,imgs,0,WR_HOLD,WR_FADE);
+  const stream=canvas.captureStream(WR_FPS);
+  const rec=new MediaRecorder(stream,{mimeType:type,videoBitsPerSecond:6e6});
+  const chunks=[];rec.ondataavailable=e=>{if(e.data.size)chunks.push(e.data);};
+  const done=new Promise(r=>rec.onstop=r);
+  rec.start(500);
+  const t0=performance.now();
+  await new Promise(r=>{const tick=()=>{const t=(performance.now()-t0)/1000;wrDrawFrame(ctx,imgs,Math.min(t,total),WR_HOLD,WR_FADE);
+    progress(Math.min(t/total,1));if(t<total)requestAnimationFrame(tick);else r();};requestAnimationFrame(tick);});
+  rec.stop();await done;stream.getTracks().forEach(t=>t.stop());
+  const ext=type.startsWith('video/mp4')?'mp4':'webm';
+  return new File(chunks,`dura-${WR.year}.${ext}`,{type:type.split(';')[0]});
+}
+let _wrRecording=false;
+async function downloadWrappedVideo(){
+  if(_wrRecording)return;
+  const hint=document.querySelector('#wr .wr-hint'),btn=document.getElementById('wr-dl');
+  const say=t=>{hint.textContent=t;hint.classList.add('busy');hint.style.visibility='visible';};
+  const type=wrVideoType();
+  if(!window.VideoEncoder&&!type){say('Questo browser non può creare video');return;}
+  _wrRecording=true;btn.disabled=true;
+  try{
+    say('Preparo il video…');
+    const imgs=await wrSlideImages((d,n)=>say(`Preparo il video… ${Math.round(d/n*30)}%`));
+    const progress=k=>say(`Creo il video… ${30+Math.round(k*70)}%`);
+    let file=window.VideoEncoder?await wrEncodeMp4(imgs,progress).catch(e=>{console.warn('WebCodecs:',e);return null;}):null;
+    if(!file){
+      if(!type)throw new Error('Nessun formato video');
+      file=await wrRecordRealtime(imgs,type,progress);
+    }
+    // sul telefono: condividi (Salva video, Instagram...); altrimenti download
+    if(matchMedia('(pointer:coarse)').matches&&navigator.canShare&&navigator.canShare({files:[file]})){
+      try{await navigator.share({files:[file],title:`Dura ${WR.year}`});}catch(e){if(e.name!=='AbortError')throw e;}
+    }else{
+      const a=document.createElement('a');a.href=URL.createObjectURL(file);a.download=file.name;
+      document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60e3);
+    }
+    say('Video pronto');
+  }catch(e){
+    console.error('Video Wrapped:',e);
+    say('Video non riuscito, riprova');
+  }finally{
+    _wrRecording=false;btn.disabled=false;
+    setTimeout(()=>{hint.classList.remove('busy');hint.textContent='Tocca per andare avanti';hint.style.visibility=WR.i===0?'visible':'hidden';},2500);
+  }
 }
 function renderWrappedEntry(){
   const b=document.getElementById('nav-wrapped'),y=wrappedYear();
