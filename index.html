@@ -473,6 +473,59 @@ html[data-dir="back"]::view-transition-new(root){animation-name:vt-in-back;}
 
 .weeks-hint{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;padding:0 0 8px;border:none;background:none;font-size:12px;color:var(--text3);cursor:pointer;}
 .weeks-hint .wk-chev{width:6px;height:6px;margin:-3px 0 0;transform:rotate(45deg);}
+
+/* ── Wrapped: l'anno in poche schermate, a tutto schermo ──
+   Unica eccezione alla scala dei caratteri: i numeri grandi (fino a 104 px). */
+.nav-wrapped{margin:18px var(--gut) 0;padding:0;border:none;background:none;color:var(--brand);font-size:15px;font-weight:600;text-align:left;cursor:pointer;}
+.nav-wrapped:hover{opacity:.7;}
+.wr{position:fixed;inset:0;z-index:200;background:#fff;display:flex;flex-direction:column;opacity:0;pointer-events:none;transition:opacity .3s ease;
+  padding:calc(env(safe-area-inset-top) + 10px) 0 env(safe-area-inset-bottom);user-select:none;-webkit-user-select:none;cursor:pointer;}
+.wr.open{opacity:1;pointer-events:auto;}
+.wr-top{width:100%;max-width:480px;margin:0 auto;padding:0 16px;display:flex;align-items:center;gap:12px;}
+.wr-bars{flex:1;display:flex;gap:4px;}
+.wr-bar{flex:1;height:3px;border-radius:2px;background:#E5E5EA;overflow:hidden;}
+.wr-bar i{display:block;height:100%;width:0;background:var(--brand);transition:width .35s cubic-bezier(.32,.72,0,1);}
+.wr-bar.on i{width:100%;}
+.wr .icon-btn{margin:0 -8px 0 0;}
+.wr-stage{flex:1;position:relative;width:100%;max-width:480px;margin:0 auto;overflow:hidden;}
+.wr-slide{position:absolute;inset:0;padding:28px 28px 44px;display:flex;flex-direction:column;justify-content:center;
+  opacity:0;transform:translateX(24px);transition:opacity .4s ease,transform .5s cubic-bezier(.32,.72,0,1);pointer-events:none;}
+.wr-slide.on{opacity:1;transform:none;}
+.wr-slide.past{transform:translateX(-24px);}
+.wr-ey{font-size:15px;color:var(--text2);margin-bottom:10px;}
+.wr-big{font-size:clamp(64px,22vw,104px);font-weight:700;line-height:.95;letter-spacing:-.045em;color:var(--brand);font-variant-numeric:tabular-nums;}
+.wr-big small{font-size:.32em;letter-spacing:-.01em;margin-left:6px;color:var(--text);}
+.wr-mid{font-size:34px;font-weight:700;line-height:1.08;letter-spacing:-.025em;}
+.wr-mid b{color:var(--brand);font-weight:700;}
+.wr-txt{font-size:17px;line-height:1.4;color:var(--text);margin-top:16px;max-width:360px;}
+.wr-txt b{font-weight:600;}
+.wr-note{font-size:12px;color:var(--text2);margin-top:10px;}
+.wr-list{margin-top:26px;border-top:.5px solid var(--sep);}
+.wr-row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:11px 0;border-bottom:.5px solid var(--sep);font-size:15px;}
+.wr-row span{color:var(--text2);}
+.wr-row b{font-weight:600;font-variant-numeric:tabular-nums;text-align:right;}
+.wr-months{display:flex;align-items:flex-end;gap:6px;height:180px;margin-top:30px;}
+.wr-m{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:6px;}
+.wr-m i{display:block;width:100%;border-radius:4px;background:#D6E6FF;height:0;transition:height .8s cubic-bezier(.32,.72,0,1);}
+.wr-m.top i{background:var(--brand);}
+.wr-m span{font-size:12px;color:var(--text2);}
+.wr-m.top span{color:var(--brand);font-weight:600;}
+.wr-zbar{display:flex;height:14px;border-radius:7px;overflow:hidden;margin-top:28px;}
+.wr-zbar i{display:block;height:100%;}
+.wr-zleg{display:flex;justify-content:space-between;margin-top:8px;font-size:12px;color:var(--text2);}
+.wr-race{display:flex;justify-content:space-between;align-items:baseline;padding:14px 0;border-bottom:.5px solid var(--sep);}
+.wr-race div{font-size:15px;}
+.wr-race div span{display:block;font-size:12px;color:var(--text2);margin-top:2px;}
+.wr-race b{font-size:22px;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums;}
+.wr-race.best b{color:var(--brand);}
+.wr-sum{border:.5px solid var(--sep);border-radius:var(--r);padding:22px 20px 8px;}
+.wr-sum-h{display:flex;justify-content:space-between;align-items:center;color:var(--brand);margin-bottom:6px;}
+.wr-sum-h .brand-word{height:16px;width:55px;}
+.wr-sum-h span{font-size:22px;font-weight:700;letter-spacing:-.02em;color:var(--text);}
+.wr-sum .wr-list{margin-top:10px;border-top:none;}
+.wr-sum .wr-row:last-child{border-bottom:none;}
+.wr-hint{font-size:12px;color:var(--text3);text-align:center;padding:0 0 14px;}
+@media (prefers-reduced-motion:reduce){.wr-slide,.wr-m i,.wr-bar i{transition:none;}}
 </style>
 
 
@@ -511,6 +564,7 @@ html[data-dir="back"]::view-transition-new(root){animation-name:vt-in-back;}
     <button class="nav-item" data-page="allenamento" onclick="showTab('allenamento')">Progressi</button>
     <button class="nav-item" data-page="lifestyle" onclick="showTab('lifestyle')">Lifestyle</button>
   </nav>
+  <button class="nav-wrapped" id="nav-wrapped" onclick="openWrapped()" hidden></button>
   <div class="drawer-data" id="h-sub"></div>
   <div class="drawer-foot" style="--mark-fg:#fff;"><svg aria-hidden="true"><use href="#dura-mark"/></svg><span>Dura</span></div>
 </aside>
@@ -711,6 +765,7 @@ function realHtml(real,p){
 
 const ICS_LOCAL        = './data/piano.ics';
 const ACTIVITIES_JSON  = './data/activities.json';
+const STRAVA_JSON      = './data/strava.json';
 const FCMAX_JSON        = './data/fc_max_history.json';
 const GPS_VAULT_JSON    = './data/gps.enc.json';
 // Su GitHub Pages proprietario e nome del repo si leggono dall'indirizzo
@@ -801,7 +856,12 @@ async function loadActivities(){
     if(!r.ok)throw new Error('activities.json non trovato');
     const data=await r.json();
     LAST_UPDATED=data.last_updated||null;
-    return {activities: data.activities||[], hr_history: data.hr_history||[]};
+    // Corse fatte prima dell'orologio, registrate su Strava (file fisso).
+    let strava=[];
+    try{const s=await fetch(fresh(STRAVA_JSON),{cache:'no-store'});if(s.ok)strava=(await s.json()).activities||[];}
+    catch(e){console.warn('strava.json non disponibile:',e);}
+    const garminDays=new Set((data.activities||[]).map(a=>a.date));
+    return {activities: [...(data.activities||[]),...strava.filter(a=>!garminDays.has(a.date))], hr_history: data.hr_history||[]};
   }catch(e){
     console.warn('activities.json non disponibile:',e);
     return {activities:[], hr_history:[]};
@@ -999,7 +1059,7 @@ function buildDashboard(activities){
       else if(p.type==='rest'){st='rest';}
       else if(isToday){st='today';badge='<span class="bdg b-today">Oggi</span>';}
       else if(isFut){st='fut';}
-      else if(p.date<DATA_FROM){st='nodata';empty='Nessun dato Garmin';}
+      else if(p.date<DATA_FROM){st='nodata';empty='Nessun dato';}
       else{st='miss';badge='<span class="bdg b-miss">Mancata</span>';}
       if(st!=='miss')badge=''; // come etichetta resta solo "Mancata"
 
@@ -1537,6 +1597,7 @@ async function sync(){
   renderStravaTodo();
   renderNextWorkout();
   renderHero();
+  renderWrappedEntry();
   if(!SALUTE)restorePrivateUnlock();
   setStatus('ok','Aggiorna');
   document.getElementById('loading').classList.add('hidden');
@@ -2021,7 +2082,7 @@ function openActivityDetail(detailId){
     {lbl:'Effetto anaerobico',val: act.training_effect_anaerobic!=null?Number(act.training_effect_anaerobic).toFixed(1):'—'},
   ];
 
-  const metricsHtml=metrics.map(m=>
+  const metricsHtml=metrics.filter(m=>m.val!=='—'||act.source!=='strava').map(m=>
     `<div class="act-metric-box"><div class="act-metric-lbl">${m.lbl}</div><div class="act-metric-val">${m.val}</div></div>`
   ).join('');
 
@@ -2045,19 +2106,20 @@ function openActivityDetail(detailId){
   // ── Splits completi ──
   let splitsHtml='';
   if(act.laps && act.laps.length){
+    const hasHr=act.laps.some(l=>l.avg_hr),hasCad=act.laps.some(l=>l.avg_cadence);
     const rows=act.laps.map(l=>`<tr>
       <td>#${l.lap_index}</td>
       <td>${(l.distance_m/1000).toFixed(2)} km</td>
       <td>${fmtHMS(l.duration_s)}</td>
       <td>${l.avg_pace_fmt||'—'}/km</td>
-      <td>${l.avg_hr?l.avg_hr+' bpm':'—'}</td>
-      <td>${l.avg_cadence?l.avg_cadence+' spm':'—'}</td>
+      ${hasHr?`<td>${l.avg_hr?l.avg_hr+' bpm':'—'}</td>`:''}
+      ${hasCad?`<td>${l.avg_cadence?l.avg_cadence+' spm':'—'}</td>`:''}
       <td>${l.elevation_gain!=null?'+'+l.elevation_gain+'m':'—'}</td>
     </tr>`).join('');
     splitsHtml=`<div class="act-section-title">Split</div>
       <div style="overflow-x:auto;">
       <table class="act-splits-table">
-        <thead><tr><th>#</th><th>Dist</th><th>Tempo</th><th>Passo</th><th>FC</th><th>Cadenza</th><th>Dislivello</th></tr></thead>
+        <thead><tr><th>#</th><th>Dist</th><th>Tempo</th><th>Passo</th>${hasHr?'<th>FC</th>':''}${hasCad?'<th>Cadenza</th>':''}<th>Dislivello</th></tr></thead>
         <tbody>${rows}</tbody>
       </table>
       </div>`;
@@ -2082,7 +2144,7 @@ function openActivityDetail(detailId){
     <div class="act-modal-hdr">
       <button class="act-modal-close" onclick="closeActivityDetail()">✕</button>
       <div class="act-modal-title">${act.name||'Attività'}</div>
-      <div class="act-modal-sub">${act.date||''} ${act.start_time?act.start_time.slice(11,16):''} · ${fmtDistKm(act.distance_m)} · ${fmtHMS(act.duration_s)}</div>
+      <div class="act-modal-sub">${act.date||''} ${act.start_time?act.start_time.slice(11,16):''} · ${fmtDistKm(act.distance_m)} · ${fmtHMS(act.duration_s)}${act.source==='strava'?' · da Strava':''}</div>
     </div>
     <div class="act-modal-body">
       ${mapHtml}
@@ -2270,7 +2332,7 @@ function renderStravaTodo(){
 
 // #allenamento o #lifestyle nell'indirizzo aprono subito quella sezione
 const _h=location.hash.slice(1);if(['piano','allenamento','lifestyle'].includes(_h))showTab(_h,false);
-sync();
+sync().then(()=>{if(new URLSearchParams(location.search).has('wrapped'))openWrapped();});
 
 // ── SERVICE WORKER ────────────────────────────────────────────────────────────
 if('serviceWorker' in navigator){
@@ -2293,6 +2355,176 @@ if('serviceWorker' in navigator){
     let refreshing=false;
     navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!refreshing){refreshing=true;location.reload();}});
   });
+}
+
+// ── WRAPPED ──────────────────────────────────────────────────────────────────
+// L'anno di corsa in poche schermate. Tocco a destra (o →) avanti, a sinistra
+// (o ←) indietro, Esc chiude. Si apre anche con ?wrapped nell'indirizzo.
+const WR_MESI=['gennaio','febbraio','marzo','aprile','maggio','giugno','luglio','agosto','settembre','ottobre','novembre','dicembre'];
+const WR_GIORNI=['lunedì','martedì','mercoledì','giovedì','venerdì','sabato','domenica'];
+const wrKm=v=>Math.round(v).toLocaleString('it-IT',{useGrouping:'always'});
+const wrKm1=v=>v.toLocaleString('it-IT',{minimumFractionDigits:1,maximumFractionDigits:1});
+const wrSec=t=>{const m=String(t||'').match(/(\d+)h\s*(\d+)'(?:\s*(\d+))?/);return m?(+m[1])*3600+(+m[2])*60+(+(m[3]||0)):null;};
+const wrHMS=s=>{const h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return (h?h+'h':'')+String(m).padStart(h?2:1,'0')+"'"+String(x).padStart(2,'0')+'"';};
+let WR={i:0,n:0,year:null};
+
+function wrappedYear(){return TODAY.slice(0,4);}
+function wrappedStats(year){
+  const runs=ALL_ACTIVITIES.filter(a=>a.date&&a.date.startsWith(year)&&a.distance_m>0);
+  if(!runs.length)return null;
+  const km=runs.reduce((s,a)=>s+a.distance_m/1000,0);
+  const sec=runs.reduce((s,a)=>s+(a.duration_s||0),0);
+  const elev=runs.reduce((s,a)=>s+(a.elevation_gain||0),0);
+  const months=Array(12).fill(0);runs.forEach(a=>months[+a.date.slice(5,7)-1]+=a.distance_m/1000);
+  const topM=months.indexOf(Math.max(...months));
+  const wd=Array(7).fill(0);runs.forEach(a=>{const d=new Date(a.date+'T12:00:00').getDay();wd[d===0?6:d-1]++;});
+  const topWd=wd.indexOf(Math.max(...wd));
+  const withTime=runs.filter(a=>a.start_time);
+  const sera=withTime.filter(a=>+a.start_time.slice(11,13)>=17).length;
+  const mattina=withTime.filter(a=>+a.start_time.slice(11,13)<12).length;
+  const longest=runs.reduce((m,a)=>a.distance_m>m.distance_m?a:m);
+  // settimane: la piu' carica e la serie piu' lunga di settimane con almeno una corsa
+  const wk={};runs.forEach(a=>{const w=getWMon(a.date);wk[w]=(wk[w]||0)+a.distance_m/1000;});
+  const wks=Object.keys(wk).sort();
+  const topW=wks.reduce((m,w)=>wk[w]>wk[m]?w:m,wks[0]);
+  let streak=1,cur=1;
+  for(let i=1;i<wks.length;i++){cur=dateAdd(wks[i-1],7)===wks[i]?cur+1:1;streak=Math.max(streak,cur);}
+  const days=new Set(runs.map(a=>a.date)).size;
+  const shoes={};runs.forEach(a=>{if(a.gear_name)shoes[a.gear_name]=(shoes[a.gear_name]||0)+a.distance_m/1000;});
+  const shoeList=Object.entries(shoes).sort((a,b)=>b[1]-a[1]);
+  const zones={z1:0,z2:0,z3:0,z4:0,z5:0};runs.forEach(a=>Object.keys(zones).forEach(z=>zones[z]+=(a.hr_zones||{})[z]||0));
+  const races=PREPS.filter(p=>p.data.startsWith(year)&&p.risultato&&wrSec(p.risultato.tempo)).sort((a,b)=>a.data.localeCompare(b.data));
+  const next=PREPS.filter(p=>p.data>TODAY&&p.obiettivo).sort((a,b)=>a.data.localeCompare(b.data))[0]||null;
+  const strava=runs.filter(a=>a.source==='strava');
+  return {year,runs,km,sec,elev,months,topM,wd,topWd,sera,mattina,timed:withTime.length,longest,wk,topW,streak,weeks:wks.length,days,shoeList,zones,races,next,
+    stravaKm:strava.reduce((s,a)=>s+a.distance_m/1000,0),stravaN:strava.length};
+}
+
+function wrappedSlides(S){
+  const out=[];
+  const big=(v,unit,dec)=>`<div class="wr-big"><span data-count="${v}"${dec?' data-dec="1"':''}>0</span>${unit?`<small>${unit}</small>`:''}</div>`;
+  // 1. copertina
+  out.push(`<div class="wr-ey">Il tuo anno di corsa</div><div class="wr-big">${S.year}</div>`);
+  // 2. km
+  const mar=S.km/42.195;
+  out.push(`<div class="wr-ey">Quest'anno hai corso</div>${big(Math.round(S.km),'km')}
+    <div class="wr-txt">In <b>${S.runs.length} corse</b> e <b>${Math.round(S.sec/3600)} ore</b>. Come ${Math.floor(mar)} maratone una dopo l'altra.</div>
+    ${S.stravaN?`<div class="wr-note">Comprese ${S.stravaN} corse registrate con Strava prima dell'orologio (${wrKm(S.stravaKm)} km).</div>`:''}`);
+  // 3. mesi
+  const maxM=Math.max(...S.months)||1,lastM=S.year===TODAY.slice(0,4)?+TODAY.slice(5,7):12;
+  out.push(`<div class="wr-ey">Il mese più forte</div><div class="wr-mid"><b>${WR_MESI[S.topM][0].toUpperCase()+WR_MESI[S.topM].slice(1)}</b>, ${wrKm(S.months[S.topM])} km</div>
+    <div class="wr-months">${S.months.map((v,i)=>i<lastM?`<div class="wr-m${i===S.topM?' top':''}"><i data-h="${Math.max(v/maxM*150,v?4:0)}"></i><span>${WR_MESI[i][0].toUpperCase()}</span></div>`:`<div class="wr-m"><i></i><span>${WR_MESI[i][0].toUpperCase()}</span></div>`).join('')}</div>`);
+  // 4. abitudini
+  const pSera=S.timed?Math.round(S.sera/S.timed*100):0,pMatt=S.timed?Math.round(S.mattina/S.timed*100):0;
+  const fascia=pSera>=pMatt?{t:'di sera',p:pSera,d:'dopo le 17'}:{t:'di mattina',p:pMatt,d:'prima di mezzogiorno'};
+  out.push(`<div class="wr-ey">Le tue abitudini</div><div class="wr-mid">Corri soprattutto <b>${fascia.t}</b></div>
+    <div class="wr-txt">Il ${fascia.p}% delle corse è partito ${fascia.d}.</div>
+    <div class="wr-list">
+      <div class="wr-row"><span>Giorno preferito</span><b>${WR_GIORNI[S.topWd]} · ${S.wd[S.topWd]} corse</b></div>
+      <div class="wr-row"><span>Giorni di corsa</span><b>${S.days}</b></div>
+      <div class="wr-row"><span>Settimane di fila</span><b>${S.streak}</b></div>
+    </div>`);
+  // 5. corsa piu' lunga e settimana piu' carica
+  const L=S.longest;
+  out.push(`<div class="wr-ey">La corsa più lunga</div>${big(L.distance_m/1000,'km',1)}
+    <div class="wr-txt"><b>${escGear(L.name||'Corsa')}</b>, ${fmtLong(L.date)}, in ${fmtT(L.duration_s)}.</div>
+    <div class="wr-list">
+      <div class="wr-row"><span>Settimana più carica</span><b>${wrKm1(S.wk[S.topW])} km · dal ${fmtLong(S.topW)}</b></div>
+      <div class="wr-row"><span>Dislivello positivo</span><b>${wrKm(S.elev)} m</b></div>
+    </div>`);
+  // 6. gare
+  if(S.races.length){
+    const best=S.races.reduce((m,r)=>wrSec(r.risultato.tempo)<wrSec(m.risultato.tempo)?r:m);
+    const first=S.races[0],last=S.races[S.races.length-1];
+    const gain=S.races.length>1&&first.distanza===last.distanza?wrSec(first.risultato.tempo)-wrSec(last.risultato.tempo):0;
+    out.push(`<div class="wr-ey">Le gare</div>
+      ${gain>0?`<div class="wr-mid">Hai tolto <b>${wrHMS(gain)}</b> in ${S.races.length===2?'una':S.races.length-1} preparazion${S.races.length===2?'e':'i'}</div>`:`<div class="wr-mid">${S.races.length===1?'Una gara':S.races.length+' gare'}, <b>${best.risultato.tempo}</b></div>`}
+      <div class="wr-list" style="border-top:none;margin-top:18px;">${S.races.map(r=>`<div class="wr-race${r===best?' best':''}"><div>${escGear(r.gara)}<span>${fmtLong(r.data)} · ${r.risultato.passo}</span></div><b>${r.risultato.tempo}</b></div>`).join('')}</div>`);
+  }
+  // 7. cuore (solo corse con orologio)
+  const zt=Object.values(S.zones).reduce((a,b)=>a+b,0);
+  if(zt>3600){
+    const z2=(S.zones.z1+S.zones.z2)/zt;
+    out.push(`<div class="wr-ey">Il cuore</div><div class="wr-mid"><b>${Math.round(z2*100)}%</b> del tempo in Z1 e Z2</div>
+      <div class="wr-txt">${Math.round((S.zones.z1+S.zones.z2)/3600)} ore facili su ${Math.round(zt/3600)} misurate dall'orologio. ${z2>=.7?'La base si costruisce così.':'Tanta intensità: occhio al recupero.'}</div>
+      <div class="wr-zbar">${Object.keys(S.zones).map(z=>`<i style="width:${S.zones[z]/zt*100}%;background:${HRZONE_COLORS[z]}"></i>`).join('')}</div>
+      <div class="wr-zleg">${Object.keys(S.zones).map(z=>`<span>${HRZONE_LABELS[z]} ${Math.round(S.zones[z]/zt*100)}%</span>`).join('')}</div>`);
+  }
+  // 8. scarpe
+  if(S.shoeList.length){
+    const [n,k]=S.shoeList[0];
+    out.push(`<div class="wr-ey">La scarpa dell'anno</div><div class="wr-mid"><b>${escGear(n)}</b></div>
+      <div class="wr-txt">${wrKm(k)} km insieme, il ${Math.round(k/S.km*100)}% di tutto l'anno.</div>
+      <div class="wr-list">${S.shoeList.slice(1,4).map(([n,k])=>`<div class="wr-row"><span>${escGear(n)}</span><b>${wrKm(k)} km</b></div>`).join('')}</div>`);
+  }
+  // 9. riepilogo
+  const pb=S.races.length?S.races.reduce((m,r)=>wrSec(r.risultato.tempo)<wrSec(m.risultato.tempo)?r:m):null;
+  out.push(`<div class="wr-sum">
+      <div class="wr-sum-h"><svg class="brand-word" aria-label="Dura"><use href="#dura-word"/></svg><span>${S.year}</span></div>
+      <div class="wr-list">
+        <div class="wr-row"><span>Chilometri</span><b>${wrKm(S.km)}</b></div>
+        <div class="wr-row"><span>Corse</span><b>${S.runs.length}</b></div>
+        <div class="wr-row"><span>Ore</span><b>${Math.round(S.sec/3600)}</b></div>
+        <div class="wr-row"><span>Corsa più lunga</span><b>${wrKm1(L.distance_m/1000)} km</b></div>
+        <div class="wr-row"><span>Mese più forte</span><b>${WR_MESI[S.topM]}</b></div>
+        ${pb?`<div class="wr-row"><span>Miglior gara</span><b>${pb.risultato.tempo}</b></div>`:''}
+      </div>
+    </div>
+    ${S.next?`<div class="wr-txt" style="text-align:center;max-width:none;">Prossima: <b>${escGear(S.next.gara)}</b>, obiettivo ${S.next.obiettivo.tempo}.</div>`:''}`);
+  return out;
+}
+
+function openWrapped(){
+  const S=wrappedStats(wrappedYear());
+  if(!S)return;
+  toggleMenu(false);
+  let el=document.getElementById('wr');
+  if(!el){el=document.createElement('div');el.id='wr';el.className='wr';el.setAttribute('role','dialog');el.setAttribute('aria-label','Il tuo anno');document.body.appendChild(el);
+    el.addEventListener('click',e=>{if(e.target.closest('.icon-btn'))return;const x=e.clientX/window.innerWidth;wrGo(x<.3?-1:1);});}
+  const slides=wrappedSlides(S);
+  WR={i:0,n:slides.length,year:S.year};
+  el.innerHTML=`<div class="wr-top"><div class="wr-bars">${slides.map(()=>'<div class="wr-bar"><i></i></div>').join('')}</div>
+      <button class="icon-btn" onclick="closeWrapped()" aria-label="Chiudi"><span class="close-x"></span></button></div>
+    <div class="wr-stage">${slides.map(h=>`<section class="wr-slide">${h}</section>`).join('')}</div>
+    <div class="wr-hint">Tocca per andare avanti</div>`;
+  document.body.style.overflow='hidden';
+  requestAnimationFrame(()=>{el.classList.add('open');wrShow();});
+  document.addEventListener('keydown',wrKey);
+}
+function closeWrapped(){
+  const el=document.getElementById('wr');if(!el)return;
+  el.classList.remove('open');document.body.style.overflow='';
+  document.removeEventListener('keydown',wrKey);
+  if(new URLSearchParams(location.search).has('wrapped'))try{history.replaceState(null,'',location.pathname+location.hash);}catch(e){}
+}
+function wrKey(e){if(e.key==='Escape')closeWrapped();else if(e.key==='ArrowRight'||e.key===' ')wrGo(1);else if(e.key==='ArrowLeft')wrGo(-1);}
+function wrGo(d){
+  const i=WR.i+d;
+  if(i>=WR.n){closeWrapped();return;}
+  if(i<0)return;
+  WR.i=i;wrShow();
+}
+function wrShow(){
+  const el=document.getElementById('wr');
+  el.querySelectorAll('.wr-slide').forEach((s,k)=>{s.classList.toggle('on',k===WR.i);s.classList.toggle('past',k<WR.i);});
+  el.querySelectorAll('.wr-bar').forEach((b,k)=>b.classList.toggle('on',k<=WR.i));
+  el.querySelector('.wr-hint').style.visibility=WR.i===0?'visible':'hidden';
+  const s=el.querySelectorAll('.wr-slide')[WR.i];
+  const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // barre dei mesi che crescono e numeri che contano fino al valore
+  s.querySelectorAll('.wr-m i[data-h]').forEach(b=>{b.style.height='0';requestAnimationFrame(()=>requestAnimationFrame(()=>b.style.height=b.dataset.h+'px'));});
+  s.querySelectorAll('[data-count]').forEach(n=>{
+    const to=+n.dataset.count,dec=!!n.dataset.dec,fmt=v=>dec?wrKm1(v):wrKm(v);
+    if(still){n.textContent=fmt(to);return;}
+    const t0=performance.now(),dur=900;
+    const step=t=>{const k=Math.min((t-t0)/dur,1),e=1-Math.pow(1-k,3);n.textContent=fmt(to*e);if(k<1)requestAnimationFrame(step);};
+    requestAnimationFrame(step);
+  });
+}
+function renderWrappedEntry(){
+  const b=document.getElementById('nav-wrapped'),y=wrappedYear();
+  b.hidden=!ALL_ACTIVITIES.some(a=>a.date&&a.date.startsWith(y));
+  b.textContent='Il tuo '+y;
 }
 </script>
 </body>

@@ -53,6 +53,7 @@ data/
   preparazioni.json         elenco delle gare (in corso e passate)
   preparazioni/             piani archiviati delle gare passate
   activities.json           corse da Garmin Connect
+  strava.json               corse 2026 fatte prima dell'orologio (da Strava, fisso)
   gear.json, gear/          scarpe e foto
   gps.enc.json              percorsi GPS, cifrati
   salute.enc.json           sonno, HRV e passi, cifrati
@@ -63,6 +64,7 @@ scripts/
   backfill_dettagli.py      riscarica i dettagli delle corse passate
   strava_sync.py            allinea le scarpe su Strava (spento)
   strava_autorizza.py       collega Strava una volta sola
+  importa_strava.py         importa le corse dall'archivio esportato da Strava
 .github/workflows/          azioni automatiche
 ```
 
