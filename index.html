@@ -233,6 +233,7 @@ body[data-page="lifestyle"] .page-title-only{display:block;}
 .chart-title{font-size:15px;font-weight:600;margin-bottom:12px;}
 .chart-c{position:relative;height:200px;}
 .chart-c.tall{height:260px;}
+.week-legend{margin-top:12px;min-height:16px;}
 .data-note{font-size:12px;color:var(--text2);margin-top:10px;line-height:1.45;}
 .zone-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;}
 .zone-tbl{width:100%;border-collapse:collapse;}
@@ -544,12 +545,12 @@ html[data-dir="back"]::view-transition-new(root){animation-name:vt-in-back;}
   <div class="pred-box" id="pred-stats"></div>
   <div class="stat-grid" id="forma-stats"></div>
   <div class="chart-wrap"><div class="chart-title">Tempo in zona</div><div class="zone-scroll" id="forma-zones"></div><div class="data-note" id="forma-zones-note"></div></div>
-  <div class="chart-wrap"><div class="chart-title">Tempo in zona per settimana</div><div class="chart-c"><canvas id="cZoneW"></canvas></div></div>
-  <div class="chart-wrap"><div class="chart-title">Training effect medio per settimana</div><div class="chart-c"><canvas id="cTE"></canvas></div><div class="act-hrzone-legend" id="te-legend" style="margin-top:12px;"></div></div>
+  <div class="chart-wrap"><div class="chart-title">Tempo in zona per settimana</div><div class="chart-c"><canvas id="cZoneW"></canvas></div><div class="act-hrzone-legend week-legend" id="zonew-legend"></div></div>
+  <div class="chart-wrap"><div class="chart-title">Training effect medio per settimana</div><div class="chart-c"><canvas id="cTE"></canvas></div><div class="act-hrzone-legend week-legend" id="te-legend"></div></div>
   <div class="block-title">Piano e reale</div>
   <div class="stat-grid" id="comp-stats"></div>
-  <div class="chart-wrap"><div class="chart-title">Km piano e reali</div><div class="chart-c"><canvas id="cKm"></canvas></div></div>
-  <div class="chart-wrap"><div class="chart-title">Sedute fatte per settimana</div><div class="chart-c"><canvas id="cComp"></canvas></div></div>
+  <div class="chart-wrap"><div class="chart-title">Km piano e reali</div><div class="chart-c"><canvas id="cKm"></canvas></div><div class="act-hrzone-legend week-legend" id="km-legend"></div></div>
+  <div class="chart-wrap"><div class="chart-title">Sedute fatte per settimana</div><div class="chart-c"><canvas id="cComp"></canvas></div><div class="act-hrzone-legend week-legend" id="comp-legend"></div></div>
   <div class="block-title">Scarpe</div>
   <div><div id="scarpe-list"></div><div class="strava-todo" id="strava-todo" role="status"></div><div class="data-note">Km e attività da Garmin Connect, più i km fatti prima di Garmin (da Strava). La barra indica la durata impostata su Garmin.</div></div>
   <div class="block-title">Mappa</div>
@@ -1075,8 +1076,8 @@ function buildDashboard(activities){
     const kmP=run.reduce((s,p)=>s+plannedKm(p),0);
     const end=new Date(mon);end.setDate(end.getDate()+6);
     const isPastW=end.toISOString().slice(0,10)<TODAY;
-    return{label:`S${wi+1}`,pct:due?Math.round(dn/due*100):null,kmR:+kmR.toFixed(1),kmP:+kmP.toFixed(1),run:due,done:dn,isPast:isPastW,hasRun:run.length>0};
-  }).filter(d=>d.hasRun);
+    return{label:`S${wi+1}`,pct:due?Math.round(dn/due*100):null,kmR:+kmR.toFixed(1),kmP:+kmP.toFixed(1),run:due,done:dn,isPast:isPastW};
+  });
 
   const totP=compW.reduce((s,w)=>s+w.run,0),totD=compW.reduce((s,w)=>s+w.done,0);
 
@@ -1091,22 +1092,27 @@ function buildDashboard(activities){
     ['cComp','cKm'].forEach(id=>{const old=Chart.getChart(id);if(old)old.destroy();});
     Chart.defaults.color='rgba(60,60,67,.6)';Chart.defaults.borderColor='rgba(60,60,67,.12)';
     Chart.defaults.font.family=getComputedStyle(document.documentElement).getPropertyValue('--font');Chart.defaults.font.size=12;
-    const pastW=compW.filter(w=>w.kmR>0||w.done>0);
     const SPEEDO=['#34C759','#8BD455','#FFCC00','#FF9500','#FF3B30','#991b1b'];
     const speedoComp=w=>{if(w.pct>=84)return SPEEDO[0];if(w.pct>=67)return SPEEDO[1];if(w.pct>=50)return SPEEDO[2];if(w.pct>=34)return SPEEDO[3];if(w.pct>=17)return SPEEDO[4];return SPEEDO[5];};
 
     new Chart(document.getElementById('cComp'),{type:'bar',data:{
-      labels:pastW.map(w=>w.label),
-      datasets:[{data:pastW.map(w=>w.pct),backgroundColor:pastW.map(w=>speedoComp(w)),borderRadius:8}]
-    },options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{y:{max:100,ticks:{callback:v=>v+'%',font:{size:12}},grid:{color:'rgba(60,60,67,.08)'}},x:{ticks:{font:{size:12}},grid:{display:false}}}}});
+      labels:compW.map(w=>w.label),
+      datasets:[{data:compW.map(w=>w.pct),backgroundColor:compW.map(w=>speedoComp(w)),borderRadius:4}]
+    },options:{responsive:true,maintainAspectRatio:false,datasets:{bar:WEEK_BAR},
+      plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>{const w=compW[c.dataIndex];return `${w.done}/${w.run} sedute · ${w.pct}%`;}}}},
+      scales:{x:AXIS_X,y:{...Y_FIT,min:0,max:100,ticks:{stepSize:20,callback:v=>v+'%',font:{size:12}},grid:GRID_Y}}}});
+    document.getElementById('comp-legend').innerHTML=weekLegend([[SPEEDO[0],'84% e oltre'],[SPEEDO[1],'67–83%'],[SPEEDO[2],'50–66%'],[SPEEDO[3],'34–49%'],[SPEEDO[4],'sotto il 34%']]);
 
     new Chart(document.getElementById('cKm'),{type:'bar',data:{
       labels:compW.map(w=>w.label),
       datasets:[
-        {label:'Piano',data:compW.map(w=>w.kmP),backgroundColor:'rgba(60,60,67,0.25)',borderRadius:6},
-        {label:'Reale',data:compW.map(w=>w.kmR||null),backgroundColor:'#007AFF',borderRadius:6},
+        {label:'Piano',data:compW.map(w=>w.kmP||null),backgroundColor:'rgba(60,60,67,0.18)',borderRadius:4,order:2},
+        {label:'Reale',data:compW.map(w=>w.kmR||null),backgroundColor:'#007AFF',borderRadius:4,order:1,barPercentage:.45},
       ]
-    },options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{y:{ticks:{callback:v=>v+' km',font:{size:12}},grid:{color:'rgba(60,60,67,.08)'}},x:{ticks:{font:{size:12},maxRotation:0},grid:{display:false}}}}});
+    },options:{responsive:true,maintainAspectRatio:false,interaction:{mode:'index',intersect:false},datasets:{bar:{...WEEK_BAR,grouped:false}},
+      plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>`${c.dataset.label}: ${c.parsed.y.toFixed(1)} km`}}},
+      scales:{x:AXIS_X,y:{...Y_FIT,min:0,ticks:{callback:v=>v+' km',font:{size:12}},grid:GRID_Y}}}});
+    document.getElementById('km-legend').innerHTML=weekLegend([['rgba(60,60,67,0.18)','Piano'],['#007AFF','Reale']]);
 
     renderForma(activities);
     renderRecupero();
@@ -1134,9 +1140,14 @@ const clockHours=s=>{const [h,m]=s.split(':').map(Number);return h+m/60;};
 const avg=a=>a.reduce((s,x)=>s+x,0)/a.length;
 const statHtml=c=>`<div class="stat-box"><div class="st-lbl">${c.l}</div><div class="st-val">${c.v}</div><div class="st-sub">${c.s}</div></div>`;
 const newChart=(id,cfg)=>{const old=Chart.getChart(id);if(old)old.destroy();return new Chart(document.getElementById(id),cfg);};
-const LEGEND_BOTTOM={position:'bottom',labels:{usePointStyle:true,pointStyle:'rectRounded',boxWidth:8,boxHeight:8,padding:14,font:{size:12}}};
 const AXIS_X={ticks:{font:{size:12},maxRotation:0,autoSkipPadding:10},grid:{display:false}};
 const GRID_Y={color:'rgba(60,60,67,.08)'};
+// Grafici settimanali di Progressi: tutte le settimane della preparazione (le future
+// restano vuote), asse Y della stessa larghezza, stesse barre e legenda in HTML
+// sotto il grafico, cosi' le aree dei quattro grafici sono identiche e allineate.
+const WEEK_BAR={barPercentage:.75,categoryPercentage:.9,maxBarThickness:20};
+const Y_FIT={afterFit:s=>{s.width=52;}};
+const weekLegend=items=>items.map(([c,t])=>`<div class="act-hrzone-legend-item"><div class="act-hrzone-dot" style="background:${c};"></div>${t}</div>`).join('');
 
 const GEAR_JSON='./data/gear.json';
 let GEAR_LIST=[];
@@ -1247,7 +1258,7 @@ function renderForma(activities){
   if(!PREP_RANGE)return;
   const {from,to}=PREP_RANGE;
   const acts=(activities||[]).filter(a=>a.date&&a.date>=from&&a.date<=to);
-  const weeks=PREP_RANGE.weeks.filter(w=>w<=to);
+  const weeks=PREP_RANGE.weeks; // tutte, le future restano vuote
   const wLabel=w=>'S'+(PREP_RANGE.weeks.indexOf(w)+1);
   const inWeek=(a,w)=>a.date>=w&&a.date<=dateAdd(w,6);
   const peak=acts.reduce((b,a)=>a.max_hr&&(!b||a.max_hr>b.max_hr)?a:b,null);
@@ -1311,13 +1322,14 @@ function renderForma(activities){
   document.getElementById('cZoneW').closest('.chart-wrap').style.display=totSec?'':'none';
   // valori non arrotondati, cosi' ogni barra arriva esattamente al 100%
   const weekPct=(w,k)=>{if(!byWeek[w])return null;const t=keys.reduce((s,x)=>s+byWeek[w][x],0);return byWeek[w][k]/t*100;};
-  const zWeeks=weeks; // tutte le settimane della preparazione
+  const zWeeks=weeks;
   newChart('cZoneW',{type:'bar',data:{
     labels:zWeeks.map(wLabel),
     datasets:keys.map(k=>({label:HRZONE_LABELS[k],data:zWeeks.map(w=>weekPct(w,k)),backgroundColor:HRZONE_COLORS[k],borderWidth:0,borderRadius:0}))
-  },options:{responsive:true,maintainAspectRatio:false,interaction:{mode:'index',intersect:false},datasets:{bar:{barPercentage:.75,categoryPercentage:.9,maxBarThickness:28}},
-    plugins:{legend:LEGEND_BOTTOM,tooltip:{filter:c=>c.parsed.y>=0.5,callbacks:{title:i=>{const w=zWeeks[i[0].dataIndex];return `${i[0].label} · settimana del ${fmtDtShort(w)}${estWeek.has(w)?' · stima dai parziali':''}`;},label:c=>`${c.dataset.label}: ${c.parsed.y.toFixed(0)}%`}}},
-    scales:{x:{...AXIS_X,stacked:true},y:{stacked:true,min:0,max:100,ticks:{callback:v=>v+'%',font:{size:12}},grid:GRID_Y}}}});
+  },options:{responsive:true,maintainAspectRatio:false,interaction:{mode:'index',intersect:false},datasets:{bar:WEEK_BAR},
+    plugins:{legend:{display:false},tooltip:{filter:c=>c.parsed.y>=0.5,callbacks:{title:i=>{const w=zWeeks[i[0].dataIndex];return `${i[0].label} · settimana del ${fmtDtShort(w)}${estWeek.has(w)?' · stima dai parziali':''}`;},label:c=>`${c.dataset.label}: ${c.parsed.y.toFixed(0)}%`}}},
+    scales:{x:{...AXIS_X,stacked:true},y:{...Y_FIT,stacked:true,min:0,max:100,ticks:{stepSize:20,callback:v=>v+'%',font:{size:12}},grid:GRID_Y}}}});
+  document.getElementById('zonew-legend').innerHTML=weekLegend(keys.map(k=>[HRZONE_COLORS[k],HRZONE_LABELS[k]]));
 
   // Training effect
   // media delle corse di ogni settimana, sulle stesse settimane degli altri grafici
@@ -1329,13 +1341,13 @@ function renderForma(activities){
       {label:'Aerobico',data:teW.map(rs=>teAvg(rs,a=>a.training_effect_aerobic)),backgroundColor:'#007AFF',borderRadius:4,order:2},
       {label:'Anaerobico',data:teW.map(rs=>teAvg(rs,a=>a.training_effect_anaerobic||0)),backgroundColor:'#C7C7CC',borderRadius:4,order:1},
     ]
-  },options:{responsive:true,maintainAspectRatio:false,interaction:{mode:'index',intersect:false},datasets:{bar:{grouped:false,barPercentage:.75,categoryPercentage:.9,maxBarThickness:20}},
+  },options:{responsive:true,maintainAspectRatio:false,interaction:{mode:'index',intersect:false},datasets:{bar:{...WEEK_BAR,grouped:false}},
     plugins:{legend:{display:false},tooltip:{callbacks:{
       title:i=>{const n=teW[i[0].dataIndex].length;return `${i[0].label} · ${n} ${n===1?'corsa':'corse'}`;},
       label:c=>`${c.datasetIndex===0?'Aerobico':'Anaerobico'} ${c.parsed.y.toFixed(1)}`,
     }}},
-    scales:{x:AXIS_X,y:{min:0,max:5,ticks:{stepSize:1,font:{size:12}},grid:GRID_Y}}}});
-  document.getElementById('te-legend').innerHTML=`<div class="act-hrzone-legend-item"><div class="act-hrzone-dot" style="background:#007AFF;"></div>Aerobico</div><div class="act-hrzone-legend-item"><div class="act-hrzone-dot" style="background:#C7C7CC;"></div>Anaerobico</div>`;
+    scales:{x:AXIS_X,y:{...Y_FIT,min:0,max:5,ticks:{stepSize:1,font:{size:12}},grid:GRID_Y}}}});
+  document.getElementById('te-legend').innerHTML=weekLegend([['#007AFF','Aerobico'],['#C7C7CC','Anaerobico']]);
 }
 
 function renderNextWorkout(){
