@@ -1290,6 +1290,30 @@ def build_activity(act, laps_raw, gear_name=None, gear_km=None, gps_polyline=Non
     }
 
 
+def build_other_activity(act):
+    """Attivita' che non e' una corsa: solo il riassunto, senza percorso GPS.
+    Durata in movimento quando c'e' (una camminata con l'orologio lasciato
+    acceso non deve durare ore), altrimenti quella totale (es. calcetto)."""
+    dist = act.get("distance") or 0
+    dur  = act.get("movingDuration") or act.get("duration") or 0
+    hr   = act.get("averageHR") or act.get("averageHeartRate")
+    max_hr = act.get("maxHR") or act.get("maxHeartRate")
+    return {
+        "garmin_id":      act.get("activityId"),
+        "date":           activity_date(act),
+        "start_time":     act.get("startTimeLocal", "")[:19],
+        "type":           act.get("activityType",{}).get("typeKey","other"),
+        "distance_m":     round(dist),
+        "distance_km":    round(dist/1000, 2),
+        "duration_s":     round(dur),
+        "avg_hr":         round(hr) if hr else None,
+        "max_hr":         round(max_hr) if max_hr else None,
+        "calories":       act.get("calories"),
+        "elevation_gain": round(act["elevationGain"]) if act.get("elevationGain") is not None else None,
+        "fetched_at":     datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+    }
+
+
 # ══════════════════════════════════════════════════════════════════════════════
 # SEZIONE 5b — GARMIN GEAR
 # ══════════════════════════════════════════════════════════════════════════════
@@ -1387,6 +1411,10 @@ def main():
         sys.exit(1)
 
     seen_ids ={a["garmin_id"] for a in data.get("activities",[])}
+    # Gli altri sport (camminate, calcetto, nuoto, bici...) stanno in un elenco a
+    # parte: voti, scarpe, zone e backfill restano solo per le corse.
+    data.setdefault("other_activities", [])
+    seen_ids |= {a["garmin_id"] for a in data["other_activities"]}
     log.info("Attivita gia salvate: %d", len(seen_ids))
 
     # Carica FC_MAX_HISTORY da data/fc_max_history.json (fonte di verita',
@@ -1448,6 +1476,16 @@ def main():
         and a.get("activityId") not in seen_ids
     ]
     log.info("Nuove attivita running: %d", len(new_acts))
+
+    new_other = [
+        a for a in activities
+        if a.get("activityType",{}).get("typeKey","") not in RUNNING_TYPES
+        and a.get("activityId") not in seen_ids
+    ]
+    for act in new_other:
+        rec = build_other_activity(act)
+        data["other_activities"].append(rec)
+        log.info("  Altro sport %s: %s", rec["date"], rec["type"])
 
     if not new_acts:
         log.info("Nessuna nuova attivita — procedo con backfill gear se necessario.")
@@ -1736,6 +1774,7 @@ def main():
         log.warning("Scarpe non aggiornate, restano i dati precedenti: %s", e)
 
     data["activities"].sort(key=lambda x: x.get("start_time",""), reverse=True)
+    data["other_activities"].sort(key=lambda x: x.get("start_time",""), reverse=True)
     data["last_updated"] = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
     gps_vault.seal(data, repo_path, map_password)

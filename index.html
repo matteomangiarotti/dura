@@ -763,6 +763,22 @@ function realHtml(real,p){
   return `<div class="act-n">${escGear(real.name||'Corsa')}</div><div class="act-m">${main}</div>${when?`<div class="act-s">${escGear(when)}</div>`:''}${laps}${gear}`;
 }
 
+// Altri sport (da Garmin: typeKey). Quelli non in elenco prendono il nome del tipo.
+const SPORT_NAMES={walking:'Camminata',hiking:'Escursione',cycling:'Bici',road_biking:'Bici da strada',mountain_biking:'Mountain bike',gravel_cycling:'Bici gravel',
+  indoor_cycling:'Bici indoor',virtual_ride:'Bici indoor',lap_swimming:'Nuoto in piscina',open_water_swimming:'Nuoto in acque libere',swimming:'Nuoto',
+  soccer:'Calcetto',strength_training:'Palestra',fitness_equipment:'Palestra',indoor_cardio:'Cardio',cardio:'Cardio',hiit:'HIIT',yoga:'Yoga',pilates:'Pilates',
+  tennis:'Tennis',padel:'Padel',basketball:'Basket',volleyball:'Pallavolo',elliptical:'Ellittica',indoor_rowing:'Vogatore',rowing:'Canottaggio',
+  stair_climbing:'Scale',skiing:'Sci',resort_skiing:'Sci',backcountry_skiing:'Scialpinismo',cross_country_skiing:'Sci di fondo',snowboarding:'Snowboard',
+  climbing:'Arrampicata',bouldering:'Boulder',multi_sport:'Multisport',other:'Altro'};
+const isRunAct=a=>!a.type||/running/.test(a.type);
+const sportName=t=>SPORT_NAMES[t]||(t?(t.charAt(0).toUpperCase()+t.slice(1)).replace(/_/g,' '):'Attività');
+const isSwim=a=>/swim/.test(a.type||'');
+const otherDist=a=>!a.distance_m?'':isSwim(a)?a.distance_m.toLocaleString('it-IT')+' m':(a.distance_m/1000).toFixed(1).replace('.',',')+' km';
+function otherHtml(a){
+  const main=[otherDist(a)?`<b>${otherDist(a)}</b>`:'',fmtT(a.duration_s),a.avg_hr?Math.round(a.avg_hr)+' bpm':''].filter(Boolean).join(' · ');
+  return `<div class="act-n">${escGear(sportName(a.type))}</div><div class="act-m">${main}</div>${a.start_time?`<div class="act-s">${a.start_time.slice(11,16)}</div>`:''}`;
+}
+
 const ICS_LOCAL        = './data/piano.ics';
 const ACTIVITIES_JSON  = './data/activities.json';
 const STRAVA_JSON      = './data/strava.json';
@@ -861,10 +877,10 @@ async function loadActivities(){
     try{const s=await fetch(fresh(STRAVA_JSON),{cache:'no-store'});if(s.ok)strava=(await s.json()).activities||[];}
     catch(e){console.warn('strava.json non disponibile:',e);}
     const garminDays=new Set((data.activities||[]).map(a=>a.date));
-    return {activities: [...(data.activities||[]),...strava.filter(a=>!garminDays.has(a.date))], hr_history: data.hr_history||[]};
+    return {activities: [...(data.activities||[]),...strava.filter(a=>!garminDays.has(a.date))], others: data.other_activities||[], hr_history: data.hr_history||[]};
   }catch(e){
     console.warn('activities.json non disponibile:',e);
-    return {activities:[], hr_history:[]};
+    return {activities:[], others:[], hr_history:[]};
   }
 }
 
@@ -968,6 +984,9 @@ function buildDashboard(activities){
     byDate[ds].push(a);
   });
 
+  const otherByDate={};
+  OTHER_ACTIVITIES.forEach(a=>{(otherByDate[a.date]=otherByDate[a.date]||[]).push(a);});
+
   // Prima corsa scaricata: prima di quel giorno non ci sono dati, non "sedute mancate".
   const DATA_FROM=(activities||[]).reduce((m,a)=>a.date&&(!m||a.date<m)?a.date:m,null)||TODAY;
   document.getElementById('h-sub').textContent=LAST_UPDATED
@@ -1047,7 +1066,11 @@ function buildDashboard(activities){
     const rowsAndCards=days.map(p=>{
       const d=new Date(p.date);
       const di=d.getDay()===0?6:d.getDay()-1;
-      const real=(byDate[p.date]||[])[0]||null; // prima attivita' del giorno
+      const real=(byDate[p.date]||[])[0]||null; // prima corsa del giorno (decide lo stato)
+      // tutte le attivita' del giorno (corse e altri sport), mostrate una volta sola
+      // anche se nel piano ci sono due sedute nello stesso giorno
+      const firstOfDay=days.find(x=>x.date===p.date)===p;
+      const dayActs=firstOfDay?[...(byDate[p.date]||[]),...(otherByDate[p.date]||[])].sort((a,b)=>(a.start_time||'').localeCompare(b.start_time||'')):[];
       const isToday=p.date===TODAY,isFut=p.date>TODAY;
       const isRace=!!PREP&&p.date===PREP.data;
 
@@ -1064,12 +1087,14 @@ function buildDashboard(activities){
       if(st!=='miss')badge=''; // come etichetta resta solo "Mancata"
 
       let realBox='';
-      if(real){
-        const detailId='dt_'+(real.garmin_id||p.date.replace(/-/g,''));
-        realBox=`<div class="real-box has-detail" onclick="openActivityDetail('${detailId}')" role="button" tabindex="0" onkeydown="if(event.key==='Enter')openActivityDetail('${detailId}')">
-          ${realHtml(real,p)}<span class="detail-btn" aria-hidden="true"></span>
-          <div id="${detailId}" style="display:none" data-activity="${encodeURIComponent(JSON.stringify(real))}"></div></div>`;
-      }else if(empty){realBox=`<div class="act-e">${empty}</div>`;}
+      if(dayActs.length){
+        realBox=dayActs.map(a=>{
+          const detailId='dt_'+(a.garmin_id||p.date.replace(/-/g,''));
+          return `<div class="real-box has-detail" onclick="openActivityDetail('${detailId}')" role="button" tabindex="0" onkeydown="if(event.key==='Enter')openActivityDetail('${detailId}')">
+          ${isRunAct(a)?realHtml(a,p):otherHtml(a)}<span class="detail-btn" aria-hidden="true"></span>
+          <div id="${detailId}" style="display:none" data-activity="${encodeURIComponent(JSON.stringify(a))}"></div></div>`;
+        }).join('');
+      }else if(empty&&firstOfDay){realBox=`<div class="act-e">${empty}</div>`;}
 
       const dayLbl=`${DN[di]} ${d.getDate()} ${fmtDt(p.date).split(' ')[1]}`;
       const tableRow=`<tr class="${isToday?'today-row':''}" data-day="${p.date}">
@@ -1578,8 +1603,9 @@ async function sync(){
   }
 
   document.getElementById('ld-txt').textContent='';
-  const {activities, hr_history}=await loadActivities();
+  const {activities, others, hr_history}=await loadActivities();
   ALL_ACTIVITIES=activities;
+  OTHER_ACTIVITIES=others;
 
   // FC max: priorita' a data/fc_max_history.json (fonte di verita', modificabile
   // dalla dashboard), fallback su hr_history dentro activities.json.
@@ -2068,6 +2094,7 @@ function openActivityDetail(detailId){
   const el=document.getElementById(detailId);
   if(!el)return;
   const act=JSON.parse(decodeURIComponent(el.getAttribute('data-activity')));
+  if(!isRunAct(act)){openOtherDetail(act);return;}
 
   // ── Metriche chiave (sempre le stesse 8, indipendentemente dall'allenamento) ──
   const metrics=[
@@ -2160,6 +2187,32 @@ function openActivityDetail(detailId){
   document.body.style.overflow='hidden';
 
   if(hasGps&&_gpsData)renderActMap();
+}
+
+function openOtherDetail(act){
+  const metrics=[
+    {lbl:'Durata',val:fmtHMS(act.duration_s)},
+    {lbl:'Distanza',val:otherDist(act)},
+    {lbl:'FC media',val:act.avg_hr!=null?Math.round(act.avg_hr)+' bpm':''},
+    {lbl:'FC max',val:act.max_hr!=null?Math.round(act.max_hr)+' bpm':''},
+    {lbl:'Dislivello +',val:act.elevation_gain?Math.round(act.elevation_gain)+' m':''},
+    {lbl:'Calorie',val:act.calories!=null?Math.round(act.calories)+' kcal':''},
+  ].filter(m=>m.val);
+  let container=document.getElementById('act-modal-container');
+  if(!container){container=document.createElement('div');container.id='act-modal-container';document.body.appendChild(container);}
+  container.innerHTML=`
+  <div class="act-modal-overlay" onclick="closeActivityDetail()"></div>
+  <div class="act-modal">
+    <div class="act-modal-hdr">
+      <button class="act-modal-close" onclick="closeActivityDetail()">✕</button>
+      <div class="act-modal-title">${escGear(sportName(act.type))}</div>
+      <div class="act-modal-sub">${act.date||''} ${act.start_time?act.start_time.slice(11,16):''}</div>
+    </div>
+    <div class="act-modal-body">
+      <div class="act-metrics-grid">${metrics.map(m=>`<div class="act-metric-box"><div class="act-metric-lbl">${m.lbl}</div><div class="act-metric-val">${m.val}</div></div>`).join('')}</div>
+    </div>
+  </div>`;
+  document.body.style.overflow='hidden';
 }
 
 function closeActivityDetail(){
@@ -2306,7 +2359,8 @@ async function saveFcMax(){
   }
 }
 
-let ALL_ACTIVITIES=[];
+let ALL_ACTIVITIES=[];  // solo corse: piano, grafici, scarpe, mappa
+let OTHER_ACTIVITIES=[]; // gli altri sport, mostrati nei giorni insieme alle corse
 const escGear=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
 // ── STRAVA ───────────────────────────────────────────────────────────────────
@@ -2457,7 +2511,16 @@ function wrappedSlides(S){
       <div class="wr-txt">${wrKm(k)} km insieme, il ${Math.round(k/S.km*100)}% di tutto l'anno.</div>
       <div class="wr-list">${S.shoeList.slice(1,4).map(([n,k])=>`<div class="wr-row"><span>${escGear(n)}</span><b>${wrKm(k)} km</b></div>`).join('')}</div>`);
   }
-  // 9. riepilogo
+  // 9. altri sport
+  const oth=OTHER_ACTIVITIES.filter(a=>a.date&&a.date.startsWith(S.year));
+  if(oth.length){
+    const by={};oth.forEach(a=>{const n=sportName(a.type);by[n]=by[n]||{n:0,s:0};by[n].n++;by[n].s+=a.duration_s||0;});
+    const list=Object.entries(by).sort((a,b)=>b[1].s-a[1].s);
+    out.push(`<div class="wr-ey">Non solo corsa</div><div class="wr-mid"><b>${oth.length}</b> attività di altri sport</div>
+      <div class="wr-txt">${fmtT(oth.reduce((t,a)=>t+(a.duration_s||0),0))} lontano dalla corsa.</div>
+      <div class="wr-list">${list.map(([n,v])=>`<div class="wr-row"><span>${escGear(n)}</span><b>${v.n} · ${fmtT(v.s)}</b></div>`).join('')}</div>`);
+  }
+  // 10. riepilogo
   const pb=S.races.length?S.races.reduce((m,r)=>wrSec(r.risultato.tempo)<wrSec(m.risultato.tempo)?r:m):null;
   out.push(`<div class="wr-sum">
       <div class="wr-sum-h"><svg class="brand-word" aria-label="Dura"><use href="#dura-word"/></svg><span>${S.year}</span></div>
