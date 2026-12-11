@@ -2612,29 +2612,64 @@ async function wrSlideImages(onStep){
   const word=document.getElementById('dura-word');
   const inlineWord=h=>h.replace(/<svg class="brand-word"[^>]*><use href="#dura-word"\/><\/svg>/g,
     `<svg class="brand-word" viewBox="${word.getAttribute('viewBox')}" style="color:var(--brand)">${word.innerHTML}</svg>`);
-  const imgs=[];
+  const slides=[];
   try{
     for(let i=0;i<WR.slides.length;i++){
       box.innerHTML=`<section class="wr-slide on">${inlineWord(WR.slides[i])}</section>`;
-      box.querySelectorAll('[data-count]').forEach(n=>{const v=+n.dataset.count;n.textContent=n.dataset.dec?wrKm1(v):wrKm(v);});
-      box.querySelectorAll('.wr-m i[data-h]').forEach(b=>b.style.height=b.dataset.h+'px');
-      imgs.push(await html2canvas(box,{scale:WR_SCALE,backgroundColor:'#ffffff',logging:false}));
+      const base=box.getBoundingClientRect();
+      const rel=el=>{const r=el.getBoundingClientRect();return {x:r.left-base.left,y:r.top-base.top,w:r.width,h:r.height};};
+      // numeri e barre si animano nel video come nell'app: si misurano qui,
+      // si nascondono nella foto della schermata e si disegnano fotogramma per fotogramma
+      const counts=[...box.querySelectorAll('[data-count]')].map(n=>{
+        const v=+n.dataset.count,dec=!!n.dataset.dec;n.textContent=dec?wrKm1(v):wrKm(v);
+        const cs=getComputedStyle(n);
+        const c={...rel(n),v,dec,font:`${cs.fontWeight} ${parseFloat(cs.fontSize)*WR_SCALE}px ${cs.fontFamily}`,color:cs.color,ls:parseFloat(cs.letterSpacing)||0};
+        n.style.visibility='hidden';return c;
+      });
+      const bars=[...box.querySelectorAll('.wr-m i[data-h]')].map(b=>{
+        b.style.height=b.dataset.h+'px';const c={...rel(b),color:getComputedStyle(b).backgroundColor};
+        b.style.visibility='hidden';return c;
+      });
+      const img=await html2canvas(box,{scale:WR_SCALE,backgroundColor:'#ffffff',logging:false});
+      slides.push({img,counts,bars});
       onStep(i+1,WR.slides.length);
     }
   }finally{box.remove();}
-  return imgs;
+  return slides;
 }
-function wrDrawFrame(ctx,imgs,t,hold,fade){
-  // t in secondi dall'inizio: indice della schermata e avanzamento della transizione
-  const per=hold+fade,i=Math.min(Math.floor(t/per),imgs.length-1),local=t-i*per;
-  const k=i<imgs.length-1&&local>hold?(local-hold)/fade:0;
-  const ease=x=>1-Math.pow(1-x,3),e=ease(k),dx=24*WR_SCALE;
-  ctx.fillStyle='#fff';ctx.fillRect(0,0,WR_VW,WR_VH);
-  ctx.globalAlpha=1-e;ctx.drawImage(imgs[i],-dx*e,0,WR_VW,WR_VH);
-  if(k>0){ctx.globalAlpha=e;ctx.drawImage(imgs[i+1],dx*(1-e),0,WR_VW,WR_VH);}
+// Una schermata al suo istante "local" (secondi da quando entra), spostata di dx px.
+function wrDrawSlide(ctx,sl,local,dx,alpha){
+  const k=WR_SCALE,ease=x=>1-Math.pow(1-Math.max(0,Math.min(1,x)),3);
+  ctx.globalAlpha=alpha;
+  ctx.drawImage(sl.img,dx,0,WR_VW,WR_VH);
+  const pc=ease(local/1.1),pb=ease((local-.15)/.9);
+  sl.counts.forEach(c=>{
+    ctx.font=c.font;ctx.fillStyle=c.color;ctx.textBaseline='alphabetic';
+    if('letterSpacing' in ctx)ctx.letterSpacing=(c.ls*k)+'px';
+    const txt=c.dec?wrKm1(c.v*pc):wrKm(c.v*pc);
+    const m=ctx.measureText('0');
+    const asc=m.fontBoundingBoxAscent||m.actualBoundingBoxAscent,desc=m.fontBoundingBoxDescent||0;
+    ctx.fillText(txt,c.x*k+dx,c.y*k+(c.h*k-(asc+desc))/2+asc);
+    if('letterSpacing' in ctx)ctx.letterSpacing='0px';
+  });
+  sl.bars.forEach(b=>{
+    const h=b.h*k*pb;if(h<1)return;
+    ctx.fillStyle=b.color;ctx.beginPath();ctx.roundRect(b.x*k+dx,(b.y+b.h)*k-h,b.w*k,h,Math.min(4*k,h/2));ctx.fill();
+  });
   ctx.globalAlpha=1;
+}
+function wrDrawFrame(ctx,slides,t,hold,fade){
+  // ogni schermata resta "hold" secondi, poi in "fade" secondi esce a sinistra
+  // mentre la successiva entra da destra (come nell'app, ma piu' visibile)
+  const per=hold+fade,n=slides.length,i=Math.min(Math.floor(t/per),n-1),local=t-i*per;
+  const k=i<n-1&&local>hold?(local-hold)/fade:0;
+  const e=k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2,dx=70*WR_SCALE;
+  ctx.fillStyle='#fff';ctx.fillRect(0,0,WR_VW,WR_VH);
+  const inA=i===0?Math.min(t/.4,1):1; // la prima entra dal bianco
+  wrDrawSlide(ctx,slides[i],i===0?t:local+fade,-dx*e,(1-e)*inA);
+  if(k>0)wrDrawSlide(ctx,slides[i+1],local-hold,dx*(1-e),e);
   // barre in alto come nell'app: quella corrente si riempie mentre la schermata resta
-  const n=imgs.length,pad=16*WR_SCALE,gap=4*WR_SCALE,y=24*WR_SCALE,h=3*WR_SCALE;
+  const pad=16*WR_SCALE,gap=4*WR_SCALE,y=24*WR_SCALE,h=3*WR_SCALE;
   const w=(WR_VW-2*pad-gap*(n-1))/n;
   for(let j=0;j<n;j++){
     const x=pad+j*(w+gap),fill=j<i?1:j>i?0:Math.min(local/hold,1);
@@ -2645,7 +2680,7 @@ function wrDrawFrame(ctx,imgs,t,hold,fade){
 // Video: con WebCodecs ogni fotogramma ha il suo istante preciso, quindi il
 // video e' fluido e lungo giusto anche se il telefono e' lento (e si fa piu'
 // in fretta del tempo reale). Senza WebCodecs si registra il canvas dal vivo.
-const WR_FPS=30,WR_HOLD=2,WR_FADE=.5;
+const WR_FPS=30,WR_HOLD=2,WR_FADE=.7;
 const wrTotal=n=>n*(WR_HOLD+WR_FADE)-WR_FADE+1.5; // il riepilogo resta un po' di piu'
 async function wrEncodeMp4(imgs,progress){
   if(!window.Mp4Muxer)await loadScript('https://cdn.jsdelivr.net/npm/mp4-muxer@5.2.2/build/mp4-muxer.min.js');
