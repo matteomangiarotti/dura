@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-12-15T03:28:37Z",
+  "last_updated": "2026-12-16T02:53:47Z",
   "activities": [
     {
       "garmin_id": 25360335365,
@@ -44817,6 +44817,20 @@
     }
   ],
   "other_activities": [
+    {
+      "garmin_id": 25407876414,
+      "date": "2026-12-15",
+      "start_time": "2026-12-15 21:03:00",
+      "type": "indoor_cardio",
+      "distance_m": 0,
+      "distance_km": 0.0,
+      "duration_s": 4240,
+      "avg_hr": 154,
+      "max_hr": 202,
+      "calories": 792.0,
+      "elevation_gain": null,
+      "fetched_at": "2026-12-16T02:53:34Z"
+    },
     {
       "garmin_id": 25036561245,
       "date": "2026-11-10",
