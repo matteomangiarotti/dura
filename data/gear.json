@@ -1,42 +1,24 @@
 [
   {
-    "name": "Nike Alphafly",
-    "label": "Nike Alphafly 3 rosa",
-    "km": 83.7,
-    "activities": 3,
-    "max_km": 500,
-    "first_used": "2026-11-08",
-    "last_used": "2026-12-26",
-    "photo": "./data/gear/5e730df0.jpg",
+    "name": "Nike Vomero",
+    "label": "Nike Vomero Plus bianche",
+    "km": 986.5,
+    "activities": 93,
+    "max_km": 800,
+    "first_used": "2026-04-23",
+    "last_used": "2026-12-27",
+    "photo": "./data/gear/b0ed86a1.jpg",
     "runs": [
+      {
+        "date": "2026-12-27",
+        "name": "Caronno Pertusella Running",
+        "km": 22.1
+      },
       {
         "date": "2026-12-26",
         "name": "Caronno Pertusella Running",
         "km": 8.13
       },
-      {
-        "date": "2026-11-29",
-        "name": "Florence - estra Florence Marathon (Firenze Marathon)",
-        "km": 42.56
-      },
-      {
-        "date": "2026-11-08",
-        "name": "Caronno Pertusella - Lungo chiave 32 km con ultimi 12",
-        "km": 33.01
-      }
-    ],
-    "status": "active"
-  },
-  {
-    "name": "Nike Vomero",
-    "label": "Nike Vomero Plus bianche",
-    "km": 956.3,
-    "activities": 91,
-    "max_km": 800,
-    "first_used": "2026-04-23",
-    "last_used": "2026-12-25",
-    "photo": "./data/gear/b0ed86a1.jpg",
-    "runs": [
       {
         "date": "2026-12-25",
         "name": "Caronno Pertusella Running",
@@ -814,6 +796,29 @@
         "date": "2026-06-18",
         "name": "Leuven - test 5km",
         "km": 10.01
+      }
+    ],
+    "status": "active"
+  },
+  {
+    "name": "Nike Alphafly",
+    "label": "Nike Alphafly 3 rosa",
+    "km": 75.6,
+    "activities": 2,
+    "max_km": 500,
+    "first_used": "2026-11-08",
+    "last_used": "2026-11-29",
+    "photo": "./data/gear/5e730df0.jpg",
+    "runs": [
+      {
+        "date": "2026-11-29",
+        "name": "Florence - estra Florence Marathon (Firenze Marathon)",
+        "km": 42.56
+      },
+      {
+        "date": "2026-11-08",
+        "name": "Caronno Pertusella - Lungo chiave 32 km con ultimi 12",
+        "km": 33.01
       }
     ],
     "status": "active"
