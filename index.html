@@ -518,7 +518,8 @@ html[data-dir="back"]::view-transition-new(root){animation-name:vt-in-back;}
 .wr-key i{width:9px;height:9px;border-radius:50%;}
 .wr-key i.alt{margin-left:8px;}
 .wr-key span{margin-left:auto;}
-@media (max-height:700px){#wr .wr-slide{padding-top:14px;padding-bottom:16px;}#wr .wr-big-s{font-size:56px;}}
+.wr-key-2{font-size:12px;color:var(--text2);margin-top:4px;}
+@media (max-height:700px){#wr .wr-slide{padding-top:14px;padding-bottom:16px;}#wr .wr-big-s{font-size:56px;}#wr .wr-sum-km{font-size:66px;margin:20px 0 18px;}#wr .wr-sum-g{gap:12px 16px;padding-top:16px;}#wr .wr-next{margin-top:16px;}}
 .wr-zbar{display:flex;height:14px;border-radius:7px;overflow:hidden;margin-top:28px;}
 .wr-zbar i{display:block;height:100%;}
 .wr-zleg{display:flex;justify-content:space-between;margin-top:8px;font-size:12px;color:var(--text2);}
@@ -527,12 +528,18 @@ html[data-dir="back"]::view-transition-new(root){animation-name:vt-in-back;}
 .wr-race div span{display:block;font-size:12px;color:var(--text2);margin-top:2px;}
 .wr-race b{font-size:22px;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums;}
 .wr-race.best b{color:var(--brand);}
-.wr-sum{border:.5px solid var(--sep);border-radius:var(--r);padding:22px 20px 8px;}
-.wr-sum-h{display:flex;justify-content:space-between;align-items:center;color:var(--brand);margin-bottom:6px;}
-.wr-sum-h .brand-word{height:16px;width:55px;}
-.wr-sum-h span{font-size:22px;font-weight:700;letter-spacing:-.02em;color:var(--text);}
-.wr-sum .wr-list{margin-top:10px;border-top:none;}
-.wr-sum .wr-row:last-child{border-bottom:none;}
+.wr-sum{border-radius:22px;padding:22px 22px 20px;background:var(--brand);color:#fff;}
+.wr-sum-h{display:flex;justify-content:space-between;align-items:center;}
+.wr-sum-h .brand-word{height:20px;width:68px;}
+.wr-sum-h span{font-size:20px;font-weight:600;letter-spacing:-.02em;}
+.wr-sum-km{font-size:80px;font-weight:700;line-height:1;letter-spacing:-.045em;margin:34px 0 26px;font-variant-numeric:tabular-nums;}
+.wr-sum-km small{font-size:26px;letter-spacing:-.01em;margin-left:6px;}
+.wr-sum-g{display:grid;grid-template-columns:1fr 1fr;gap:18px 16px;border-top:1px solid rgba(255,255,255,.35);padding-top:20px;}
+.wr-sum-g b{display:block;font-size:25px;font-weight:700;line-height:1.1;letter-spacing:-.025em;}
+.wr-sum-g span{display:block;font-size:13px;margin-top:3px;color:#fff;}
+.wr-next{text-align:center;margin-top:24px;}
+.wr-next span{display:block;font-size:14px;color:var(--text2);}
+.wr-next b{display:block;font-size:22px;font-weight:700;letter-spacing:-.02em;margin:3px 0 4px;}
 .wr-hint{font-size:12px;color:var(--text3);text-align:center;padding:0 0 14px;}
 .wr-dl{width:36px;height:36px;display:flex;align-items:center;justify-content:center;border:none;background:none;border-radius:50%;cursor:pointer;color:var(--text);}
 .wr-dl:hover{background:var(--fill);}
@@ -2538,7 +2545,8 @@ function wrYearHtml(S){
   return `<div class="wr-ey">Giorni di sport</div>
     <div class="wr-big wr-big-s"><span data-count="${tot}">0</span></div>
     <div class="wr-year">${cols}</div>
-    <div class="wr-key"><i class="run"></i>corsa${altri.size?'<i class="alt"></i>altro sport':''}<span>sotto: km del mese</span></div>`;
+    <div class="wr-key"><i class="run"></i>corsa${altri.size?'<i class="alt"></i>altro sport':''}<span>più grande = più km</span></div>
+    <div class="wr-key-2">In basso i km di ogni mese</div>`;
 }
 
 function wrappedSlides(S){
@@ -2577,19 +2585,16 @@ function wrappedSlides(S){
   }
   // 6. riepilogo
   const pb=S.races.length?S.races.reduce((m,r)=>wrSec(r.risultato.tempo)<wrSec(m.risultato.tempo)?r:m):null;
+  const sport=new Set([...S.runs,...OTHER_ACTIVITIES].map(a=>a.date).filter(d=>d&&d.startsWith(S.year))).size;
+  const dati=[[sport,'giorni di sport'],[S.runs.length,'corse'],[S.streak,'settimane di fila'],
+    [wrKm1(S.longest.distance_m/1000)+' km','corsa più lunga'],[wrKm1(S.wk[S.topW])+' km','settimana record'],
+    pb?[pb.risultato.tempo,'miglior gara']:[wrKm(S.elev)+' m','dislivello']];
   out.push(`<div class="wr-sum">
       <div class="wr-sum-h"><svg class="brand-word" aria-label="Dura"><use href="#dura-word"/></svg><span>${S.year}</span></div>
-      <div class="wr-list">
-        <div class="wr-row"><span>Chilometri</span><b>${wrKm(S.km)}</b></div>
-        <div class="wr-row"><span>Corse</span><b>${S.runs.length}</b></div>
-        <div class="wr-row"><span>Settimane di fila</span><b>${S.streak}</b></div>
-        <div class="wr-row"><span>Corsa più lunga</span><b>${wrKm1(S.longest.distance_m/1000)} km</b></div>
-        <div class="wr-row"><span>Settimana più carica</span><b>${wrKm1(S.wk[S.topW])} km</b></div>
-        <div class="wr-row"><span>Dislivello</span><b>${wrKm(S.elev)} m</b></div>
-        ${pb?`<div class="wr-row"><span>Miglior gara</span><b>${pb.risultato.tempo}</b></div>`:''}
-      </div>
+      <div class="wr-sum-km"><span data-count="${Math.round(S.km)}">0</span><small>km</small></div>
+      <div class="wr-sum-g">${dati.map(([v,t])=>`<div><b>${v}</b><span>${t}</span></div>`).join('')}</div>
     </div>
-    ${S.next?`<div class="wr-txt" style="text-align:center;max-width:none;">Prossima: <b>${escGear(S.next.gara)}</b>, obiettivo ${S.next.obiettivo.tempo}.</div>`:''}`);
+    ${S.next?`<div class="wr-next"><span>Prossima gara</span><b>${escGear(S.next.gara)}</b><span>${fmtLong(S.next.data)} · obiettivo ${S.next.obiettivo.tempo}</span></div>`:''}`);
   return out;
 }
 
@@ -2657,7 +2662,7 @@ async function wrSlideImages(onStep){
   // il logo e' un <use> verso un simbolo: html2canvas lo vuole disegnato per intero
   const word=document.getElementById('dura-word');
   const inlineWord=h=>h.replace(/<svg class="brand-word"[^>]*><use href="#dura-word"\/><\/svg>/g,
-    `<svg class="brand-word" viewBox="${word.getAttribute('viewBox')}" style="color:var(--brand)">${word.innerHTML}</svg>`);
+    `<svg class="brand-word" viewBox="${word.getAttribute('viewBox')}" style="color:#fff">${word.innerHTML}</svg>`);
   const slides=[];
   try{
     for(let i=0;i<WR.slides.length;i++){
