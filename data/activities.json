@@ -1,11 +1,10 @@
 {
-  "last_updated": "2026-12-28T12:03:24Z",
+  "last_updated": "2026-12-28T12:08:55Z",
   "activities": [
     {
       "garmin_id": 25519181819,
       "date": "2026-12-27",
-      "start_time": "2026-12-27 09:28:01",
-      "name": "Caronno Pertusella Running",
+      "name": "Corsa",
       "type": "running",
       "distance_m": 22097,
       "distance_km": 22.1,
@@ -376,8 +375,7 @@
     {
       "garmin_id": 25509775933,
       "date": "2026-12-26",
-      "start_time": "2026-12-26 12:04:51",
-      "name": "Caronno Pertusella Running",
+      "name": "Corsa",
       "type": "running",
       "distance_m": 8130,
       "distance_km": 8.13,
@@ -552,8 +550,7 @@
     {
       "garmin_id": 25504309692,
       "date": "2026-12-25",
-      "start_time": "2026-12-25 19:39:44",
-      "name": "Caronno Pertusella Running",
+      "name": "Corsa",
       "type": "running",
       "distance_m": 7097,
       "distance_km": 7.1,
@@ -714,8 +711,7 @@
     {
       "garmin_id": 25490458083,
       "date": "2026-12-24",
-      "start_time": "2026-12-24 08:28:26",
-      "name": "Caronno Pertusella - Fartlek piramide 1-2-3-4-3-2-1'",
+      "name": "Fartlek piramide 1-2-3-4-3-2-1'",
       "type": "running",
       "distance_m": 10481,
       "distance_km": 10.48,
@@ -1060,8 +1056,7 @@
     {
       "garmin_id": 25481122755,
       "date": "2026-12-23",
-      "start_time": "2026-12-23 09:35:20",
-      "name": "Caronno Pertusella Running",
+      "name": "Corsa",
       "type": "running",
       "distance_m": 10696,
       "distance_km": 10.7,
@@ -1264,8 +1259,7 @@
     {
       "garmin_id": 25457387839,
       "date": "2026-12-20",
-      "start_time": "2026-12-20 21:15:29",
-      "name": "Caronno Pertusella Running",
+      "name": "Corsa",
       "type": "running",
       "distance_m": 8284,
       "distance_km": 8.28,
@@ -1447,8 +1441,7 @@
     {
       "garmin_id": 25360335365,
       "date": "2026-12-11",
-      "start_time": "2026-12-11 09:24:53",
-      "name": "Caronno Pertusella Running",
+      "name": "Corsa",
       "type": "running",
       "distance_m": 8072,
       "distance_km": 8.07,
@@ -1612,8 +1605,7 @@
     {
       "garmin_id": 25336064994,
       "date": "2026-12-08",
-      "start_time": "2026-12-08 21:18:40",
-      "name": "Caronno Pertusella Running",
+      "name": "Corsa",
       "type": "running",
       "distance_m": 9087,
       "distance_km": 9.09,
@@ -1802,8 +1794,7 @@
     {
       "garmin_id": 25309994555,
       "date": "2026-12-06",
-      "start_time": "2026-12-06 12:47:49",
-      "name": "Caronno Pertusella Running",
+      "name": "Corsa",
       "type": "running",
       "distance_m": 9981,
       "distance_km": 9.98,
@@ -1992,8 +1983,7 @@
     {
       "garmin_id": 25289071354,
       "date": "2026-12-04",
-      "start_time": "2026-12-04 13:15:29",
-      "name": "Milan Running",
+      "name": "Corsa",
       "type": "running",
       "distance_m": 7602,
       "distance_km": 7.6,
@@ -2154,8 +2144,7 @@
     {
       "garmin_id": 25282055655,
       "date": "2026-12-03",
-      "start_time": "2026-12-03 19:18:22",
-      "name": "Caronno Pertusella Running",
+      "name": "Corsa",
       "type": "running",
       "distance_m": 5745,
       "distance_km": 5.75,
@@ -2277,8 +2266,7 @@
     {
       "garmin_id": 25233622801,
       "date": "2026-11-29",
-      "start_time": "2026-11-29 08:30:27",
-      "name": "Florence - estra Florence Marathon (Firenze Marathon)",
+      "name": "estra Florence Marathon (Firenze Marathon)",
       "type": "running",
       "distance_m": 42564,
       "distance_km": 42.56,
@@ -2933,8 +2921,7 @@
     {
       "garmin_id": 25217427309,
       "date": "2026-11-27",
-      "start_time": "2026-11-27 17:34:38",
-      "name": "Florence Running",
+      "name": "Corsa",
       "type": "running",
       "distance_m": 5236,
       "distance_km": 5.24,
@@ -3056,8 +3043,7 @@
     {
       "garmin_id": 25208105819,
       "date": "2026-11-26",
-      "start_time": "2026-11-26 17:58:42",
-      "name": "Florence - 7 km con 3 km a ritmo maratona",
+      "name": "7 km con 3 km a ritmo maratona",
       "type": "running",
       "distance_m": 7058,
       "distance_km": 7.06,
@@ -3220,8 +3206,7 @@
     {
       "garmin_id": 25193255034,
       "date": "2026-11-25",
-      "start_time": "2026-11-25 10:53:56",
-      "name": "Caronno Pertusella Running",
+      "name": "Corsa",
       "type": "running",
       "distance_m": 6014,
       "distance_km": 6.01,
@@ -3368,8 +3353,7 @@
     {
       "garmin_id": 25188620950,
       "date": "2026-11-24",
-      "start_time": "2026-11-24 20:46:55",
-      "name": "Arese Running",
+      "name": "Corsa",
       "type": "running",
       "distance_m": 7930,
       "distance_km": 7.93,
@@ -3530,8 +3514,7 @@
     {
       "garmin_id": 25164655121,
       "date": "2026-11-22",
-      "start_time": "2026-11-22 15:26:33",
-      "name": "Caronno Pertusella - Progressivo leggero 16 km",
+      "name": "Progressivo leggero 16 km",
       "type": "running",
       "distance_m": 17325,
       "distance_km": 17.32,
@@ -3832,8 +3815,7 @@
     {
       "garmin_id": 25148564438,
       "date": "2026-11-21",
-      "start_time": "2026-11-21 09:03:18",
-      "name": "Caronno Pertusella Running",
+      "name": "Corsa",
       "type": "running",
       "distance_m": 6739,
       "distance_km": 6.74,
@@ -3980,8 +3962,7 @@
     {
       "garmin_id": 25144793274,
       "date": "2026-11-20",
-      "start_time": "2026-11-20 20:11:51",
-      "name": "Caronno Pertusella Running",
+      "name": "Corsa",
       "type": "running",
       "distance_m": 6098,
       "distance_km": 6.1,
@@ -4128,8 +4109,7 @@
     {
       "garmin_id": 25124077427,
       "date": "2026-11-18",
-      "start_time": "2026-11-18 20:27:14",
-      "name": "Caronno Pertusella Running",
+      "name": "Corsa",
       "type": "running",
       "distance_m": 8059,
       "distance_km": 8.06,
@@ -4304,8 +4284,7 @@
     {
       "garmin_id": 25112291290,
       "date": "2026-11-17",
-      "start_time": "2026-11-17 19:30:54",
-      "name": "Caronno Pertusella - 3 x 2 km a ritmo maratona",
+      "name": "3 x 2 km a ritmo maratona",
       "type": "running",
       "distance_m": 13102,
       "distance_km": 13.1,
@@ -4557,8 +4536,7 @@
     {
       "garmin_id": 25091394027,
       "date": "2026-11-15",
-      "start_time": "2026-11-15 19:37:23",
-      "name": "Caronno Pertusella Running",
+      "name": "Corsa",
       "type": "running",
       "distance_m": 24011,
       "distance_km": 24.01,
@@ -4957,8 +4935,7 @@
     {
       "garmin_id": 25079670783,
       "date": "2026-11-14",
-      "start_time": "2026-11-14 19:12:35",
-      "name": "Caronno Pertusella Running",
+      "name": "Corsa",
       "type": "running",
       "distance_m": 6089,
       "distance_km": 6.09,
@@ -5105,8 +5082,7 @@
     {
       "garmin_id": 25067882484,
       "date": "2026-11-13",
-      "start_time": "2026-11-13 18:27:33",
-      "name": "Lainate Running",
+      "name": "Corsa",
       "type": "running",
       "distance_m": 5315,
       "distance_km": 5.31,
@@ -5243,8 +5219,7 @@
     {
       "garmin_id": 25056767300,
       "date": "2026-11-12",
-      "start_time": "2026-11-12 17:40:51",
-      "name": "Caronno Pertusella - 12 km con 8 km a ritmo maratona",
+      "name": "12 km con 8 km a ritmo maratona",
       "type": "running",
       "distance_m": 9099,
       "distance_km": 9.1,
@@ -5439,8 +5414,7 @@
     {
       "garmin_id": 25047431863,
       "date": "2026-11-11",
-      "start_time": "2026-11-11 20:12:13",
-      "name": "Caronno Pertusella Running",
+      "name": "Corsa",
       "type": "running",
       "distance_m": 7055,
       "distance_km": 7.06,
@@ -5601,8 +5575,7 @@
     {
       "garmin_id": 25008748673,
       "date": "2026-11-08",
-      "start_time": "2026-11-08 11:20:04",
-      "name": "Caronno Pertusella - Lungo chiave 32 km con ultimi 12",
+      "name": "Lungo chiave 32 km con ultimi 12",
       "type": "running",
       "distance_m": 33010,
       "distance_km": 33.01,
@@ -6131,8 +6104,7 @@
     {
       "garmin_id": 25001657467,
       "date": "2026-11-07",
-      "start_time": "2026-11-07 20:25:59",
-      "name": "Caronno Pertusella Running",
+      "name": "Corsa",
       "type": "running",
       "distance_m": 6080,
       "distance_km": 6.08,
@@ -6279,8 +6251,7 @@
     {
       "garmin_id": 24987143875,
       "date": "2026-11-06",
-      "start_time": "2026-11-06 14:31:54",
-      "name": "Caronno Pertusella Running",
+      "name": "Corsa",
       "type": "running",
       "distance_m": 8210,
       "distance_km": 8.21,
@@ -6455,8 +6426,7 @@
     {
       "garmin_id": 24967919462,
       "date": "2026-11-04",
-      "start_time": "2026-11-04 19:45:31",
-      "name": "Caronno Pertusella Running",
+      "name": "Corsa",
       "type": "running",
       "distance_m": 10190,
       "distance_km": 10.19,
@@ -6659,8 +6629,7 @@
     {
       "garmin_id": 24956268690,
       "date": "2026-11-03",
-      "start_time": "2026-11-03 20:00:18",
-      "name": "Caronno Pertusella - 3 x 2 km a ritmo maratona",
+      "name": "3 x 2 km a ritmo maratona",
       "type": "running",
       "distance_m": 14090,
       "distance_km": 14.09,
@@ -6926,8 +6895,7 @@
     {
       "garmin_id": 24943947957,
       "date": "2026-11-02",
-      "start_time": "2026-11-02 19:14:47",
-      "name": "Caronno Pertusella - Lungo progressivo specifico 24 k",
+      "name": "Lungo progressivo specifico 24 k",
       "type": "running",
       "distance_m": 24190,
       "distance_km": 24.19,
@@ -7315,8 +7283,7 @@
     {
       "garmin_id": 24920394688,
       "date": "2026-10-31",
-      "start_time": "2026-10-31 17:53:03",
-      "name": "Caronno Pertusella Running",
+      "name": "Corsa",
       "type": "running",
       "distance_m": 10004,
       "distance_km": 10.0,
@@ -7519,8 +7486,7 @@
     {
       "garmin_id": 24901582158,
       "date": "2026-10-30",
-      "start_time": "2026-10-30 08:11:13",
-      "name": "Caronno Pertusella Running",
+      "name": "Corsa",
       "type": "running",
       "distance_m": 8040,
       "distance_km": 8.04,
@@ -7695,8 +7661,7 @@
     {
       "garmin_id": 24897081687,
       "date": "2026-10-29",
-      "start_time": "2026-10-29 19:10:17",
-      "name": "Caronno Pertusella Running",
+      "name": "Corsa",
       "type": "running",
       "distance_m": 11529,
       "distance_km": 11.53,
@@ -7913,8 +7878,7 @@
     {
       "garmin_id": 24880961202,
       "date": "2026-10-28",
-      "start_time": "2026-10-28 12:33:40",
-      "name": "Caronno Pertusella - 4 x 2 km",
+      "name": "4 x 2 km",
       "type": "running",
       "distance_m": 15136,
       "distance_km": 15.14,
@@ -8218,8 +8182,7 @@
     {
       "garmin_id": 24873958629,
       "date": "2026-10-27",
-      "start_time": "2026-10-27 20:17:18",
-      "name": "Caronno Pertusella Running",
+      "name": "Corsa",
       "type": "running",
       "distance_m": 10141,
       "distance_km": 10.14,
@@ -8422,8 +8385,7 @@
     {
       "garmin_id": 24850844912,
       "date": "2026-10-25",
-      "start_time": "2026-10-25 18:14:23",
-      "name": "Caronno Pertusella - Lungo 28 km con 2 x 6 km a ritmo",
+      "name": "Lungo 28 km con 2 x 6 km a ritmo",
       "type": "running",
       "distance_m": 28008,
       "distance_km": 28.01,
@@ -8884,8 +8846,7 @@
     {
       "garmin_id": 24817765956,
       "date": "2026-10-22",
-      "start_time": "2026-10-22 19:17:11",
-      "name": "Caronno Pertusella - Progressivo marathon-support 14",
+      "name": "Progressivo marathon-support 14",
       "type": "running",
       "distance_m": 14176,
       "distance_km": 14.18,
@@ -9148,8 +9109,7 @@
     {
       "garmin_id": 24803715818,
       "date": "2026-10-21",
-      "start_time": "2026-10-21 16:07:36",
-      "name": "Lainate Running",
+      "name": "Corsa",
       "type": "running",
       "distance_m": 9122,
       "distance_km": 9.12,
@@ -9338,8 +9298,7 @@
     {
       "garmin_id": 24783327644,
       "date": "2026-10-19",
-      "start_time": "2026-10-19 19:31:41",
-      "name": "Caronno Pertusella Running",
+      "name": "Corsa",
       "type": "running",
       "distance_m": 32146,
       "distance_km": 32.15,
@@ -9839,8 +9798,7 @@
     {
       "garmin_id": 24752022124,
       "date": "2026-10-17",
-      "start_time": "2026-10-17 08:04:54",
-      "name": "Caronno Pertusella Running",
+      "name": "Corsa",
       "type": "running",
       "distance_m": 7644,
       "distance_km": 7.64,
@@ -10001,8 +9959,7 @@
     {
       "garmin_id": 24743711507,
       "date": "2026-10-16",
-      "start_time": "2026-10-16 12:28:10",
-      "name": "Caronno Pertusella Running",
+      "name": "Corsa",
       "type": "running",
       "distance_m": 8808,
       "distance_km": 8.81,
@@ -10177,8 +10134,7 @@
     {
       "garmin_id": 24712918953,
       "date": "2026-10-13",
-      "start_time": "2026-10-13 19:19:05",
-      "name": "Caronno Pertusella - 5 x 1600 m",
+      "name": "5 x 1600 m",
       "type": "running",
       "distance_m": 15146,
       "distance_km": 15.15,
@@ -10524,8 +10480,7 @@
     {
       "garmin_id": 24675598305,
       "date": "2026-10-10",
-      "start_time": "2026-10-10 14:38:25",
-      "name": "Caronno Pertusella - Lungo 30 km con 12 km a ritmo ma",
+      "name": "Lungo 30 km con 12 km a ritmo ma",
       "type": "running",
       "distance_m": 30092,
       "distance_km": 30.09,
@@ -11012,8 +10967,7 @@
     {
       "garmin_id": 24664616777,
       "date": "2026-10-09",
-      "start_time": "2026-10-09 17:14:24",
-      "name": "Caronno Pertusella Running",
+      "name": "Corsa",
       "type": "running",
       "distance_m": 8181,
       "distance_km": 8.18,
@@ -11188,8 +11142,7 @@
     {
       "garmin_id": 24655769103,
       "date": "2026-10-08",
-      "start_time": "2026-10-08 20:22:04",
-      "name": "Caronno Pertusella Running",
+      "name": "Corsa",
       "type": "running",
       "distance_m": 12041,
       "distance_km": 12.04,
@@ -11420,8 +11373,7 @@
     {
       "garmin_id": 24637709036,
       "date": "2026-10-07",
-      "start_time": "2026-10-07 11:29:49",
-      "name": "Caronno Pertusella - Test 10 km",
+      "name": "Test 10 km",
       "type": "running",
       "distance_m": 15007,
       "distance_km": 15.01,
@@ -11700,8 +11652,7 @@
     {
       "garmin_id": 24631285379,
       "date": "2026-10-06",
-      "start_time": "2026-10-06 19:56:09",
-      "name": "Caronno Pertusella Running",
+      "name": "Corsa",
       "type": "running",
       "distance_m": 10010,
       "distance_km": 10.01,
@@ -11904,8 +11855,7 @@
     {
       "garmin_id": 24607360254,
       "date": "2026-10-04",
-      "start_time": "2026-10-04 18:39:56",
-      "name": "Caronno Pertusella Running",
+      "name": "Corsa",
       "type": "running",
       "distance_m": 30006,
       "distance_km": 30.01,
@@ -12388,8 +12338,7 @@
     {
       "garmin_id": 24592945727,
       "date": "2026-10-03",
-      "start_time": "2026-10-03 17:35:16",
-      "name": "Caronno Pertusella Running",
+      "name": "Corsa",
       "type": "running",
       "distance_m": 8260,
       "distance_km": 8.26,
@@ -12564,8 +12513,7 @@
     {
       "garmin_id": 24581568366,
       "date": "2026-10-02",
-      "start_time": "2026-10-02 19:12:07",
-      "name": "Caronno Pertusella Running",
+      "name": "Corsa",
       "type": "running",
       "distance_m": 9032,
       "distance_km": 9.03,
@@ -12758,8 +12706,7 @@
     {
       "garmin_id": 24570601731,
       "date": "2026-10-01",
-      "start_time": "2026-10-01 19:43:09",
-      "name": "Caronno Pertusella - Progressivo 12 km",
+      "name": "Progressivo 12 km",
       "type": "running",
       "distance_m": 12110,
       "distance_km": 12.11,
@@ -12999,8 +12946,7 @@
     {
       "garmin_id": 24558378428,
       "date": "2026-09-30",
-      "start_time": "2026-09-30 19:32:44",
-      "name": "Caronno Pertusella Running",
+      "name": "Corsa",
       "type": "running",
       "distance_m": 10061,
       "distance_km": 10.06,
@@ -13203,8 +13149,7 @@
     {
       "garmin_id": 24545206508,
       "date": "2026-09-29",
-      "start_time": "2026-09-29 19:15:21",
-      "name": "Caronno Pertusella Running",
+      "name": "Corsa",
       "type": "running",
       "distance_m": 8003,
       "distance_km": 8.0,
@@ -13379,8 +13324,7 @@
     {
       "garmin_id": 24522050480,
       "date": "2026-09-27",
-      "start_time": "2026-09-27 19:07:00",
-      "name": "Caronno Pertusella - Lungo variato aerobico 25 km",
+      "name": "Lungo variato aerobico 25 km",
       "type": "running",
       "distance_m": 25008,
       "distance_km": 25.01,
@@ -13793,8 +13737,7 @@
     {
       "garmin_id": 24509142088,
       "date": "2026-09-26",
-      "start_time": "2026-09-26 19:42:45",
-      "name": "Caronno Pertusella Running",
+      "name": "Corsa",
       "type": "running",
       "distance_m": 8628,
       "distance_km": 8.63,
@@ -13969,8 +13912,7 @@
     {
       "garmin_id": 24496948763,
       "date": "2026-09-25",
-      "start_time": "2026-09-25 19:39:32",
-      "name": "Caronno Pertusella Running",
+      "name": "Corsa",
       "type": "running",
       "distance_m": 8116,
       "distance_km": 8.12,
@@ -14145,8 +14087,7 @@
     {
       "garmin_id": 24485346119,
       "date": "2026-09-24",
-      "start_time": "2026-09-24 19:14:46",
-      "name": "Caronno Pertusella - 5 x 1 km",
+      "name": "5 x 1 km",
       "type": "running",
       "distance_m": 13005,
       "distance_km": 13.0,
@@ -14436,8 +14377,7 @@
     {
       "garmin_id": 24468036947,
       "date": "2026-09-23",
-      "start_time": "2026-09-23 12:40:37",
-      "name": "Caronno Pertusella Running",
+      "name": "Corsa",
       "type": "running",
       "distance_m": 8253,
       "distance_km": 8.25,
@@ -14612,8 +14552,7 @@
     {
       "garmin_id": 24429907090,
       "date": "2026-09-20",
-      "start_time": "2026-09-20 09:52:07",
-      "name": "Munich - Lungo progressivo 28 km",
+      "name": "Lungo progressivo 28 km",
       "type": "running",
       "distance_m": 29511,
       "distance_km": 29.51,
@@ -15086,8 +15025,7 @@
     {
       "garmin_id": 24415917137,
       "date": "2026-09-19",
-      "start_time": "2026-09-19 09:23:12",
-      "name": "Munich Running",
+      "name": "Corsa",
       "type": "running",
       "distance_m": 8160,
       "distance_km": 8.16,
@@ -15262,8 +15200,7 @@
     {
       "garmin_id": 24405522209,
       "date": "2026-09-18",
-      "start_time": "2026-09-18 10:29:21",
-      "name": "Munich - 14 km con 8 km a ritmo maratona",
+      "name": "14 km con 8 km a ritmo maratona",
       "type": "running",
       "distance_m": 14134,
       "distance_km": 14.13,
@@ -15527,8 +15464,7 @@
     {
       "garmin_id": 24385552998,
       "date": "2026-09-16",
-      "start_time": "2026-09-16 17:23:21",
-      "name": "Caronno Pertusella - Corsa facile 10 km",
+      "name": "Corsa facile 10 km",
       "type": "running",
       "distance_m": 10006,
       "distance_km": 10.01,
@@ -15731,8 +15667,7 @@
     {
       "garmin_id": 24369680564,
       "date": "2026-09-15",
-      "start_time": "2026-09-15 13:01:13",
-      "name": "Caronno Pertusella - Fartlek lungo 12 km",
+      "name": "Fartlek lungo 12 km",
       "type": "running",
       "distance_m": 14004,
       "distance_km": 14.0,
@@ -16026,8 +15961,7 @@
     {
       "garmin_id": 24330630307,
       "date": "2026-09-12",
-      "start_time": "2026-09-12 09:15:39",
-      "name": "Caronno Pertusella - Lungo progressivo 25 km",
+      "name": "Lungo progressivo 25 km",
       "type": "running",
       "distance_m": 25003,
       "distance_km": 25.0,
@@ -16440,8 +16374,7 @@
     {
       "garmin_id": 24318075112,
       "date": "2026-09-11",
-      "start_time": "2026-09-11 08:32:12",
-      "name": "Caronno Pertusella - Recovery 8 km",
+      "name": "Recovery 8 km",
       "type": "running",
       "distance_m": 8004,
       "distance_km": 8.0,
@@ -16616,8 +16549,7 @@
     {
       "garmin_id": 24313336441,
       "date": "2026-09-10",
-      "start_time": "2026-09-10 19:22:20",
-      "name": "Caronno Pertusella - Progressivo aerobico 12 km",
+      "name": "Progressivo aerobico 12 km",
       "type": "running",
       "distance_m": 14647,
       "distance_km": 14.65,
@@ -16876,8 +16808,7 @@
     {
       "garmin_id": 24300233696,
       "date": "2026-09-09",
-      "start_time": "2026-09-09 18:51:20",
-      "name": "Caronno Pertusella - Corsa facile 10 km",
+      "name": "Corsa facile 10 km",
       "type": "running",
       "distance_m": 10006,
       "distance_km": 10.01,
@@ -17080,8 +17011,7 @@
     {
       "garmin_id": 24280314444,
       "date": "2026-09-08",
-      "start_time": "2026-09-08 08:28:30",
-      "name": "Caronno Pertusella - 8 x 800 m",
+      "name": "8 x 800 m",
       "type": "running",
       "distance_m": 14605,
       "distance_km": 14.61,
@@ -17441,8 +17371,7 @@
     {
       "garmin_id": 24263627785,
       "date": "2026-09-06",
-      "start_time": "2026-09-06 18:33:45",
-      "name": "Caronno Pertusella - Lungo progressivo 22 km",
+      "name": "Lungo progressivo 22 km",
       "type": "running",
       "distance_m": 22005,
       "distance_km": 22.0,
@@ -17817,8 +17746,7 @@
     {
       "garmin_id": 24250728196,
       "date": "2026-09-05",
-      "start_time": "2026-09-05 19:14:10",
-      "name": "Caronno Pertusella - Corsa facile 8 km + allunghi",
+      "name": "Corsa facile 8 km + allunghi",
       "type": "running",
       "distance_m": 9221,
       "distance_km": 9.22,
@@ -18161,8 +18089,7 @@
     {
       "garmin_id": 24238448036,
       "date": "2026-09-04",
-      "start_time": "2026-09-04 19:40:06",
-      "name": "Caronno Pertusella - Recovery 8 km",
+      "name": "Recovery 8 km",
       "type": "running",
       "distance_m": 8165,
       "distance_km": 8.16,
@@ -18333,8 +18260,7 @@
     {
       "garmin_id": 24226960302,
       "date": "2026-09-03",
-      "start_time": "2026-09-03 19:30:58",
-      "name": "Caronno Pertusella - 14 km con 8 km a 4:35–4:40",
+      "name": "14 km con 8 km a 4:35–4:40",
       "type": "running",
       "distance_m": 14153,
       "distance_km": 14.15,
@@ -18592,8 +18518,7 @@
     {
       "garmin_id": 24214349030,
       "date": "2026-09-02",
-      "start_time": "2026-09-02 19:27:54",
-      "name": "Caronno Pertusella Running",
+      "name": "Corsa",
       "type": "running",
       "distance_m": 12197,
       "distance_km": 12.2,
@@ -18820,8 +18745,7 @@
     {
       "garmin_id": 24185055953,
       "date": "2026-08-31",
-      "start_time": "2026-08-31 16:28:19",
-      "name": "Leuven Running",
+      "name": "Corsa",
       "type": "running",
       "distance_m": 10825,
       "distance_km": 10.82,
@@ -19009,8 +18933,7 @@
     {
       "garmin_id": 24106168980,
       "date": "2026-08-25",
-      "start_time": "2026-08-25 08:18:26",
-      "name": "Saint-Florent Running",
+      "name": "Corsa",
       "type": "running",
       "distance_m": 10194,
       "distance_km": 10.19,
@@ -19199,8 +19122,7 @@
     {
       "garmin_id": 24064827199,
       "date": "2026-08-21",
-      "start_time": "2026-08-21 20:02:01",
-      "name": "Broni Running",
+      "name": "Corsa",
       "type": "running",
       "distance_m": 18107,
       "distance_km": 18.11,
@@ -19511,8 +19433,7 @@
     {
       "garmin_id": 24052413516,
       "date": "2026-08-20",
-      "start_time": "2026-08-20 19:22:41",
-      "name": "Stradella Running",
+      "name": "Corsa",
       "type": "running",
       "distance_m": 9005,
       "distance_km": 9.01,
@@ -19696,8 +19617,7 @@
     {
       "garmin_id": 24032984347,
       "date": "2026-08-19",
-      "start_time": "2026-08-19 09:48:14",
-      "name": "Montù Beccaria - 5 x 1km",
+      "name": "5 x 1km",
       "type": "running",
       "distance_m": 10939,
       "distance_km": 10.94,
@@ -19957,8 +19877,7 @@
     {
       "garmin_id": 24025848926,
       "date": "2026-08-18",
-      "start_time": "2026-08-18 18:23:39",
-      "name": "Montù Beccaria Running",
+      "name": "Corsa",
       "type": "running",
       "distance_m": 10010,
       "distance_km": 10.01,
@@ -20157,8 +20076,7 @@
     {
       "garmin_id": 24000960799,
       "date": "2026-08-16",
-      "start_time": "2026-08-16 17:13:58",
-      "name": "Caronno Pertusella Running",
+      "name": "Corsa",
       "type": "running",
       "distance_m": 12311,
       "distance_km": 12.31,
@@ -20393,8 +20311,7 @@
     {
       "garmin_id": 23921149011,
       "date": "2026-08-10",
-      "start_time": "2026-08-10 17:52:40",
-      "name": "Lombok Utara Running",
+      "name": "Corsa",
       "type": "running",
       "distance_m": 7876,
       "distance_km": 7.88,
@@ -20551,8 +20468,7 @@
     {
       "garmin_id": 23908403533,
       "date": "2026-08-09",
-      "start_time": "2026-08-09 16:07:41",
-      "name": "Lombok Utara Running",
+      "name": "Corsa",
       "type": "running",
       "distance_m": 13876,
       "distance_km": 13.88,
@@ -20801,8 +20717,7 @@
     {
       "garmin_id": 24845960427,
       "date": "2026-08-07",
-      "start_time": "2026-08-07 13:36:33",
-      "name": "Manggarai Running",
+      "name": "Corsa",
       "type": "running",
       "distance_m": 625,
       "distance_km": 0.62,
@@ -20865,8 +20780,7 @@
     {
       "garmin_id": 23883564013,
       "date": "2026-08-07",
-      "start_time": "2026-08-07 12:16:28",
-      "name": "Manggarai Running",
+      "name": "Corsa",
       "type": "running",
       "distance_m": 228,
       "distance_km": 0.23,
@@ -20928,8 +20842,7 @@
     {
       "garmin_id": 23858767462,
       "date": "2026-08-05",
-      "start_time": "2026-08-05 15:33:36",
-      "name": "Manggarai Barat Running",
+      "name": "Corsa",
       "type": "running",
       "distance_m": 5499,
       "distance_km": 5.5,
@@ -21059,8 +20972,7 @@
     {
       "garmin_id": 23830384650,
       "date": "2026-08-03",
-      "start_time": "2026-08-03 06:46:17",
-      "name": "Treadmill Running",
+      "name": "Corsa",
       "type": "treadmill_running",
       "distance_m": 13550,
       "distance_km": 13.55,
@@ -21291,8 +21203,7 @@
     {
       "garmin_id": 23817833192,
       "date": "2026-08-02",
-      "start_time": "2026-08-02 06:55:58",
-      "name": "Jembrana Running",
+      "name": "Corsa",
       "type": "running",
       "distance_m": 5444,
       "distance_km": 5.44,
@@ -21427,8 +21338,7 @@
     {
       "garmin_id": 23809705404,
       "date": "2026-08-01",
-      "start_time": "2026-08-01 16:49:09",
-      "name": "Jembrana Running",
+      "name": "Corsa",
       "type": "running",
       "distance_m": 7089,
       "distance_km": 7.09,
@@ -21585,8 +21495,7 @@
     {
       "garmin_id": 23731777071,
       "date": "2026-07-25",
-      "start_time": "2026-07-25 20:48:05",
-      "name": "Caronno Pertusella Running",
+      "name": "Corsa",
       "type": "running",
       "distance_m": 22008,
       "distance_km": 22.01,
@@ -21953,8 +21862,7 @@
     {
       "garmin_id": 23712875361,
       "date": "2026-07-24",
-      "start_time": "2026-07-24 10:23:21",
-      "name": "Caronno Pertusella - medio aerobico 14km",
+      "name": "medio aerobico 14km",
       "type": "running",
       "distance_m": 18004,
       "distance_km": 18.0,
@@ -22270,8 +22178,7 @@
     {
       "garmin_id": 23705518113,
       "date": "2026-07-23",
-      "start_time": "2026-07-23 18:00:41",
-      "name": "Caronno Pertusella Running",
+      "name": "Corsa",
       "type": "running",
       "distance_m": 10236,
       "distance_km": 10.24,
@@ -22477,8 +22384,7 @@
     {
       "garmin_id": 23682308183,
       "date": "2026-07-21",
-      "start_time": "2026-07-21 20:12:52",
-      "name": "Caronno Pertusella - 5 x 1200",
+      "name": "5 x 1200",
       "type": "running",
       "distance_m": 11946,
       "distance_km": 11.95,
@@ -22807,8 +22713,7 @@
     {
       "garmin_id": 23658409523,
       "date": "2026-07-19",
-      "start_time": "2026-07-19 19:41:25",
-      "name": "Caronno Pertusella Running",
+      "name": "Corsa",
       "type": "running",
       "distance_m": 26009,
       "distance_km": 26.01,
@@ -23238,8 +23143,7 @@
     {
       "garmin_id": 23646246428,
       "date": "2026-07-18",
-      "start_time": "2026-07-18 20:26:59",
-      "name": "Caronno Pertusella Running",
+      "name": "Corsa",
       "type": "running",
       "distance_m": 10730,
       "distance_km": 10.73,
@@ -23438,8 +23342,7 @@
     {
       "garmin_id": 23632562916,
       "date": "2026-07-17",
-      "start_time": "2026-07-17 17:38:09",
-      "name": "Caronno Pertusella Running",
+      "name": "Corsa",
       "type": "running",
       "distance_m": 8673,
       "distance_km": 8.67,
@@ -23610,8 +23513,7 @@
     {
       "garmin_id": 23622852566,
       "date": "2026-07-16",
-      "start_time": "2026-07-16 19:47:31",
-      "name": "Caronno Pertusella - steady 15km",
+      "name": "steady 15km",
       "type": "running",
       "distance_m": 15005,
       "distance_km": 15.0,
@@ -23889,8 +23791,7 @@
     {
       "garmin_id": 23603306960,
       "date": "2026-07-15",
-      "start_time": "2026-07-15 07:58:21",
-      "name": "Caronno Pertusella Running",
+      "name": "Corsa",
       "type": "running",
       "distance_m": 12043,
       "distance_km": 12.04,
@@ -24117,8 +24018,7 @@
     {
       "garmin_id": 23590252613,
       "date": "2026-07-14",
-      "start_time": "2026-07-14 07:28:10",
-      "name": "Caronno Pertusella - 3 x 10' soglia",
+      "name": "3 x 10' soglia",
       "type": "running",
       "distance_m": 13018,
       "distance_km": 13.02,
@@ -24405,8 +24305,7 @@
     {
       "garmin_id": 23574951296,
       "date": "2026-07-12",
-      "start_time": "2026-07-12 19:52:23",
-      "name": "Caronno Pertusella Running",
+      "name": "Corsa",
       "type": "running",
       "distance_m": 26008,
       "distance_km": 26.01,
@@ -24829,8 +24728,7 @@
     {
       "garmin_id": 23554779475,
       "date": "2026-07-11",
-      "start_time": "2026-07-11 08:04:31",
-      "name": "Caronno Pertusella Running",
+      "name": "Corsa",
       "type": "running",
       "distance_m": 12004,
       "distance_km": 12.0,
@@ -25057,8 +24955,7 @@
     {
       "garmin_id": 23550287571,
       "date": "2026-07-10",
-      "start_time": "2026-07-10 19:20:42",
-      "name": "Caronno Pertusella Running",
+      "name": "Corsa",
       "type": "running",
       "distance_m": 8137,
       "distance_km": 8.14,
@@ -25229,8 +25126,7 @@
     {
       "garmin_id": 23532319820,
       "date": "2026-07-09",
-      "start_time": "2026-07-09 08:26:33",
-      "name": "Caronno Pertusella - 16km con 10km @ 4:35-4:40/km",
+      "name": "16km con 10km @ 4:35-4:40/km",
       "type": "running",
       "distance_m": 16093,
       "distance_km": 16.09,
@@ -25516,8 +25412,7 @@
     {
       "garmin_id": 23527256728,
       "date": "2026-07-08",
-      "start_time": "2026-07-08 19:44:55",
-      "name": "Caronno Pertusella Running",
+      "name": "Corsa",
       "type": "running",
       "distance_m": 12144,
       "distance_km": 12.14,
@@ -25744,8 +25639,7 @@
     {
       "garmin_id": 23507055302,
       "date": "2026-07-07",
-      "start_time": "2026-07-07 08:18:30",
-      "name": "Caronno Pertusella - 6 x 1km",
+      "name": "6 x 1km",
       "type": "running",
       "distance_m": 12180,
       "distance_km": 12.18,
@@ -26032,8 +25926,7 @@
     {
       "garmin_id": 23485085064,
       "date": "2026-07-05",
-      "start_time": "2026-07-05 09:17:31",
-      "name": "Stradella Running",
+      "name": "Corsa",
       "type": "running",
       "distance_m": 24009,
       "distance_km": 24.01,
@@ -26433,8 +26326,7 @@
     {
       "garmin_id": 23472618262,
       "date": "2026-07-04",
-      "start_time": "2026-07-04 08:42:09",
-      "name": "Caronno Pertusella Running",
+      "name": "Corsa",
       "type": "running",
       "distance_m": 10677,
       "distance_km": 10.68,
@@ -26633,8 +26525,7 @@
     {
       "garmin_id": 23468003915,
       "date": "2026-07-03",
-      "start_time": "2026-07-03 18:58:42",
-      "name": "Caronno Pertusella Running",
+      "name": "Corsa",
       "type": "running",
       "distance_m": 8072,
       "distance_km": 8.07,
@@ -26806,8 +26697,7 @@
     {
       "garmin_id": 23450429023,
       "date": "2026-07-02",
-      "start_time": "2026-07-02 08:37:24",
-      "name": "Caronno Pertusella - medio aerobico 15km",
+      "name": "medio aerobico 15km",
       "type": "running",
       "distance_m": 15004,
       "distance_km": 15.0,
@@ -27086,8 +26976,7 @@
     {
       "garmin_id": 23438993947,
       "date": "2026-07-01",
-      "start_time": "2026-07-01 09:03:02",
-      "name": "Caronno Pertusella Running",
+      "name": "Corsa",
       "type": "running",
       "distance_m": 12008,
       "distance_km": 12.01,
@@ -27314,8 +27203,7 @@
     {
       "garmin_id": 23428667459,
       "date": "2026-06-30",
-      "start_time": "2026-06-30 12:40:28",
-      "name": "Leuven - tempo continuo 30'",
+      "name": "tempo continuo 30'",
       "type": "running",
       "distance_m": 11360,
       "distance_km": 11.36,
@@ -27546,8 +27434,7 @@
     {
       "garmin_id": 23404615259,
       "date": "2026-06-28",
-      "start_time": "2026-06-28 08:48:41",
-      "name": "Leuven Running",
+      "name": "Corsa",
       "type": "running",
       "distance_m": 24009,
       "distance_km": 24.01,
@@ -27942,8 +27829,7 @@
     {
       "garmin_id": 23398847832,
       "date": "2026-06-27",
-      "start_time": "2026-06-27 17:55:01",
-      "name": "Leuven Running",
+      "name": "Corsa",
       "type": "running",
       "distance_m": 9004,
       "distance_km": 9.0,
@@ -28128,8 +28014,7 @@
     {
       "garmin_id": 23388224816,
       "date": "2026-06-26",
-      "start_time": "2026-06-26 18:42:28",
-      "name": "Rotselaar - steady 14km",
+      "name": "steady 14km",
       "type": "running",
       "distance_m": 14007,
       "distance_km": 14.01,
@@ -28392,8 +28277,7 @@
     {
       "garmin_id": 23377653645,
       "date": "2026-06-25",
-      "start_time": "2026-06-25 18:28:08",
-      "name": "Leuven Running",
+      "name": "Corsa",
       "type": "running",
       "distance_m": 10051,
       "distance_km": 10.05,
@@ -28603,8 +28487,7 @@
     {
       "garmin_id": 23368290911,
       "date": "2026-06-24",
-      "start_time": "2026-06-24 21:23:49",
-      "name": "Leuven Running",
+      "name": "Corsa",
       "type": "running",
       "distance_m": 11007,
       "distance_km": 11.01,
@@ -28818,8 +28701,7 @@
     {
       "garmin_id": 23347993887,
       "date": "2026-06-23",
-      "start_time": "2026-06-23 07:52:17",
-      "name": "Leuven - 4 x 2km",
+      "name": "4 x 2km",
       "type": "running",
       "distance_m": 13483,
       "distance_km": 13.48,
@@ -29106,8 +28988,7 @@
     {
       "garmin_id": 23332852626,
       "date": "2026-06-21",
-      "start_time": "2026-06-21 20:03:48",
-      "name": "Leuven Running",
+      "name": "Corsa",
       "type": "running",
       "distance_m": 19207,
       "distance_km": 19.21,
@@ -29432,8 +29313,7 @@
     {
       "garmin_id": 23320431519,
       "date": "2026-06-20",
-      "start_time": "2026-06-20 19:16:38",
-      "name": "Leuven Running",
+      "name": "Corsa",
       "type": "running",
       "distance_m": 8154,
       "distance_km": 8.15,
@@ -29604,8 +29484,7 @@
     {
       "garmin_id": 23309990711,
       "date": "2026-06-19",
-      "start_time": "2026-06-19 21:31:43",
-      "name": "Leuven Running",
+      "name": "Corsa",
       "type": "running",
       "distance_m": 10005,
       "distance_km": 10.0,
@@ -29804,8 +29683,7 @@
     {
       "garmin_id": 23299150853,
       "date": "2026-06-18",
-      "start_time": "2026-06-18 21:34:37",
-      "name": "Leuven - test 5km",
+      "name": "test 5km",
       "type": "running",
       "distance_m": 10007,
       "distance_km": 10.01,
@@ -30013,8 +29891,7 @@
     {
       "garmin_id": 23287087159,
       "date": "2026-06-17",
-      "start_time": "2026-06-17 20:50:29",
-      "name": "Leuven Running",
+      "name": "Corsa",
       "type": "running",
       "distance_m": 8341,
       "distance_km": 8.34,
@@ -30185,8 +30062,7 @@
     {
       "garmin_id": 23275187302,
       "date": "2026-06-16",
-      "start_time": "2026-06-16 22:02:07",
-      "name": "Leuven Running",
+      "name": "Corsa",
       "type": "running",
       "distance_m": 10427,
       "distance_km": 10.43,
@@ -30385,8 +30261,7 @@
     {
       "garmin_id": 23251308005,
       "date": "2026-06-14",
-      "start_time": "2026-06-14 21:36:59",
-      "name": "Leuven Running",
+      "name": "Corsa",
       "type": "running",
       "distance_m": 22007,
       "distance_km": 22.01,
@@ -30754,8 +30629,7 @@
     {
       "garmin_id": 23238630514,
       "date": "2026-06-13",
-      "start_time": "2026-06-13 20:34:13",
-      "name": "Leuven Running",
+      "name": "Corsa",
       "type": "running",
       "distance_m": 10871,
       "distance_km": 10.87,
@@ -30954,8 +30828,7 @@
     {
       "garmin_id": 23221550220,
       "date": "2026-06-12",
-      "start_time": "2026-06-12 12:23:18",
-      "name": "Leuven Running",
+      "name": "Corsa",
       "type": "running",
       "distance_m": 8204,
       "distance_km": 8.2,
@@ -31126,8 +30999,7 @@
     {
       "garmin_id": 23216464454,
       "date": "2026-06-11",
-      "start_time": "2026-06-11 21:50:47",
-      "name": "Leuven - medio aerobico 14km",
+      "name": "medio aerobico 14km",
       "type": "running",
       "distance_m": 14008,
       "distance_km": 14.01,
@@ -31392,8 +31264,7 @@
     {
       "garmin_id": 23203957625,
       "date": "2026-06-10",
-      "start_time": "2026-06-10 20:00:18",
-      "name": "Leuven Running",
+      "name": "Corsa",
       "type": "running",
       "distance_m": 11004,
       "distance_km": 11.0,
@@ -31606,8 +31477,7 @@
     {
       "garmin_id": 23192078158,
       "date": "2026-06-09",
-      "start_time": "2026-06-09 20:48:43",
-      "name": "Leuven - tempo continuo 25'",
+      "name": "tempo continuo 25'",
       "type": "running",
       "distance_m": 10154,
       "distance_km": 10.15,
@@ -31824,8 +31694,7 @@
     {
       "garmin_id": 23169092602,
       "date": "2026-06-07",
-      "start_time": "2026-06-07 21:41:10",
-      "name": "Leuven Running",
+      "name": "Corsa",
       "type": "running",
       "distance_m": 22008,
       "distance_km": 22.01,
@@ -32192,8 +32061,7 @@
     {
       "garmin_id": 23156174061,
       "date": "2026-06-06",
-      "start_time": "2026-06-06 21:28:12",
-      "name": "Leuven Running",
+      "name": "Corsa",
       "type": "running",
       "distance_m": 10705,
       "distance_km": 10.7,
@@ -32392,8 +32260,7 @@
     {
       "garmin_id": 23142891175,
       "date": "2026-06-05",
-      "start_time": "2026-06-05 19:26:58",
-      "name": "Aachen Running",
+      "name": "Corsa",
       "type": "running",
       "distance_m": 8004,
       "distance_km": 8.0,
@@ -32564,8 +32431,7 @@
     {
       "garmin_id": 23123852312,
       "date": "2026-06-04",
-      "start_time": "2026-06-04 06:23:40",
-      "name": "Leuven - steady 13km",
+      "name": "steady 13km",
       "type": "running",
       "distance_m": 17009,
       "distance_km": 17.01,
@@ -32868,8 +32734,7 @@
     {
       "garmin_id": 23119744106,
       "date": "2026-06-03",
-      "start_time": "2026-06-03 19:51:51",
-      "name": "Leuven Running",
+      "name": "Corsa",
       "type": "running",
       "distance_m": 10007,
       "distance_km": 10.01,
@@ -33068,8 +32933,7 @@
     {
       "garmin_id": 23108028661,
       "date": "2026-06-02",
-      "start_time": "2026-06-02 20:42:36",
-      "name": "Leuven - 5 x 1km",
+      "name": "5 x 1km",
       "type": "running",
       "distance_m": 10831,
       "distance_km": 10.83,
@@ -33328,8 +33192,7 @@
     {
       "garmin_id": 23084025466,
       "date": "2026-05-31",
-      "start_time": "2026-05-31 19:38:44",
-      "name": "Leuven Running",
+      "name": "Corsa",
       "type": "running",
       "distance_m": 20009,
       "distance_km": 20.01,
@@ -33668,8 +33531,7 @@
     {
       "garmin_id": 23072168046,
       "date": "2026-05-30",
-      "start_time": "2026-05-30 21:34:09",
-      "name": "Leuven Running",
+      "name": "Corsa",
       "type": "running",
       "distance_m": 10756,
       "distance_km": 10.76,
@@ -33868,8 +33730,7 @@
     {
       "garmin_id": 23059810553,
       "date": "2026-05-29",
-      "start_time": "2026-05-29 21:04:06",
-      "name": "Leuven Running",
+      "name": "Corsa",
       "type": "running",
       "distance_m": 8008,
       "distance_km": 8.01,
@@ -34039,8 +33900,7 @@
     {
       "garmin_id": 23043206188,
       "date": "2026-05-28",
-      "start_time": "2026-05-28 13:07:01",
-      "name": "Leuven Running",
+      "name": "Corsa",
       "type": "running",
       "distance_m": 12007,
       "distance_km": 12.01,
@@ -34268,8 +34128,7 @@
     {
       "garmin_id": 23032189739,
       "date": "2026-05-27",
-      "start_time": "2026-05-27 15:34:37",
-      "name": "Leuven Running",
+      "name": "Corsa",
       "type": "running",
       "distance_m": 10006,
       "distance_km": 10.01,
@@ -34472,8 +34331,7 @@
     {
       "garmin_id": 23023745883,
       "date": "2026-05-26",
-      "start_time": "2026-05-26 20:54:12",
-      "name": "Leuven - 6 X 3' soglia bassa",
+      "name": "6 X 3' soglia bassa",
       "type": "running",
       "distance_m": 11870,
       "distance_km": 11.87,
@@ -34774,8 +34632,7 @@
     {
       "garmin_id": 22994742630,
       "date": "2026-05-24",
-      "start_time": "2026-05-24 12:40:06",
-      "name": "Leuven Running",
+      "name": "Corsa",
       "type": "running",
       "distance_m": 18004,
       "distance_km": 18.0,
@@ -35093,8 +34950,7 @@
     {
       "garmin_id": 22980701407,
       "date": "2026-05-23",
-      "start_time": "2026-05-23 10:40:38",
-      "name": "Leuven Running",
+      "name": "Corsa",
       "type": "running",
       "distance_m": 10104,
       "distance_km": 10.1,
@@ -35298,8 +35154,7 @@
     {
       "garmin_id": 22972288317,
       "date": "2026-05-22",
-      "start_time": "2026-05-22 15:47:11",
-      "name": "Leuven Running",
+      "name": "Corsa",
       "type": "running",
       "distance_m": 8003,
       "distance_km": 8.0,
@@ -35475,8 +35330,7 @@
     {
       "garmin_id": 22963569017,
       "date": "2026-05-21",
-      "start_time": "2026-05-21 19:35:27",
-      "name": "Leuven - 20' progressivo easy",
+      "name": "20' progressivo easy",
       "type": "running",
       "distance_m": 9561,
       "distance_km": 9.56,
@@ -35720,8 +35574,7 @@
     {
       "garmin_id": 22951809683,
       "date": "2026-05-20",
-      "start_time": "2026-05-20 19:46:32",
-      "name": "Leuven Running",
+      "name": "Corsa",
       "type": "running",
       "distance_m": 9004,
       "distance_km": 9.0,
@@ -35906,8 +35759,7 @@
     {
       "garmin_id": 22935210022,
       "date": "2026-05-19",
-      "start_time": "2026-05-19 13:53:30",
-      "name": "Leuven Running",
+      "name": "Corsa",
       "type": "running",
       "distance_m": 11009,
       "distance_km": 11.01,
@@ -36121,8 +35973,7 @@
     {
       "garmin_id": 22917283581,
       "date": "2026-05-17",
-      "start_time": "2026-05-17 20:18:15",
-      "name": "Leuven Running",
+      "name": "Corsa",
       "type": "running",
       "distance_m": 16005,
       "distance_km": 16.01,
@@ -36405,8 +36256,7 @@
     {
       "garmin_id": 22904645423,
       "date": "2026-05-16",
-      "start_time": "2026-05-16 19:16:50",
-      "name": "Leuven Running",
+      "name": "Corsa",
       "type": "running",
       "distance_m": 10805,
       "distance_km": 10.8,
@@ -36605,8 +36455,7 @@
     {
       "garmin_id": 22893744848,
       "date": "2026-05-15",
-      "start_time": "2026-05-15 21:31:15",
-      "name": "Leuven Running",
+      "name": "Corsa",
       "type": "running",
       "distance_m": 7122,
       "distance_km": 7.12,
@@ -36764,8 +36613,7 @@
     {
       "garmin_id": 22882998668,
       "date": "2026-05-14",
-      "start_time": "2026-05-14 21:28:50",
-      "name": "Leuven - 3 x 8' medio aerobico",
+      "name": "3 x 8' medio aerobico",
       "type": "running",
       "distance_m": 10425,
       "distance_km": 10.43,
@@ -37013,8 +36861,7 @@
     {
       "garmin_id": 22863752396,
       "date": "2026-05-13",
-      "start_time": "2026-05-13 09:08:14",
-      "name": "Leuven Running",
+      "name": "Corsa",
       "type": "running",
       "distance_m": 8237,
       "distance_km": 8.24,
@@ -37185,8 +37032,7 @@
     {
       "garmin_id": 22853108541,
       "date": "2026-05-12",
-      "start_time": "2026-05-12 12:15:29",
-      "name": "Leuven Running",
+      "name": "Corsa",
       "type": "running",
       "distance_m": 10006,
       "distance_km": 10.01,
@@ -37386,8 +37232,7 @@
     {
       "garmin_id": 22836842493,
       "date": "2026-05-10",
-      "start_time": "2026-05-10 21:02:06",
-      "name": "Leuven Running",
+      "name": "Corsa",
       "type": "running",
       "distance_m": 13319,
       "distance_km": 13.32,
@@ -37629,8 +37474,7 @@
     {
       "garmin_id": 22825259463,
       "date": "2026-05-09",
-      "start_time": "2026-05-09 22:20:31",
-      "name": "Leuven Running",
+      "name": "Corsa",
       "type": "running",
       "distance_m": 10666,
       "distance_km": 10.67,
@@ -37844,8 +37688,7 @@
     {
       "garmin_id": 22800958040,
       "date": "2026-05-07",
-      "start_time": "2026-05-07 20:39:23",
-      "name": "Leuven Running",
+      "name": "Corsa",
       "type": "running",
       "distance_m": 6661,
       "distance_km": 6.66,
@@ -37987,8 +37830,7 @@
     {
       "garmin_id": 22789594427,
       "date": "2026-05-06",
-      "start_time": "2026-05-06 20:39:56",
-      "name": "Leuven Running",
+      "name": "Corsa",
       "type": "running",
       "distance_m": 11557,
       "distance_km": 11.56,
@@ -38257,8 +38099,7 @@
     {
       "garmin_id": 22770609208,
       "date": "2026-05-05",
-      "start_time": "2026-05-05 11:04:35",
-      "name": "Leuven Running",
+      "name": "Corsa",
       "type": "running",
       "distance_m": 8827,
       "distance_km": 8.83,
@@ -38434,8 +38275,7 @@
     {
       "garmin_id": 22753305099,
       "date": "2026-05-03",
-      "start_time": "2026-05-03 19:07:43",
-      "name": "Leuven Running",
+      "name": "Corsa",
       "type": "running",
       "distance_m": 9576,
       "distance_km": 9.58,
@@ -38625,8 +38465,7 @@
     {
       "garmin_id": 22735939665,
       "date": "2026-05-02",
-      "start_time": "2026-05-02 11:44:46",
-      "name": "Leuven Running",
+      "name": "Corsa",
       "type": "running",
       "distance_m": 10007,
       "distance_km": 10.01,
@@ -38826,8 +38665,7 @@
     {
       "garmin_id": 22729308568,
       "date": "2026-05-01",
-      "start_time": "2026-05-01 18:57:29",
-      "name": "Leuven Running",
+      "name": "Corsa",
       "type": "running",
       "distance_m": 10005,
       "distance_km": 10.0,
@@ -39055,8 +38893,7 @@
     {
       "garmin_id": 22704300855,
       "date": "2026-04-29",
-      "start_time": "2026-04-29 18:12:49",
-      "name": "Leuven Running",
+      "name": "Corsa",
       "type": "running",
       "distance_m": 6807,
       "distance_km": 6.81,
@@ -39199,8 +39036,7 @@
     {
       "garmin_id": 22694501795,
       "date": "2026-04-28",
-      "start_time": "2026-04-28 21:28:57",
-      "name": "Leuven Running",
+      "name": "Corsa",
       "type": "running",
       "distance_m": 7005,
       "distance_km": 7.0,
@@ -39358,8 +39194,7 @@
     {
       "garmin_id": 22662064953,
       "date": "2026-04-26",
-      "start_time": "2026-04-26 09:54:16",
-      "name": "Delft Running",
+      "name": "Corsa",
       "type": "running",
       "distance_m": 5731,
       "distance_km": 5.73,
@@ -39476,8 +39311,7 @@
     {
       "garmin_id": 22646265581,
       "date": "2026-04-24",
-      "start_time": "2026-04-24 21:24:08",
-      "name": "Leuven Running",
+      "name": "Corsa",
       "type": "running",
       "distance_m": 6004,
       "distance_km": 6.0,
@@ -39608,8 +39442,7 @@
     {
       "garmin_id": 22633929850,
       "date": "2026-04-23",
-      "start_time": "2026-04-23 19:29:29",
-      "name": "Leuven Running",
+      "name": "Corsa",
       "type": "running",
       "distance_m": 5312,
       "distance_km": 5.31,
@@ -39727,8 +39560,7 @@
     {
       "garmin_id": 22580585917,
       "date": "2026-04-19",
-      "start_time": "2026-04-19 09:02:08",
-      "name": "Leuven - Leuven Marathon",
+      "name": "Leuven Marathon",
       "type": "running",
       "distance_m": 42581,
       "distance_km": 42.58,
@@ -40366,8 +40198,7 @@
     {
       "garmin_id": 22562769777,
       "date": "2026-04-17",
-      "start_time": "2026-04-17 20:34:18",
-      "name": "Leuven Running",
+      "name": "Corsa",
       "type": "running",
       "distance_m": 6504,
       "distance_km": 6.5,
@@ -40498,8 +40329,7 @@
     {
       "garmin_id": 22532797478,
       "date": "2026-04-15",
-      "start_time": "2026-04-15 11:07:53",
-      "name": "Leuven - Fartlek 15x1'",
+      "name": "Fartlek 15x1'",
       "type": "running",
       "distance_m": 8166,
       "distance_km": 8.17,
@@ -40997,8 +40827,7 @@
     {
       "garmin_id": 22513892029,
       "date": "2026-04-13",
-      "start_time": "2026-04-13 19:06:57",
-      "name": "Leuven - Corsa facile 8 km",
+      "name": "Corsa facile 8 km",
       "type": "running",
       "distance_m": 8003,
       "distance_km": 8.0,
@@ -41159,8 +40988,7 @@
     {
       "garmin_id": 22498903221,
       "date": "2026-04-12",
-      "start_time": "2026-04-12 11:58:45",
-      "name": "Leuven Running",
+      "name": "Corsa",
       "type": "running",
       "distance_m": 16504,
       "distance_km": 16.5,
@@ -41434,8 +41262,7 @@
     {
       "garmin_id": 22474962465,
       "date": "2026-04-10",
-      "start_time": "2026-04-10 11:06:48",
-      "name": "Leuven Running",
+      "name": "Corsa",
       "type": "running",
       "distance_m": 8558,
       "distance_km": 8.56,
@@ -41597,8 +41424,7 @@
     {
       "garmin_id": 22457883442,
       "date": "2026-04-08",
-      "start_time": "2026-04-08 20:29:49",
-      "name": "Leuven Running",
+      "name": "Corsa",
       "type": "running",
       "distance_m": 10303,
       "distance_km": 10.3,
@@ -41789,8 +41615,7 @@
     {
       "garmin_id": 22431688725,
       "date": "2026-04-06",
-      "start_time": "2026-04-06 20:42:45",
-      "name": "Leuven Running",
+      "name": "Corsa",
       "type": "running",
       "distance_m": 7755,
       "distance_km": 7.76,
@@ -41937,8 +41762,7 @@
     {
       "garmin_id": 22412588124,
       "date": "2026-04-05",
-      "start_time": "2026-04-05 07:34:35",
-      "name": "Leuven Running",
+      "name": "Corsa",
       "type": "running",
       "distance_m": 30008,
       "distance_km": 30.01,
@@ -42407,8 +42231,7 @@
     {
       "garmin_id": 22397969557,
       "date": "2026-04-03",
-      "start_time": "2026-04-03 21:15:04",
-      "name": "Leuven Running",
+      "name": "Corsa",
       "type": "running",
       "distance_m": 8006,
       "distance_km": 8.01,
@@ -42570,8 +42393,7 @@
     {
       "garmin_id": 22369245755,
       "date": "2026-04-01",
-      "start_time": "2026-04-01 10:28:20",
-      "name": "Leuven Running",
+      "name": "Corsa",
       "type": "running",
       "distance_m": 12505,
       "distance_km": 12.51,
@@ -42789,8 +42611,7 @@
     {
       "garmin_id": 22351859941,
       "date": "2026-03-30",
-      "start_time": "2026-03-30 19:25:08",
-      "name": "Leuven Running",
+      "name": "Corsa",
       "type": "running",
       "distance_m": 8005,
       "distance_km": 8.0,
@@ -42950,8 +42771,7 @@
     {
       "garmin_id": 22339500947,
       "date": "2026-03-29",
-      "start_time": "2026-03-29 14:48:16",
-      "name": "Leuven Running",
+      "name": "Corsa",
       "type": "running",
       "distance_m": 26006,
       "distance_km": 26.01,
@@ -43366,8 +43186,7 @@
     {
       "garmin_id": 22319100399,
       "date": "2026-03-27",
-      "start_time": "2026-03-27 18:13:08",
-      "name": "Leuven Running",
+      "name": "Corsa",
       "type": "running",
       "distance_m": 13005,
       "distance_km": 13.0,
@@ -43597,8 +43416,7 @@
     {
       "garmin_id": 22296909901,
       "date": "2026-03-25",
-      "start_time": "2026-03-25 17:10:53",
-      "name": "Leuven - Medio progressivo 11 km",
+      "name": "Medio progressivo 11 km",
       "type": "running",
       "distance_m": 12204,
       "distance_km": 12.2,
@@ -43817,8 +43635,7 @@
     {
       "garmin_id": 22275490118,
       "date": "2026-03-23",
-      "start_time": "2026-03-23 19:51:44",
-      "name": "Leuven Running",
+      "name": "Corsa",
       "type": "running",
       "distance_m": 8007,
       "distance_km": 8.01,
@@ -43978,8 +43795,7 @@
     {
       "garmin_id": 22259815020,
       "date": "2026-03-22",
-      "start_time": "2026-03-22 11:35:37",
-      "name": "Leuven Running",
+      "name": "Corsa",
       "type": "running",
       "distance_m": 24005,
       "distance_km": 24.01,
@@ -44366,8 +44182,7 @@
     {
       "garmin_id": 22236950058,
       "date": "2026-03-20",
-      "start_time": "2026-03-20 12:41:29",
-      "name": "Leuven Running",
+      "name": "Corsa",
       "type": "running",
       "distance_m": 8002,
       "distance_km": 8.0,
@@ -44529,8 +44344,7 @@
     {
       "garmin_id": 22213699920,
       "date": "2026-03-18",
-      "start_time": "2026-03-18 12:01:30",
-      "name": "Leuven Running",
+      "name": "Corsa",
       "type": "running",
       "distance_m": 12520,
       "distance_km": 12.52,
@@ -44748,8 +44562,7 @@
     {
       "garmin_id": 22194424898,
       "date": "2026-03-16",
-      "start_time": "2026-03-16 18:13:40",
-      "name": "Leuven Running",
+      "name": "Corsa",
       "type": "running",
       "distance_m": 8207,
       "distance_km": 8.21,
@@ -44910,8 +44723,7 @@
     {
       "garmin_id": 22180565793,
       "date": "2026-03-15",
-      "start_time": "2026-03-15 11:31:04",
-      "name": "Leuven Running",
+      "name": "Corsa",
       "type": "running",
       "distance_m": 18010,
       "distance_km": 18.01,
@@ -45213,8 +45025,7 @@
     {
       "garmin_id": 22162638172,
       "date": "2026-03-13",
-      "start_time": "2026-03-13 18:44:15",
-      "name": "Leuven Running",
+      "name": "Corsa",
       "type": "running",
       "distance_m": 8013,
       "distance_km": 8.01,
@@ -45375,8 +45186,7 @@
     {
       "garmin_id": 22141158869,
       "date": "2026-03-11",
-      "start_time": "2026-03-11 18:50:02",
-      "name": "Leuven Running",
+      "name": "Corsa",
       "type": "running",
       "distance_m": 7009,
       "distance_km": 7.01,
@@ -45526,8 +45336,7 @@
     {
       "garmin_id": 22119908276,
       "date": "2026-03-09",
-      "start_time": "2026-03-09 22:14:58",
-      "name": "Leuven Running",
+      "name": "Corsa",
       "type": "running",
       "distance_m": 7612,
       "distance_km": 7.61,
@@ -45674,8 +45483,7 @@
     {
       "garmin_id": 22101824022,
       "date": "2026-03-08",
-      "start_time": "2026-03-08 10:37:10",
-      "name": "Leuven Running",
+      "name": "Corsa",
       "type": "running",
       "distance_m": 22010,
       "distance_km": 22.01,
@@ -46032,8 +45840,7 @@
     {
       "garmin_id": 22084027042,
       "date": "2026-03-06",
-      "start_time": "2026-03-06 18:36:15",
-      "name": "Leuven Running",
+      "name": "Corsa",
       "type": "running",
       "distance_m": 8014,
       "distance_km": 8.01,
@@ -46194,8 +46001,7 @@
     {
       "garmin_id": 24845856226,
       "date": "2026-03-05",
-      "start_time": "2026-03-05 15:45:10",
-      "name": "Running",
+      "name": "Corsa",
       "type": "running",
       "distance_m": 0,
       "distance_km": 0.0,
@@ -46263,7 +46069,6 @@
     {
       "garmin_id": 25407876414,
       "date": "2026-12-15",
-      "start_time": "2026-12-15 21:03:00",
       "type": "indoor_cardio",
       "distance_m": 0,
       "distance_km": 0.0,
@@ -46277,7 +46082,6 @@
     {
       "garmin_id": 25036561245,
       "date": "2026-11-10",
-      "start_time": "2026-11-10 22:02:22",
       "type": "soccer",
       "distance_m": 0,
       "distance_km": 0.0,
@@ -46291,7 +46095,6 @@
     {
       "garmin_id": 24980647495,
       "date": "2026-11-05",
-      "start_time": "2026-11-05 22:01:50",
       "type": "soccer",
       "distance_m": 0,
       "distance_km": 0.0,
@@ -46305,7 +46108,6 @@
     {
       "garmin_id": 24738521280,
       "date": "2026-10-15",
-      "start_time": "2026-10-15 22:01:58",
       "type": "soccer",
       "distance_m": 0,
       "distance_km": 0.0,
@@ -46319,7 +46121,6 @@
     {
       "garmin_id": 24538989421,
       "date": "2026-09-29",
-      "start_time": "2026-09-29 08:44:59",
       "type": "walking",
       "distance_m": 8057,
       "distance_km": 8.06,
@@ -46333,7 +46134,6 @@
     {
       "garmin_id": 23881959994,
       "date": "2026-08-07",
-      "start_time": "2026-08-07 08:07:12",
       "type": "walking",
       "distance_m": 4461,
       "distance_km": 4.46,
@@ -46347,7 +46147,6 @@
     {
       "garmin_id": 23881958916,
       "date": "2026-08-06",
-      "start_time": "2026-08-06 15:43:40",
       "type": "walking",
       "distance_m": 4572,
       "distance_km": 4.57,
@@ -46361,7 +46160,6 @@
     {
       "garmin_id": 23843943544,
       "date": "2026-08-04",
-      "start_time": "2026-08-04 11:34:43",
       "type": "walking",
       "distance_m": 3131,
       "distance_km": 3.13,
@@ -46375,7 +46173,6 @@
     {
       "garmin_id": 23842119039,
       "date": "2026-08-04",
-      "start_time": "2026-08-04 05:19:15",
       "type": "walking",
       "distance_m": 1911,
       "distance_km": 1.91,
@@ -46389,7 +46186,6 @@
     {
       "garmin_id": 23831839898,
       "date": "2026-08-03",
-      "start_time": "2026-08-03 13:30:34",
       "type": "open_water_swimming",
       "distance_m": 356,
       "distance_km": 0.36,
@@ -46403,7 +46199,6 @@
     {
       "garmin_id": 23806325898,
       "date": "2026-08-01",
-      "start_time": "2026-08-01 06:05:45",
       "type": "walking",
       "distance_m": 4800,
       "distance_km": 4.8,
@@ -46417,7 +46212,6 @@
     {
       "garmin_id": 23805686889,
       "date": "2026-08-01",
-      "start_time": "2026-08-01 02:17:46",
       "type": "walking",
       "distance_m": 5706,
       "distance_km": 5.71,
@@ -46431,7 +46225,6 @@
     {
       "garmin_id": 23795996942,
       "date": "2026-07-31",
-      "start_time": "2026-07-31 09:09:23",
       "type": "walking",
       "distance_m": 4421,
       "distance_km": 4.42,
@@ -46445,7 +46238,6 @@
     {
       "garmin_id": 23783589587,
       "date": "2026-07-30",
-      "start_time": "2026-07-30 06:30:29",
       "type": "walking",
       "distance_m": 13210,
       "distance_km": 13.21,
@@ -46459,7 +46251,6 @@
     {
       "garmin_id": 23782053063,
       "date": "2026-07-30",
-      "start_time": "2026-07-30 02:54:44",
       "type": "walking",
       "distance_m": 4857,
       "distance_km": 4.86,
@@ -46473,7 +46264,6 @@
     {
       "garmin_id": 22527246955,
       "date": "2026-04-14",
-      "start_time": "2026-04-14 16:45:34",
       "type": "cycling",
       "distance_m": 21793,
       "distance_km": 21.79,
@@ -46487,7 +46277,6 @@
     {
       "garmin_id": 22457007660,
       "date": "2026-04-08",
-      "start_time": "2026-04-08 17:24:04",
       "type": "cycling",
       "distance_m": 26756,
       "distance_km": 26.76,
@@ -46501,7 +46290,6 @@
     {
       "garmin_id": 22223509161,
       "date": "2026-03-19",
-      "start_time": "2026-03-19 08:38:28",
       "type": "lap_swimming",
       "distance_m": 1500,
       "distance_km": 1.5,
@@ -46515,7 +46303,6 @@
     {
       "garmin_id": 22163330358,
       "date": "2026-03-13",
-      "start_time": "2026-03-13 20:04:41",
       "type": "lap_swimming",
       "distance_m": 1000,
       "distance_km": 1.0,
