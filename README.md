@@ -29,12 +29,12 @@ allenamenti di una gara passata.
 ```
 Google Calendar ──(ogni ora)──▶ data/piano.ics ─┐
                                                 ├─▶ index.html (GitHub Pages)
-Garmin Connect ──(ore 8)─────▶ data/*.json ────┘
+Garmin Connect ──(prima delle 9)▶ data/*.json ────┘
 ```
 
 - **Piano**: l'azione `fetch-ics.yml` scarica ogni ora il calendario degli
   allenamenti in `data/piano.ics`.
-- **Allenamenti**: ogni mattina alle 8 (ora italiana), o col pulsante *Aggiorna*, parte l'azione
+- **Allenamenti**: ogni mattina prima delle 9 (la avvia `automazione/avvio-mattina.gs` da Google), o col pulsante *Aggiorna*, parte l'azione
   `sync_garmin.yml`, che esegue `scripts/scarica_garmin.py` e pubblica i dati.
 - **Dati privati**: percorsi GPS, ore di partenza, nomi col comune e salute sono cifrati (AES-GCM, chiave da
   password con PBKDF2) prima di arrivare nel repository. La password non è mai

@@ -802,7 +802,8 @@ const GH_FILE_PATH      = 'data/fc_max_history.json';
 // Dopo "Scarica da Garmin" i dati si chiedono con ?t=..., cosi' arriva la
 // versione appena pubblicata e non una copia rimasta in cache.
 let DATA_BUST='';
-const fresh=u=>DATA_BUST?u+'?t='+DATA_BUST:u;
+let DATA_SHA=''; // dopo un download: versione da leggere subito da GitHub, senza aspettare il sito
+const fresh=u=>DATA_BUST?(DATA_SHA?`https://raw.githubusercontent.com/${GH_OWNER}/${GH_REPO}/${DATA_SHA}/${u.replace('./','')}`:u)+'?t='+DATA_BUST:u;
 let LAST_UPDATED=null; // quando lo script ha scaricato i dati l'ultima volta
 
 // ── ICS PARSER ──────────────────────────────────────────────────────────────
@@ -1684,7 +1685,7 @@ async function scaricaGarmin(){
     setStatus('syncing','Scarico da Garmin...');
     let run=null;
     while(Date.now()-started<12*60e3){
-      await wait(5000);
+      await wait(3000);
       const r=await fetch(api+'/runs?event=workflow_dispatch&per_page=5',{headers,cache:'no-store'});
       if(!r.ok)continue;
       const runs=(await r.json()).workflow_runs||[];
@@ -1695,12 +1696,24 @@ async function scaricaGarmin(){
     if(!run||run.status!=='completed')throw new Error('Tempo scaduto');
     if(run.conclusion!=='success')throw new Error('Download non riuscito');
 
-    // 2) GitHub Pages: di solito meno di un minuto.
-    setStatus('syncing','Pubblicazione...');
-    while(Date.now()-started<20*60e3){
-      const v=await publishedVersion();
-      if(v&&v!==versionBefore)break;
-      await wait(8000);
+    // 2) I file nuovi si leggono subito dal repository. GitHub Pages li pubblica
+    //    dopo circa un minuto: si aspetta solo se la lettura diretta non riesce.
+    DATA_SHA='';
+    try{
+      const c=await fetch(`https://api.github.com/repos/${GH_OWNER}/${GH_REPO}/commits/main`,{headers:{...headers,'Accept':'application/vnd.github.sha'},cache:'no-store'});
+      const sha=c.ok?(await c.text()).trim():'';
+      if(/^[0-9a-f]{40}$/.test(sha)){
+        const p=await fetch(`https://raw.githubusercontent.com/${GH_OWNER}/${GH_REPO}/${sha}/data/activities.json?t=${Date.now()}`,{method:'HEAD',cache:'no-store'});
+        if(p.ok)DATA_SHA=sha;
+      }
+    }catch(e){console.warn('Lettura diretta non riuscita:',e);}
+    if(!DATA_SHA){
+      setStatus('syncing','Pubblicazione...');
+      while(Date.now()-started<20*60e3){
+        const v=await publishedVersion();
+        if(v&&v!==versionBefore)break;
+        await wait(8000);
+      }
     }
 
     // 3) Ricarica con i file nuovi. Mappe e salute restano sbloccate se la

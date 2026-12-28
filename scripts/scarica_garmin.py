@@ -10,6 +10,7 @@ scarica_garmin.py — versione completa con scoring integrato
 6. Git push su GitHub
 """
 
+import threading
 import os, sys, json, time, logging, subprocess, re
 from datetime import datetime, timezone, timedelta
 from pathlib import Path
@@ -1786,19 +1787,25 @@ def main():
     log.info("Aggiunte %d nuove attivita.", added)
 
     # Strava si allinea solo a scarpe appena rilette da Garmin, mai a dati vecchi.
-    if strava_sync.configured() and not SOLO_LOCALE:
-        if gear_by_activity is not None:
-            try:
-                strava_sync.sync(garmin_extra.all_runs(client, gear_by_activity), repo_path)
-            except Exception as e:
-                log.warning("Strava non aggiornato: %s", e)
-        else:
+    def allinea_strava():
+        if not strava_sync.configured() or SOLO_LOCALE:
+            return
+        if gear_by_activity is None:
             log.warning("Strava non aggiornato: scarpe Garmin non lette")
+            return
+        try:
+            strava_sync.sync(garmin_extra.all_runs(client, gear_by_activity), repo_path)
+        except Exception as e:
+            log.warning("Strava non aggiornato: %s", e)
 
+    # Strava e salute non dipendono uno dall'altra: vanno insieme.
+    strava = threading.Thread(target=allinea_strava)
+    strava.start()
     try:
         garmin_extra.refresh_salute(client, repo_path, map_password)
     except Exception as e:
         log.warning("Salute non aggiornata, restano i dati precedenti: %s", e)
+    strava.join()
 
     save_tokens(client)
     if SOLO_LOCALE:

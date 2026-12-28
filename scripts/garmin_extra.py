@@ -12,6 +12,7 @@ Se Garmin non risponde restano i dati gia' salvati.
 import io
 import json
 import logging
+from concurrent.futures import ThreadPoolExecutor
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
@@ -26,6 +27,7 @@ SALUTE_RELATIVE_PATH = Path("data") / "salute.enc.json"
 GEAR_RELATIVE_PATH = Path("data") / "gear.json"
 PHOTOS_RELATIVE_PATH = Path("data") / "gear"
 PHOTO_MAX_PX = 720
+PARALLEL = 4       # richieste a Garmin insieme: poche, per non farsi bloccare
 SLEEP_DAYS = 14   # notti riscaricate a ogni giro (Garmin a volte le corregge)
 HISTORY_DAYS = 56  # giorni riscaricati per HRV e passi
 GARMIN_START = date(2026, 3, 5)  # primo giorno con l'orologio Garmin
@@ -80,12 +82,18 @@ def refresh_gear(client, data, repo_path):
     if not gear_items:
         raise RuntimeError("Garmin non ha restituito scarpe")
 
-    for item in gear_items:
+    def fetch(item):
         uuid = item["uuid"]
+        return (client.get_gear_stats(uuid), client.get_gear_activities(uuid, limit=1000),
+                _save_photo(client, uuid, repo_path))
+
+    with ThreadPoolExecutor(PARALLEL) as pool:
+        details = list(pool.map(fetch, gear_items))
+
+    for item, (stats, gear_runs, photo) in zip(gear_items, details):
         name = item.get("customMakeModel") or item.get("displayName") or item.get("gearModelName")
-        stats = client.get_gear_stats(uuid)
         runs = sorted(
-            (a for a in client.get_gear_activities(uuid, limit=1000) if a.get("startTimeLocal")),
+            (a for a in gear_runs if a.get("startTimeLocal")),
             key=lambda a: a["startTimeLocal"],
         )
         km = 0.0
@@ -100,7 +108,7 @@ def refresh_gear(client, data, repo_path):
             "max_km": round(item["maximumMeters"] / 1000) if item.get("maximumMeters") else None,
             "first_used": runs[0]["startTimeLocal"][:10] if runs else None,
             "last_used": runs[-1]["startTimeLocal"][:10] if runs else None,
-            "photo": _save_photo(client, uuid, repo_path),
+            "photo": photo,
             "runs": [{
                 "date": run["startTimeLocal"][:10],
                 "garmin_id": run["activityId"],
@@ -151,10 +159,12 @@ def _clock(local_ms):
 
 def _fetch_sleep(client, today, since=None):
     nights = []
-    days = (today - since).days + 1 if since else SLEEP_DAYS
-    for offset in range(days - 1, -1, -1):
-        day = (today - timedelta(days=offset)).isoformat()
-        night = client.get_sleep_data(day) or {}
+    count = (today - since).days + 1 if since else SLEEP_DAYS
+    days = [(today - timedelta(days=offset)).isoformat() for offset in range(count - 1, -1, -1)]
+    with ThreadPoolExecutor(PARALLEL) as pool:
+        raw_nights = list(pool.map(client.get_sleep_data, days))
+    for day, night in zip(days, raw_nights):
+        night = night or {}
         dto = night.get("dailySleepDTO") or {}
         if not dto.get("sleepTimeSeconds") or not dto.get("sleepStartTimestampLocal"):
             continue
