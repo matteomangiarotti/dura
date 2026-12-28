@@ -1812,6 +1812,8 @@ def main():
     if IN_GITHUB:
         fresco = Path(os.environ.get("PIANO_FRESCO", ""))
         try:
+            if os.environ.get("ELIMINA_VECCHI", "").isdigit():
+                garmin_allenamenti.elimina_vecchi(client, int(os.environ["ELIMINA_VECCHI"]))
             garmin_allenamenti.sincronizza(client, (fresco if fresco.is_file() else ics_path).read_text(encoding="utf-8"))
         except Exception as e:
             print(f"Allenamenti non mandati a Garmin: {type(e).__name__} {str(e)[:200]}")

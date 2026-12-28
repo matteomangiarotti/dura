@@ -23,7 +23,8 @@ from datetime import date, timedelta
 log = logging.getLogger(__name__)
 
 GIORNI = 1  # quanti giorni avanti preparare, oltre a oggi
-NOME = "Dura "  # inizio del nome: si riconoscono anche nell'elenco di Garmin
+# Il nome comincia con la data (2026/12/28 5 x 1,2 km): in elenco restano in ordine.
+NOME = re.compile(r"\d{4}/\d{2}/\d{2} |Dura ")
 FIRMA = re.compile(r"\[dura:(\d{4}-\d{2}-\d{2}):([0-9a-f]{10})\]")
 
 _DIST = r"\d+(?:,\d+)?\s*(?:km|m)\b"
@@ -237,8 +238,7 @@ def per_garmin(seduta, passi, firma):
         gruppi += 1
         return gruppi
 
-    g = seduta["data"]
-    return {"workoutName": f"{NOME}{g[8:]}/{g[5:7]} {seduta['titolo']}"[:80], "description": f"{seduta['dettaglio'][:900]}\n{firma}",
+    return {"workoutName": f"{seduta['data'].replace('-', '/')} {seduta['titolo']}"[:80], "description": f"{seduta['dettaglio'][:900]}\n{firma}",
             "sportType": _CORSA, "estimatedDurationInSecs": round(durata(passi)),
             "workoutSegments": [{"segmentOrder": 1, "sportType": _CORSA, "workoutSteps": [passo(p) for p in passi]}]}
 
@@ -251,7 +251,7 @@ def _miei(client):
     while True:
         blocco = client.get_workouts(start, 100) or []
         for w in blocco:
-            if not (w.get("workoutName") or "").startswith(NOME):
+            if not NOME.match(w.get("workoutName") or ""):
                 continue
             desc = w.get("description") or client.get_workout_by_id(w["workoutId"]).get("description")
             m = FIRMA.search(desc or "")
@@ -260,6 +260,23 @@ def _miei(client):
         if len(blocco) < 100:
             return trovati
         start += 100
+
+
+def elimina_vecchi(client, attesi):
+    """Pulizia una tantum: toglie gli allenamenti fatti a mano, solo se sono quanti previsto."""
+    tutti, start = [], 0
+    while blocco := client.get_workouts(start, 100) or []:
+        tutti += blocco
+        start += 100
+        if len(blocco) < 100:
+            break
+    vecchi = [w["workoutId"] for w in tutti if not NOME.match(w.get("workoutName") or "")]
+    if len(vecchi) != attesi:
+        print(f"Pulizia fermata: {len(vecchi)} allenamenti a mano, attesi {attesi}. Non cancello nulla.")
+        return
+    for wid in vecchi:
+        client.delete_workout(wid)
+    print(f"Pulizia: {len(vecchi)} allenamenti a mano eliminati.")
 
 
 def sincronizza(client, testo_ics, oggi=None, giorni=GIORNI):
@@ -278,7 +295,7 @@ def sincronizza(client, testo_ics, oggi=None, giorni=GIORNI):
             print(f"Allenamento del {s['data']} non letto con certezza: non mandato a Garmin.")
             continue
         if passi:
-            impronta = hashlib.sha256(json.dumps([s["titolo"], s["dettaglio"], passi]).encode()).hexdigest()[:10]
+            impronta = hashlib.sha256(json.dumps(["v2", s["titolo"], s["dettaglio"], passi]).encode()).hexdigest()[:10]
             voluti[s["data"]] = (s, passi, impronta)
 
     creati = tolti = 0
