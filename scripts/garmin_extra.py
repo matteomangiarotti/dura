@@ -103,7 +103,8 @@ def refresh_gear(client, data, repo_path):
             "photo": _save_photo(client, uuid, repo_path),
             "runs": [{
                 "date": run["startTimeLocal"][:10],
-                "name": run.get("activityName"),
+                "garmin_id": run["activityId"],
+                "name": gps_vault.public_name(run.get("activityName")),
                 "km": round((run.get("distance") or 0) / 1000, 2),
             } for run in reversed(runs)],
             "status": item.get("gearStatusName") or "active",

@@ -1334,7 +1334,7 @@ def fetch_garmin_gear(client, activity_id):
 # ══════════════════════════════════════════════════════════════════════════════
 
 SYNCED_PATHS = ["data/activities.json", "data/gps.enc.json", "data/salute.enc.json",
-                "data/gear.json", "data/gear", "data/strava_status.json"]
+                "data/gear.json", "data/gear", "data/strava.json", "data/strava_status.json"]
 
 def git_push(repo_path):
     def git(*args):
@@ -1778,6 +1778,7 @@ def main():
     data["last_updated"] = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
     gps_vault.seal(data, repo_path, map_password)
+    gps_vault.seal_strava(repo_path, map_password)
 
     with open(output_file,"w",encoding="utf-8") as f:
         json.dump(data, f, ensure_ascii=False, indent=2)

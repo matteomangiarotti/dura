@@ -1603,6 +1603,8 @@ async function sync(){
   document.getElementById('ld-txt').textContent='';
   document.getElementById('loading').classList.remove('hidden');
 
+  // Se la chiave e' su questo dispositivo si sblocca prima di disegnare.
+  const unlock=restorePrivateUnlock();
   if(!PREPS.length)await loadPreps();
   await loadPiano();
   if(!PIANO.length){
@@ -1627,13 +1629,15 @@ async function sync(){
   STRAVA_STATUS=await loadStravaStatus();
   renderZoneLegend();
 
+  await unlock;
+  applyPrivate();
   buildDashboard(activities);
   renderScarpe();
   renderStravaTodo();
   renderNextWorkout();
   renderHero();
   renderWrappedEntry();
-  if(!SALUTE)restorePrivateUnlock();
+  if(_gpsData)renderHeatmap();
   setStatus('ok','Aggiorna');
   document.getElementById('loading').classList.add('hidden');
 }
@@ -1702,9 +1706,7 @@ async function scaricaGarmin(){
     // 3) Ricarica con i file nuovi. Mappe e salute restano sbloccate se la
     //    chiave e' salvata su questo dispositivo.
     DATA_BUST=String(Date.now());
-    const unlocked=!!SALUTE;
     await sync();
-    if(unlocked)await restorePrivateUnlock();
     const nuove=ALL_ACTIVITIES.length-corseprima;
     setStatus('ok',nuove>0?(nuove===1?'1 corsa nuova':nuove+' corse nuove'):'Nessuna corsa nuova',nuove>0?'+'+nuove:'');
   }catch(e){
@@ -1824,6 +1826,7 @@ const HRZONE_COLORS={z1:'#3b82f6',z2:'#22c55e',z3:'#eab308',z4:'#f97316',z5:'#ef
 const HRZONE_LABELS={z1:'Z1',z2:'Z2',z3:'Z3',z4:'Z4',z5:'Z5'};
 let _actMapInstance=null;
 let _actMapGarminId=null;
+let _actDetailId=null;
 let _gpsData=null; // percorsi decifrati: solo in memoria, fino alla chiusura della pagina
 
 // I parametri devono restare allineati a scripts/gps_vault.py.
@@ -1853,8 +1856,40 @@ function privateKeyStore(mode,run){
   });
 }
 
-async function unlockPrivateData(material){
+async function readPrivateData(material){
   [_gpsData,SALUTE]=await Promise.all([decryptVault(GPS_VAULT_JSON,material),decryptVault(SALUTE_VAULT_JSON,material)]);
+}
+
+// Ora di partenza e nome completo (col comune) stanno nel file cifrato: qui
+// tornano al loro posto, o spariscono quando si blocca. Dice se e' cambiato qualcosa.
+const _publicFields=new WeakMap();
+function applyPrivate(){
+  let changed=false;
+  const put=(a,k)=>{
+    if(!_publicFields.has(a))_publicFields.set(a,{name:a.name,start_time:a.start_time});
+    const v=((_gpsData&&_gpsData[a.garmin_id])||{})[k]??_publicFields.get(a)[k];
+    if(a[k]===v)return;
+    changed=true;
+    if(v===undefined)delete a[k];else a[k]=v;
+  };
+  [...ALL_ACTIVITIES,...OTHER_ACTIVITIES].forEach(a=>{put(a,'name');put(a,'start_time');});
+  GEAR_LIST.forEach(g=>g.runs.forEach(r=>put(r,'name')));
+  return changed;
+}
+
+// Ridisegna il piano lasciando aperte le settimane che erano aperte.
+function rebuildDashboard(){
+  const open=[...document.querySelectorAll('.wk.open>.wk-body')].map(e=>e.id),past=!!document.querySelector('.wk-past-group.open');
+  buildDashboard(ALL_ACTIVITIES);
+  const show=wk=>{wk.classList.add('open');wk.querySelector('.wk-hdr').setAttribute('aria-expanded',true);};
+  open.forEach(id=>{const e=document.getElementById(id);if(e){e.style.display='block';show(e.parentElement);}});
+  const box=document.getElementById('wk-past');
+  if(past&&box){box.hidden=false;show(box.parentElement);}
+}
+
+async function unlockPrivateData(material){
+  await readPrivateData(material);
+  if(applyPrivate())rebuildDashboard();
   renderForma(ALL_ACTIVITIES);
   renderRecupero();
   renderPredictions();
@@ -1865,7 +1900,7 @@ async function unlockPrivateData(material){
 async function restorePrivateUnlock(){
   try{
     const material=await privateKeyStore('readonly',s=>s.get('vault'));
-    if(material)await unlockPrivateData(material);
+    if(material)await readPrivateData(material);
   }catch(e){
     console.warn('Sblocco automatico non riuscito:',e);
     if(e.name==='OperationError')privateKeyStore('readwrite',s=>s.delete('vault')).catch(()=>{});
@@ -1876,6 +1911,7 @@ async function lockPrivateData(){
   try{await privateKeyStore('readwrite',s=>s.delete('vault'));}catch(e){console.warn(e);}
   _gpsData=null;
   SALUTE=null;
+  if(applyPrivate())rebuildDashboard();
   renderForma(ALL_ACTIVITIES);
   renderRecupero();
   renderPredictions();
@@ -1904,8 +1940,7 @@ async function submitPrivatePassword(e,onUnlock){
 }
 
 function showUnlockedMap(form){
-  form.outerHTML='<div class="act-map" id="act-map-canvas"></div>';
-  renderActMap();
+  openActivityDetail(_actDetailId); // ridisegna con mappa, ora e nome completo
 }
 
 async function renderActMap(){
@@ -2102,6 +2137,7 @@ function fmtDistKm(m){return m?(m/1000).toFixed(2)+' km':'—';}
 function openActivityDetail(detailId){
   const el=document.getElementById(detailId);
   if(!el)return;
+  _actDetailId=detailId;
   const act=JSON.parse(decodeURIComponent(el.getAttribute('data-activity')));
   if(!isRunAct(act)){openOtherDetail(act);return;}
 

@@ -36,7 +36,7 @@ Garmin Connect ──(ore 8)─────▶ data/*.json ────┘
   allenamenti in `data/piano.ics`.
 - **Allenamenti**: ogni mattina alle 8 (ora italiana), o col pulsante *Aggiorna*, parte l'azione
   `sync_garmin.yml`, che esegue `scripts/scarica_garmin.py` e pubblica i dati.
-- **Dati privati**: percorsi GPS e salute sono cifrati (AES-GCM, chiave da
+- **Dati privati**: percorsi GPS, ore di partenza, nomi col comune e salute sono cifrati (AES-GCM, chiave da
   password con PBKDF2) prima di arrivare nel repository. La password non è mai
   nel repository.
 
@@ -55,7 +55,7 @@ data/
   activities.json           corse da Garmin Connect
   strava.json               corse 2026 fatte prima dell'orologio (da Strava, fisso)
   gear.json, gear/          scarpe e foto
-  gps.enc.json              percorsi GPS, cifrati
+  gps.enc.json              percorsi GPS, orari e nomi completi, cifrati
   salute.enc.json           sonno, HRV e passi, cifrati
 scripts/
   scarica_garmin.py         scarica da Garmin, cifra e pubblica
