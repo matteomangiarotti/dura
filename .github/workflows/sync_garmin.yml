@@ -8,10 +8,6 @@ name: Scarica dati Garmin
 # ed errori, mai i dati delle corse.
 on:
   workflow_dispatch:
-    inputs:
-      elimina_vecchi:
-        description: Pulizia una tantum, numero esatto di allenamenti a mano da eliminare
-        default: ""
   # Solo di riserva: gli orari programmati di GitHub qui arrivano con molte ore
   # di ritardo, quindi non si puo' contare su questo per la mattina.
   schedule:
@@ -45,7 +41,6 @@ jobs:
 
       - name: Scarica, cifra e pubblica
         env:
-          ELIMINA_VECCHI: ${{ inputs.elimina_vecchi }}
           PIANO_FRESCO: ${{ runner.temp }}/piano.ics
           GARMINTOKENS: ${{ secrets.GARMINTOKENS }}
           MAP_PASSWORD: ${{ secrets.MAP_PASSWORD }}

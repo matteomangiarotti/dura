@@ -262,23 +262,6 @@ def _miei(client):
         start += 100
 
 
-def elimina_vecchi(client, attesi):
-    """Pulizia una tantum: toglie gli allenamenti fatti a mano, solo se sono quanti previsto."""
-    tutti, start = [], 0
-    while blocco := client.get_workouts(start, 100) or []:
-        tutti += blocco
-        start += 100
-        if len(blocco) < 100:
-            break
-    vecchi = [w["workoutId"] for w in tutti if not NOME.match(w.get("workoutName") or "")]
-    if len(vecchi) != attesi:
-        print(f"Pulizia fermata: {len(vecchi)} allenamenti a mano, attesi {attesi}. Non cancello nulla.")
-        return
-    for wid in vecchi:
-        client.delete_workout(wid)
-    print(f"Pulizia: {len(vecchi)} allenamenti a mano eliminati.")
-
-
 def sincronizza(client, testo_ics, oggi=None, giorni=GIORNI):
     """Allinea Garmin al piano. Nei log (pubblici) finiscono solo i numeri."""
     oggi = oggi or date.today()
