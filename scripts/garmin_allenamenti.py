@@ -22,7 +22,7 @@ from datetime import date, timedelta
 
 log = logging.getLogger(__name__)
 
-GIORNI = 1  # quanti giorni avanti preparare, oltre a oggi
+GIORNI = 14  # quanti giorni avanti preparare, oltre a oggi
 # Il nome comincia con la data (2026/12/28 5 x 1,2 km): in elenco restano in ordine.
 NOME = re.compile(r"\d{4}/\d{2}/\d{2} |Dura ")
 FIRMA = re.compile(r"\[dura:(\d{4}-\d{2}-\d{2}):([0-9a-f]{10})\]")
