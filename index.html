@@ -504,26 +504,21 @@ html[data-dir="back"]::view-transition-new(root){animation-name:vt-in-back;}
 .wr-row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:11px 0;border-bottom:.5px solid var(--sep);font-size:15px;}
 .wr-row span{color:var(--text2);}
 .wr-row b{font-weight:600;font-variant-numeric:tabular-nums;text-align:right;}
-.wr-res-h{display:flex;justify-content:space-between;align-items:center;gap:12px;}
-.wr-month{margin-top:16px;background:#141416;color:#fff;border-radius:var(--r);padding:6px 14px 8px;}
-.wr-wk{padding:6px 0 5px;border-bottom:.5px solid rgba(255,255,255,.16);}
-.wr-wk:last-child{border-bottom:none;}
-.wr-wk-h{display:flex;justify-content:space-between;font-size:11px;color:rgba(255,255,255,.66);}
-.wr-wk-h b{font-weight:600;color:#fff;font-variant-numeric:tabular-nums;}
-.wr-days{display:grid;grid-template-columns:repeat(7,1fr);margin-top:2px;}
-.wr-days div{display:flex;align-items:center;justify-content:center;}
-.wr-days i{display:block;border-radius:50%;background:var(--brand);color:#fff;font-size:11px;font-style:normal;font-weight:600;text-align:center;}
-.wr-days i.off{background:rgba(255,255,255,.35);}
-.wr-days i.alt{background:#fff;}
-.wr-badge{flex-shrink:0;width:88px;height:88px;border-radius:50%;background:var(--brand);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;}
-.wr-badge b{font-size:30px;font-weight:700;line-height:1;letter-spacing:-.03em;}
-.wr-badge span{font-size:10px;line-height:1.15;margin-top:2px;}
-.wr-chart-h{display:flex;justify-content:space-between;font-size:12px;color:var(--text2);margin:18px 0 6px;}
-.wr-chart-h b{font-weight:600;color:var(--text);}
-.wr-chart{display:block;width:100%;height:auto;flex-shrink:0;}
-@media (max-height:700px){#wr .wr-days{height:28px!important;margin-top:0;}#wr .wr-days i{zoom:.82;}#wr .wr-wk{padding:3px 0 2px;}#wr .wr-chart-h{margin-top:10px;}#wr .wr-slide{padding-top:14px;padding-bottom:16px;}}
-.wr-key{display:flex;align-items:center;gap:6px;}
-.wr-key i{width:9px;height:9px;border-radius:50%;border:2px solid var(--text);box-sizing:border-box;}
+.wr-big-s{font-size:72px;}
+.wr-year{display:grid;grid-template-columns:repeat(12,1fr);flex:0 1 446px;min-height:0;margin-top:16px;}
+.wr-col{display:flex;flex-direction:column;align-items:center;min-height:0;}
+.wr-col div{flex:1 1 0;min-height:0;display:flex;align-items:center;justify-content:center;}
+.wr-col i{display:block;border-radius:50%;background:#C7C7CC;}
+.wr-col i.run,.wr-key i.run{background:var(--brand);}
+.wr-col i.alt,.wr-key i.alt{background:#1C1C1E;}
+.wr-col span,.wr-col b{font-size:10.5px;line-height:16px;font-weight:400;color:var(--text2);}
+.wr-col b{font-variant-numeric:tabular-nums;}
+.wr-col.top span,.wr-col.top b{color:var(--brand);font-weight:700;}
+.wr-key{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--text2);margin-top:12px;}
+.wr-key i{width:9px;height:9px;border-radius:50%;}
+.wr-key i.alt{margin-left:8px;}
+.wr-key span{margin-left:auto;}
+@media (max-height:700px){#wr .wr-slide{padding-top:14px;padding-bottom:16px;}#wr .wr-big-s{font-size:56px;}}
 .wr-zbar{display:flex;height:14px;border-radius:7px;overflow:hidden;margin-top:28px;}
 .wr-zbar i{display:block;height:100%;}
 .wr-zleg{display:flex;justify-content:space-between;margin-top:8px;font-size:12px;color:var(--text2);}
@@ -2522,45 +2517,28 @@ function wrappedStats(year){
   const races=PREPS.filter(p=>p.data.startsWith(year)&&p.risultato&&wrSec(p.risultato.tempo)).sort((a,b)=>a.data.localeCompare(b.data));
   const next=PREPS.filter(p=>p.data>TODAY&&p.obiettivo).sort((a,b)=>a.data.localeCompare(b.data))[0]||null;
   const strava=runs.filter(a=>a.source==='strava');
-  return {year,runs,km,sec,elev,months,topM,longest,wk,wks,topW,streak,shoeList,zones,races,next,
+  return {year,runs,km,sec,elev,months,topM,longest,wk,topW,streak,shoeList,zones,races,next,
     stravaKm:strava.reduce((s,a)=>s+a.distance_m/1000,0),stravaN:strava.length};
 }
 
-// "Il risultato": un cerchio per ogni giorno del mese piu' forte (piu' grande = piu' km,
-// bianco = altro sport), il bollo con i giorni di sport e i km di ogni settimana dell'anno.
-function wrResultHtml(S){
-  const byDay={};S.runs.forEach(a=>byDay[a.date]=(byDay[a.date]||0)+a.distance_m/1000);
-  const altri=new Set(OTHER_ACTIVITIES.map(a=>a.date)); // giorni con un altro sport
-  const sportDays=new Set([...S.runs,...OTHER_ACTIVITIES].map(a=>a.date).filter(d=>d&&d.startsWith(S.year))).size;
-  const mm=String(S.topM+1).padStart(2,'0'),from=`${S.year}-${mm}-01`,to=`${S.year}-${mm}-${String(new Date(+S.year,S.topM+1,0).getDate()).padStart(2,'0')}`;
-  const weeks=[];for(let w=getWMon(from);w<=to;w=dateAdd(w,7))weeks.push(w);
-  const all=weeks.flatMap(w=>[0,1,2,3,4,5,6].map(i=>byDay[dateAdd(w,i)]||0)),max=Math.max(...all);
-  const short=d=>`${+d.slice(8)} ${WR_MESI[+d.slice(5,7)-1].slice(0,3)}`;
-  const size=weeks.length>5?.8:1; // un mese su sei settimane: cerchi piu' piccoli, cosi' ci sta tutto
-  const rows=weeks.map((w,r)=>{
-    const k=all.slice(r*7,r*7+7);
-    return `<div class="wr-wk"><div class="wr-wk-h"><span>${short(w)} – ${short(dateAdd(w,6))}</span><b>${wrKm1(k.reduce((a,b)=>a+b,0))} km</b></div>
-      <div class="wr-days" style="height:${36*size}px">${k.map((v,i)=>{const sport=!v&&altri.has(dateAdd(w,i)),d=v?Math.round((19+15*Math.sqrt(v/max))*size):sport?Math.round(16*size):4;
-        return `<div><i class="${v?'':sport?'alt':'off'}" style="width:${d}px;height:${d}px;line-height:${d}px">${v?Math.round(v):''}</i></div>`;}).join('')}</div></div>`;}).join('');
-  // grafico: colori scritti per intero perche' nel video l'SVG diventa un'immagine a parte
-  const ws=[];for(let w=S.wks[0];w<=S.wks[S.wks.length-1];w=dateAdd(w,7))ws.push(w);
-  const W=372,H=92,top=Math.max(...ws.map(w=>S.wk[w]||0)),X=i=>ws.length>1?4+i/(ws.length-1)*(W-8):W/2,Y=v=>H-(v/top)*(H-10);
-  const line=ws.map((w,i)=>`${i?'L':'M'}${X(i).toFixed(1)} ${Y(S.wk[w]||0).toFixed(1)}`).join('');
-  const races=S.races.map(r=>ws.indexOf(getWMon(r.data))).filter(i=>i>=0);
-  let lastX=-99;
-  const labels=ws.map((w,i)=>{const x=X(i);if((i&&w.slice(5,7)===ws[i-1].slice(5,7))||x-lastX<44||x>W-24)return '';lastX=x;
-    return `<text x="${x.toFixed(1)}" y="${H+17}" font-size="11" fill="#6E6E73" font-family="sans-serif">${WR_MESI[+w.slice(5,7)-1].slice(0,3)}</text>`;}).join('');
-  return `<div class="wr-res-h"><div><div class="wr-ey">Il mese più forte</div>
-      <div class="wr-mid"><b>${WR_MESI[S.topM][0].toUpperCase()+WR_MESI[S.topM].slice(1)}</b><br>${wrKm(S.months[S.topM])} km</div></div>
-      <div class="wr-badge"><b>${sportDays}</b><span>giorni<br>di sport</span></div></div>
-    <div class="wr-month">${rows}</div>
-    <div class="wr-chart-h"><span>Km a settimana</span>${races.length?`<span class="wr-key"><i></i>gara</span>`:''}<b>max ${wrKm(top)} km</b></div>
-    <svg class="wr-chart" width="${W}" height="${H+22}" viewBox="0 0 ${W} ${H+22}" role="img" aria-label="Km di ogni settimana">
-      <path d="${line}L${X(ws.length-1).toFixed(1)} ${H}L${X(0).toFixed(1)} ${H}Z" fill="#D6E6FF"/>
-      <path d="M0 ${H}H${W}" stroke="#D1D1D6" stroke-width="1"/>
-      <path d="${line}" fill="none" stroke="#007AFF" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
-      ${races.map(i=>`<circle cx="${X(i).toFixed(1)}" cy="${Y(S.wk[ws[i]]||0).toFixed(1)}" r="5" fill="#FFFFFF" stroke="#1C1C1E" stroke-width="2.5"/>`).join('')}${labels}
-    </svg>`;
+// L'anno giorno per giorno: una colonna per mese, un punto per giorno (blu = corsa,
+// piu' grande = piu' km; nero = altro sport), sotto i km del mese.
+function wrYearHtml(S){
+  const km={};S.runs.forEach(a=>km[a.date]=(km[a.date]||0)+a.distance_m/1000);
+  const altri=new Set(OTHER_ACTIVITIES.map(a=>a.date).filter(d=>d&&d.startsWith(S.year)));
+  const tot=new Set([...Object.keys(km),...altri]).size,max=Math.max(...Object.values(km));
+  const cols=S.months.map((v,m)=>{
+    const n=new Date(+S.year,m+1,0).getDate();
+    const dots=Array.from({length:31},(_,i)=>{
+      const d=`${S.year}-${String(m+1).padStart(2,'0')}-${String(i+1).padStart(2,'0')}`;
+      if(i>=n||d>TODAY)return '<div></div>';
+      const run=km[d],px=run?Math.round(5+6*Math.sqrt(run/max)):altri.has(d)?8:3; // px interi: tondi perfetti
+      return `<div><i class="${run?'run':altri.has(d)?'alt':''}" style="width:${px}px;height:${px}px"></i></div>`;}).join('');
+    return `<div class="wr-col${m===S.topM?' top':''}"><span>${WR_MESI[m].slice(0,3)}</span>${dots}<b>${v?wrKm(v):'–'}</b></div>`;}).join('');
+  return `<div class="wr-ey">Giorni di sport</div>
+    <div class="wr-big wr-big-s"><span data-count="${tot}">0</span></div>
+    <div class="wr-year">${cols}</div>
+    <div class="wr-key"><i class="run"></i>corsa${altri.size?'<i class="alt"></i>altro sport':''}<span>sotto: km del mese</span></div>`;
 }
 
 function wrappedSlides(S){
@@ -2570,8 +2548,8 @@ function wrappedSlides(S){
   out.push(`<div class="wr-ey">Il tuo ${S.year} di corsa</div>${big(Math.round(S.km),'km')}
     <div class="wr-txt">In <b>${S.runs.length} corse</b> e <b>${Math.round(S.sec/3600)} ore</b>. Come ${Math.floor(S.km/42.195)} maratone una dopo l'altra.</div>
     ${S.stravaN?`<div class="wr-note">Comprese ${S.stravaN} corse registrate con Strava prima dell'orologio (${wrKm(S.stravaKm)} km).</div>`:''}`);
-  // 2. il risultato: mese piu' forte giorno per giorno, settimane di fila, km per settimana
-  out.push(wrResultHtml(S));
+  // 2. tutti i giorni dell'anno
+  out.push(wrYearHtml(S));
   // 3. gare
   if(S.races.length){
     const best=S.races.reduce((m,r)=>wrSec(r.risultato.tempo)<wrSec(m.risultato.tempo)?r:m);
