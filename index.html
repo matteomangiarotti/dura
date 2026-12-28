@@ -514,6 +514,7 @@ html[data-dir="back"]::view-transition-new(root){animation-name:vt-in-back;}
 .wr-days div{display:flex;align-items:center;justify-content:center;}
 .wr-days i{display:block;border-radius:50%;background:var(--brand);color:#fff;font-size:11px;font-style:normal;font-weight:600;text-align:center;}
 .wr-days i.off{background:rgba(255,255,255,.35);}
+.wr-days i.alt{background:#fff;}
 .wr-badge{flex-shrink:0;width:88px;height:88px;border-radius:50%;background:var(--brand);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;}
 .wr-badge b{font-size:30px;font-weight:700;line-height:1;letter-spacing:-.03em;}
 .wr-badge span{font-size:10px;line-height:1.15;margin-top:2px;}
@@ -2525,10 +2526,12 @@ function wrappedStats(year){
     stravaKm:strava.reduce((s,a)=>s+a.distance_m/1000,0),stravaN:strava.length};
 }
 
-// "Il risultato": un cerchio per ogni giorno del mese piu' forte (piu' grande = piu' km),
-// il bollo con le settimane di fila e i km di ogni settimana dell'anno.
+// "Il risultato": un cerchio per ogni giorno del mese piu' forte (piu' grande = piu' km,
+// bianco = altro sport), il bollo con i giorni di sport e i km di ogni settimana dell'anno.
 function wrResultHtml(S){
   const byDay={};S.runs.forEach(a=>byDay[a.date]=(byDay[a.date]||0)+a.distance_m/1000);
+  const altri=new Set(OTHER_ACTIVITIES.map(a=>a.date)); // giorni con un altro sport
+  const sportDays=new Set([...S.runs,...OTHER_ACTIVITIES].map(a=>a.date).filter(d=>d&&d.startsWith(S.year))).size;
   const mm=String(S.topM+1).padStart(2,'0'),from=`${S.year}-${mm}-01`,to=`${S.year}-${mm}-${String(new Date(+S.year,S.topM+1,0).getDate()).padStart(2,'0')}`;
   const weeks=[];for(let w=getWMon(from);w<=to;w=dateAdd(w,7))weeks.push(w);
   const all=weeks.flatMap(w=>[0,1,2,3,4,5,6].map(i=>byDay[dateAdd(w,i)]||0)),max=Math.max(...all);
@@ -2537,8 +2540,8 @@ function wrResultHtml(S){
   const rows=weeks.map((w,r)=>{
     const k=all.slice(r*7,r*7+7);
     return `<div class="wr-wk"><div class="wr-wk-h"><span>${short(w)} – ${short(dateAdd(w,6))}</span><b>${wrKm1(k.reduce((a,b)=>a+b,0))} km</b></div>
-      <div class="wr-days" style="height:${36*size}px">${k.map(v=>{const d=v?Math.round((19+15*Math.sqrt(v/max))*size):4;
-        return `<div><i class="${v?'':'off'}" style="width:${d}px;height:${d}px;line-height:${d}px">${v?Math.round(v):''}</i></div>`;}).join('')}</div></div>`;}).join('');
+      <div class="wr-days" style="height:${36*size}px">${k.map((v,i)=>{const sport=!v&&altri.has(dateAdd(w,i)),d=v?Math.round((19+15*Math.sqrt(v/max))*size):sport?Math.round(16*size):4;
+        return `<div><i class="${v?'':sport?'alt':'off'}" style="width:${d}px;height:${d}px;line-height:${d}px">${v?Math.round(v):''}</i></div>`;}).join('')}</div></div>`;}).join('');
   // grafico: colori scritti per intero perche' nel video l'SVG diventa un'immagine a parte
   const ws=[];for(let w=S.wks[0];w<=S.wks[S.wks.length-1];w=dateAdd(w,7))ws.push(w);
   const W=372,H=92,top=Math.max(...ws.map(w=>S.wk[w]||0)),X=i=>ws.length>1?4+i/(ws.length-1)*(W-8):W/2,Y=v=>H-(v/top)*(H-10);
@@ -2549,7 +2552,7 @@ function wrResultHtml(S){
     return `<text x="${x.toFixed(1)}" y="${H+17}" font-size="11" fill="#6E6E73" font-family="sans-serif">${WR_MESI[+w.slice(5,7)-1].slice(0,3)}</text>`;}).join('');
   return `<div class="wr-res-h"><div><div class="wr-ey">Il mese più forte</div>
       <div class="wr-mid"><b>${WR_MESI[S.topM][0].toUpperCase()+WR_MESI[S.topM].slice(1)}</b><br>${wrKm(S.months[S.topM])} km</div></div>
-      <div class="wr-badge"><b>${S.streak}</b><span>settimane<br>di fila</span></div></div>
+      <div class="wr-badge"><b>${sportDays}</b><span>giorni<br>di sport</span></div></div>
     <div class="wr-month">${rows}</div>
     <div class="wr-chart-h"><span>Km a settimana</span>${races.length?`<span class="wr-key"><i></i>gara</span>`:''}<b>max ${wrKm(top)} km</b></div>
     <svg class="wr-chart" width="${W}" height="${H+22}" viewBox="0 0 ${W} ${H+22}" role="img" aria-label="Km di ogni settimana">
@@ -2601,6 +2604,7 @@ function wrappedSlides(S){
       <div class="wr-list">
         <div class="wr-row"><span>Chilometri</span><b>${wrKm(S.km)}</b></div>
         <div class="wr-row"><span>Corse</span><b>${S.runs.length}</b></div>
+        <div class="wr-row"><span>Settimane di fila</span><b>${S.streak}</b></div>
         <div class="wr-row"><span>Corsa più lunga</span><b>${wrKm1(S.longest.distance_m/1000)} km</b></div>
         <div class="wr-row"><span>Settimana più carica</span><b>${wrKm1(S.wk[S.topW])} km</b></div>
         <div class="wr-row"><span>Dislivello</span><b>${wrKm(S.elev)} m</b></div>
