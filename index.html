@@ -553,6 +553,14 @@ html[data-dir="back"]::view-transition-new(root){animation-name:vt-in-back;}
   </div>
   <div class="ld-txt" id="ld-txt"></div>
 </div>
+<script>
+// Su Android la schermata di sistema (icons/avvio-1024.png) e' centrata sullo schermo
+// intero, questa sotto la barra di stato: si alza il logo cosi' non fa il salto.
+if(/Android/.test(navigator.userAgent)&&matchMedia('(display-mode: standalone)').matches){
+  const d=(screen.height-innerHeight)/2;
+  if(d>0&&d<60)document.querySelector('.ld-logo').style.transform=`translateY(${-d}px)`;
+}
+</script>
 
 <header class="topbar">
   <div class="topbar-in">
