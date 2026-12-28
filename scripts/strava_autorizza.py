@@ -13,7 +13,6 @@ Non stampa mai i token.
 """
 
 import http.server
-import os
 import sys
 import urllib.parse
 import webbrowser

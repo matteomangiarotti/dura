@@ -357,18 +357,6 @@
       "weather_temp": 0,
       "weather_condition": "Nebbia",
       "fetched_at": "2026-12-27T11:44:46Z",
-      "score": {
-        "score": 9.1,
-        "subscores": {
-          "hr_drift": 9.96,
-          "pace": 6.4,
-          "distance": 10
-        },
-        "flags": [],
-        "notes": [],
-        "cap_applied": null,
-        "scoring_version": 10
-      },
       "fc_max_at_date": 197,
       "has_gps": true
     },
@@ -532,18 +520,6 @@
       "weather_temp": 4,
       "weather_condition": "Sereno",
       "fetched_at": "2026-12-26T14:04:37Z",
-      "score": {
-        "score": 9.8,
-        "subscores": {
-          "hr": 9.3,
-          "pace": 10.0,
-          "distance": 10
-        },
-        "flags": [],
-        "notes": [],
-        "cap_applied": null,
-        "scoring_version": 10
-      },
       "fc_max_at_date": 197,
       "has_gps": true
     },
@@ -693,18 +669,6 @@
       "weather_temp": 4,
       "weather_condition": "Sereno",
       "fetched_at": "2026-12-25T21:15:27Z",
-      "score": {
-        "score": 9.3,
-        "subscores": {
-          "hr": 8.6,
-          "pace": 10.0,
-          "distance": 10
-        },
-        "flags": [],
-        "notes": [],
-        "cap_applied": null,
-        "scoring_version": 10
-      },
       "fc_max_at_date": 197,
       "has_gps": true
     },
@@ -1036,20 +1000,6 @@
       "weather_temp": 0,
       "weather_condition": "Nebbia",
       "fetched_at": "2026-12-24T14:11:09Z",
-      "score": {
-        "score": 5.6,
-        "subscores": {
-          "fast_blocks": 2.59,
-          "structure": 10.0,
-          "wu_cd": 10.0,
-          "hr": 10.0,
-          "distance": 7.0
-        },
-        "flags": [],
-        "notes": [],
-        "cap_applied": null,
-        "scoring_version": 10
-      },
       "fc_max_at_date": 197,
       "has_gps": true
     },
@@ -1241,18 +1191,6 @@
       "weather_temp": 3,
       "weather_condition": "Nebbia",
       "fetched_at": "2026-12-23T14:46:05Z",
-      "score": {
-        "score": 8.8,
-        "subscores": {
-          "hr": 9.65,
-          "pace": 7.0,
-          "distance": 10
-        },
-        "flags": [],
-        "notes": [],
-        "cap_applied": null,
-        "scoring_version": 10
-      },
       "fc_max_at_date": 197,
       "has_gps": true
     },
@@ -1416,25 +1354,6 @@
       "weather_temp": 8,
       "weather_condition": "Pioggia leggera",
       "fetched_at": "2026-12-21T12:14:05Z",
-      "score": {
-        "score": 4.5,
-        "subscores": {
-          "hr_drift": 6.83,
-          "pace": 6.1,
-          "distance": 2.48
-        },
-        "flags": [
-          "INCOMPLETE",
-          "CARDIAC_DRIFT"
-        ],
-        "notes": [
-          "Completato 41% della distanza (8.3/20.0 km).",
-          "Deriva cardiaca elevata (13 bpm).",
-          "Cap: Lungo: meno del 70% della distanza."
-        ],
-        "cap_applied": "Lungo: meno del 70% della distanza",
-        "scoring_version": 10
-      },
       "fc_max_at_date": 197,
       "has_gps": true
     },
@@ -1598,7 +1517,6 @@
       "weather_temp": 0,
       "weather_condition": "Nebbia",
       "fetched_at": "2026-12-11T12:06:34Z",
-      "score": null,
       "fc_max_at_date": 197,
       "has_gps": true
     },
@@ -1776,18 +1694,6 @@
       "weather_temp": 4,
       "weather_condition": "Nuvoloso",
       "fetched_at": "2026-12-09T22:16:52Z",
-      "score": {
-        "score": 9.9,
-        "subscores": {
-          "hr": 10.0,
-          "pace": 9.6,
-          "distance": 10
-        },
-        "flags": [],
-        "notes": [],
-        "cap_applied": null,
-        "scoring_version": 10
-      },
       "fc_max_at_date": 197,
       "has_gps": true
     },
@@ -1965,18 +1871,6 @@
       "weather_temp": 8,
       "weather_condition": "Sereno",
       "fetched_at": "2026-12-06T14:09:36Z",
-      "score": {
-        "score": 8.4,
-        "subscores": {
-          "hr": 7.9,
-          "pace": 10.0,
-          "distance": 7.0
-        },
-        "flags": [],
-        "notes": [],
-        "cap_applied": null,
-        "scoring_version": 10
-      },
       "fc_max_at_date": 197,
       "has_gps": true
     },
@@ -2126,18 +2020,6 @@
       "weather_temp": 5,
       "weather_condition": "Sereno",
       "fetched_at": "2026-12-04T13:21:52Z",
-      "score": {
-        "score": 9.1,
-        "subscores": {
-          "hr": 10.0,
-          "pace": 10.0,
-          "distance": 7.0
-        },
-        "flags": [],
-        "notes": [],
-        "cap_applied": null,
-        "scoring_version": 10
-      },
       "fc_max_at_date": 197,
       "has_gps": true
     },
@@ -2259,7 +2141,6 @@
       "weather_temp": 2,
       "weather_condition": "Sereno",
       "fetched_at": "2026-12-04T07:55:42Z",
-      "score": null,
       "fc_max_at_date": 197,
       "has_gps": true
     },
@@ -2899,22 +2780,6 @@
       "weather_temp": 7,
       "weather_condition": "Sereno",
       "fetched_at": "2026-11-30T12:10:47Z",
-      "score": {
-        "score": 6.0,
-        "subscores": {
-          "hr": 4.05,
-          "pace": 7.0,
-          "distance": 7.0
-        },
-        "flags": [
-          "HR_HIGH"
-        ],
-        "notes": [
-          "FC media 176 bpm supera il target di 17 bpm."
-        ],
-        "cap_applied": null,
-        "scoring_version": 10
-      },
       "fc_max_at_date": 197,
       "has_gps": true
     },
@@ -3036,7 +2901,6 @@
       "weather_temp": 11,
       "weather_condition": "Prevalentemente sereno",
       "fetched_at": "2026-11-30T12:10:49Z",
-      "score": null,
       "fc_max_at_date": 197,
       "has_gps": true
     },
@@ -3186,20 +3050,6 @@
       "weather_temp": 12,
       "weather_condition": "Nuvoloso",
       "fetched_at": "2026-11-30T12:10:51Z",
-      "score": {
-        "score": 9.0,
-        "subscores": {
-          "fast_blocks": 8.61,
-          "structure": 10.0,
-          "wu_cd": 10.0,
-          "hr": 7.55,
-          "distance": 10
-        },
-        "flags": [],
-        "notes": [],
-        "cap_applied": null,
-        "scoring_version": 10
-      },
       "fc_max_at_date": 197,
       "has_gps": true
     },
@@ -3335,18 +3185,6 @@
       "weather_temp": 7,
       "weather_condition": "Pioggia leggera",
       "fetched_at": "2026-11-25T12:33:45Z",
-      "score": {
-        "score": 10.0,
-        "subscores": {
-          "hr": 10.0,
-          "pace": 10.0,
-          "distance": 10
-        },
-        "flags": [],
-        "notes": [],
-        "cap_applied": null,
-        "scoring_version": 10
-      },
       "fc_max_at_date": 197,
       "has_gps": true
     },
@@ -3496,18 +3334,6 @@
       "weather_temp": 9,
       "weather_condition": "Pioggia leggera",
       "fetched_at": "2026-11-25T12:33:47Z",
-      "score": {
-        "score": 9.9,
-        "subscores": {
-          "hr": 10.0,
-          "pace": 9.8,
-          "distance": 10
-        },
-        "flags": [],
-        "notes": [],
-        "cap_applied": null,
-        "scoring_version": 10
-      },
       "fc_max_at_date": 197,
       "has_gps": true
     },
@@ -3797,18 +3623,6 @@
       "weather_temp": 9,
       "weather_condition": "Nuvoloso",
       "fetched_at": "2026-11-22T21:51:22Z",
-      "score": {
-        "score": 8.9,
-        "subscores": {
-          "hr_drift": 10.0,
-          "pace": 5.8,
-          "distance": 10
-        },
-        "flags": [],
-        "notes": [],
-        "cap_applied": null,
-        "scoring_version": 10
-      },
       "fc_max_at_date": 197,
       "has_gps": true
     },
@@ -3944,18 +3758,6 @@
       "weather_temp": 9,
       "weather_condition": "Sereno",
       "fetched_at": "2026-11-21T13:00:00Z",
-      "score": {
-        "score": 9.4,
-        "subscores": {
-          "hr": 10.0,
-          "pace": 8.2,
-          "distance": 10
-        },
-        "flags": [],
-        "notes": [],
-        "cap_applied": null,
-        "scoring_version": 10
-      },
       "fc_max_at_date": 197,
       "has_gps": true
     },
@@ -4091,18 +3893,6 @@
       "weather_temp": 7,
       "weather_condition": "Sereno",
       "fetched_at": "2026-11-20T23:59:30Z",
-      "score": {
-        "score": 10.0,
-        "subscores": {
-          "hr": 10.0,
-          "pace": 10.0,
-          "distance": 10
-        },
-        "flags": [],
-        "notes": [],
-        "cap_applied": null,
-        "scoring_version": 10
-      },
       "fc_max_at_date": 197,
       "has_gps": true
     },
@@ -4266,18 +4056,6 @@
       "weather_temp": 7,
       "weather_condition": "Nuvoloso",
       "fetched_at": "2026-11-19T16:21:40Z",
-      "score": {
-        "score": 9.9,
-        "subscores": {
-          "hr": 10.0,
-          "pace": 9.8,
-          "distance": 10
-        },
-        "flags": [],
-        "notes": [],
-        "cap_applied": null,
-        "scoring_version": 10
-      },
       "fc_max_at_date": 197,
       "has_gps": true
     },
@@ -4511,25 +4289,6 @@
       "weather_temp": 8,
       "weather_condition": "Parzialmente nuvoloso",
       "fetched_at": "2026-11-18T07:00:13Z",
-      "score": {
-        "score": 9.4,
-        "subscores": {
-          "fast_blocks": 9.26,
-          "structure": 9.63,
-          "recoveries": 9.26,
-          "wu_cd": 10.0,
-          "hr": 9.04,
-          "distance": 10
-        },
-        "flags": [
-          "HR_LOW"
-        ],
-        "notes": [
-          "FC 148 bpm sotto target di 12 bpm — controlla le soglie."
-        ],
-        "cap_applied": null,
-        "scoring_version": 10
-      },
       "fc_max_at_date": 197,
       "has_gps": true
     },
@@ -4917,18 +4676,6 @@
       "weather_temp": 7,
       "weather_condition": "Nuvoloso",
       "fetched_at": "2026-11-18T07:00:17Z",
-      "score": {
-        "score": 9.9,
-        "subscores": {
-          "hr_drift": 9.8,
-          "pace": 9.7,
-          "distance": 10
-        },
-        "flags": [],
-        "notes": [],
-        "cap_applied": null,
-        "scoring_version": 10
-      },
       "fc_max_at_date": 197,
       "has_gps": true
     },
@@ -5064,18 +4811,6 @@
       "weather_temp": 9,
       "weather_condition": "Nuvoloso",
       "fetched_at": "2026-11-18T07:00:19Z",
-      "score": {
-        "score": 9.0,
-        "subscores": {
-          "hr": 10.0,
-          "pace": 7.2,
-          "distance": 10
-        },
-        "flags": [],
-        "notes": [],
-        "cap_applied": null,
-        "scoring_version": 10
-      },
       "fc_max_at_date": 197,
       "has_gps": true
     },
@@ -5197,22 +4932,6 @@
       "weather_temp": 13,
       "weather_condition": "Parzialmente nuvoloso",
       "fetched_at": "2026-11-18T07:00:22Z",
-      "score": {
-        "score": 7.4,
-        "subscores": {
-          "hr": 10.0,
-          "pace": 5.8,
-          "distance": 3.98
-        },
-        "flags": [
-          "INCOMPLETE"
-        ],
-        "notes": [
-          "Completato 66% della distanza (5.3/8.0 km)."
-        ],
-        "cap_applied": null,
-        "scoring_version": 10
-      },
       "fc_max_at_date": 197,
       "has_gps": true
     },
@@ -5390,24 +5109,6 @@
       "weather_temp": 11,
       "weather_condition": "Pioggia leggera",
       "fetched_at": "2026-11-18T07:00:25Z",
-      "score": {
-        "score": 8.1,
-        "subscores": {
-          "fast_blocks": 9.01,
-          "structure": 6.5,
-          "wu_cd": 6.5,
-          "hr": 10.0,
-          "distance": 4.88
-        },
-        "flags": [
-          "MISSING_COOLDOWN"
-        ],
-        "notes": [
-          "Cooldown assente o molto breve."
-        ],
-        "cap_applied": null,
-        "scoring_version": 10
-      },
       "fc_max_at_date": 197,
       "has_gps": true
     },
@@ -5557,18 +5258,6 @@
       "weather_temp": 10,
       "weather_condition": "Nuvoloso",
       "fetched_at": "2026-11-18T07:00:28Z",
-      "score": {
-        "score": 8.1,
-        "subscores": {
-          "hr": 10.0,
-          "pace": 9.6,
-          "distance": 4.09
-        },
-        "flags": [],
-        "notes": [],
-        "cap_applied": null,
-        "scoring_version": 10
-      },
       "fc_max_at_date": 197,
       "has_gps": true
     },
@@ -6083,23 +5772,7 @@
       "weather_condition": "Parzialmente nuvoloso",
       "fetched_at": "2026-11-08T21:06:48Z",
       "fc_max_at_date": 197,
-      "has_gps": true,
-      "score": {
-        "score": 8.1,
-        "subscores": {
-          "hr_drift": 7.0,
-          "pace": 5.5,
-          "distance": 10
-        },
-        "flags": [
-          "CARDIAC_DRIFT"
-        ],
-        "notes": [
-          "Deriva cardiaca elevata (18 bpm)."
-        ],
-        "cap_applied": null,
-        "scoring_version": 10
-      }
+      "has_gps": true
     },
     {
       "garmin_id": 25001657467,
@@ -6234,19 +5907,7 @@
       "weather_condition": "Nuvoloso",
       "fetched_at": "2026-11-08T21:06:48Z",
       "fc_max_at_date": 197,
-      "has_gps": true,
-      "score": {
-        "score": 10.0,
-        "subscores": {
-          "hr": 10.0,
-          "pace": 10.0,
-          "distance": 10
-        },
-        "flags": [],
-        "notes": [],
-        "cap_applied": null,
-        "scoring_version": 10
-      }
+      "has_gps": true
     },
     {
       "garmin_id": 24987143875,
@@ -6409,19 +6070,7 @@
       "weather_condition": "Pioggia leggera",
       "fetched_at": "2026-11-08T21:06:48Z",
       "fc_max_at_date": 197,
-      "has_gps": true,
-      "score": {
-        "score": 9.3,
-        "subscores": {
-          "hr": 9.65,
-          "pace": 7.6,
-          "distance": 10
-        },
-        "flags": [],
-        "notes": [],
-        "cap_applied": null,
-        "scoring_version": 10
-      }
+      "has_gps": true
     },
     {
       "garmin_id": 24967919462,
@@ -6612,19 +6261,7 @@
       "weather_condition": "Pioggia leggera",
       "fetched_at": "2026-11-08T21:06:48Z",
       "fc_max_at_date": 197,
-      "has_gps": true,
-      "score": {
-        "score": 8.9,
-        "subscores": {
-          "hr": 10.0,
-          "pace": 10.0,
-          "distance": 6.24
-        },
-        "flags": [],
-        "notes": [],
-        "cap_applied": null,
-        "scoring_version": 10
-      }
+      "has_gps": true
     },
     {
       "garmin_id": 24956268690,
@@ -6871,26 +6508,7 @@
       "weather_condition": "Nuvoloso",
       "fetched_at": "2026-11-08T21:06:48Z",
       "fc_max_at_date": 197,
-      "has_gps": true,
-      "score": {
-        "score": 9.4,
-        "subscores": {
-          "fast_blocks": 9.47,
-          "structure": 9.4,
-          "recoveries": 8.8,
-          "wu_cd": 10.0,
-          "hr": 8.88,
-          "distance": 10
-        },
-        "flags": [
-          "HR_LOW"
-        ],
-        "notes": [
-          "FC 146 bpm sotto target di 14 bpm — controlla le soglie."
-        ],
-        "cap_applied": null,
-        "scoring_version": 10
-      }
+      "has_gps": true
     },
     {
       "garmin_id": 24943947957,
@@ -7277,8 +6895,7 @@
       "weather_condition": "Sereno",
       "fetched_at": "2026-11-08T21:06:48Z",
       "fc_max_at_date": 197,
-      "has_gps": true,
-      "score": null
+      "has_gps": true
     },
     {
       "garmin_id": 24920394688,
@@ -7467,18 +7084,6 @@
       "weather_temp": 15,
       "weather_condition": "Prevalentemente sereno",
       "fetched_at": "2026-11-02T07:00:15Z",
-      "score": {
-        "score": 10.0,
-        "subscores": {
-          "hr": 10.0,
-          "pace": 10.0,
-          "distance": 10
-        },
-        "flags": [],
-        "notes": [],
-        "cap_applied": null,
-        "scoring_version": 10
-      },
       "fc_max_at_date": 197,
       "has_gps": true,
       "te_label": "aerobic_base"
@@ -7642,18 +7247,6 @@
       "weather_temp": 10,
       "weather_condition": "Parzialmente nuvoloso",
       "fetched_at": "2026-11-02T07:00:18Z",
-      "score": {
-        "score": 9.0,
-        "subscores": {
-          "hr": 8.6,
-          "pace": 8.5,
-          "distance": 10
-        },
-        "flags": [],
-        "notes": [],
-        "cap_applied": null,
-        "scoring_version": 10
-      },
       "fc_max_at_date": 197,
       "has_gps": true,
       "te_label": "tempo"
@@ -7859,18 +7452,6 @@
       "weather_temp": 12,
       "weather_condition": "Sereno",
       "fetched_at": "2026-11-02T07:00:22Z",
-      "score": {
-        "score": 9.9,
-        "subscores": {
-          "hr": 10.0,
-          "pace": 9.6,
-          "distance": 10
-        },
-        "flags": [],
-        "notes": [],
-        "cap_applied": null,
-        "scoring_version": 10
-      },
       "fc_max_at_date": 197,
       "has_gps": true,
       "te_label": "aerobic_base"
@@ -8160,21 +7741,6 @@
       "weather_temp": 16,
       "weather_condition": "Prevalentemente sereno",
       "fetched_at": "2026-11-02T07:00:24Z",
-      "score": {
-        "score": 9.2,
-        "subscores": {
-          "fast_blocks": 8.56,
-          "structure": 9.43,
-          "recoveries": 8.85,
-          "wu_cd": 10.0,
-          "hr": 10.0,
-          "distance": 10
-        },
-        "flags": [],
-        "notes": [],
-        "cap_applied": null,
-        "scoring_version": 10
-      },
       "fc_max_at_date": 197,
       "has_gps": true,
       "te_label": "lactate_threshold"
@@ -8366,18 +7932,6 @@
       "weather_temp": 11,
       "weather_condition": "Parzialmente nuvoloso",
       "fetched_at": "2026-10-28T07:00:15Z",
-      "score": {
-        "score": 10.0,
-        "subscores": {
-          "hr": 10.0,
-          "pace": 10.0,
-          "distance": 10
-        },
-        "flags": [],
-        "notes": [],
-        "cap_applied": null,
-        "scoring_version": 10
-      },
       "fc_max_at_date": 197,
       "has_gps": true,
       "te_label": "aerobic_base"
@@ -8821,24 +8375,6 @@
       "weather_temp": 12,
       "weather_condition": "Parzialmente nuvoloso",
       "fetched_at": "2026-10-27T07:00:14Z",
-      "score": {
-        "score": 7.4,
-        "subscores": {
-          "hr_drift": 6.47,
-          "pace": 3.1,
-          "distance": 10
-        },
-        "flags": [
-          "CARDIAC_DRIFT",
-          "TOO_FAST"
-        ],
-        "notes": [
-          "Passo 4:42 piu veloce del target (5:05).",
-          "Deriva cardiaca elevata (13 bpm)."
-        ],
-        "cap_applied": null,
-        "scoring_version": 10
-      },
       "fc_max_at_date": 197,
       "has_gps": true,
       "te_label": "vo2max"
@@ -9086,22 +8622,6 @@
       "weather_temp": 16,
       "weather_condition": "Sereno",
       "fetched_at": "2026-10-23T08:16:50Z",
-      "score": {
-        "score": 5.6,
-        "subscores": {
-          "fast_blocks": 4.17,
-          "hr": 9.04,
-          "distance": 10
-        },
-        "flags": [
-          "HR_LOW"
-        ],
-        "notes": [
-          "FC 142 bpm sotto target di 12 bpm — controlla le soglie."
-        ],
-        "cap_applied": null,
-        "scoring_version": 10
-      },
       "fc_max_at_date": 197,
       "has_gps": true,
       "te_label": "aerobic_base"
@@ -9279,18 +8799,6 @@
       "weather_temp": 19,
       "weather_condition": "Nuvoloso",
       "fetched_at": "2026-10-23T08:16:52Z",
-      "score": {
-        "score": 8.3,
-        "subscores": {
-          "hr": 10.0,
-          "pace": 9.6,
-          "distance": 4.9
-        },
-        "flags": [],
-        "notes": [],
-        "cap_applied": null,
-        "scoring_version": 10
-      },
       "fc_max_at_date": 197,
       "has_gps": true,
       "te_label": "aerobic_base"
@@ -9790,7 +9298,6 @@
       "weather_temp": 17,
       "weather_condition": "Parzialmente nuvoloso",
       "fetched_at": "2026-10-20T07:22:56Z",
-      "score": null,
       "fc_max_at_date": 197,
       "has_gps": true,
       "te_label": "aerobic_base"
@@ -9940,18 +9447,6 @@
       "weather_temp": 13,
       "weather_condition": "Sereno",
       "fetched_at": "2026-10-18T13:40:41Z",
-      "score": {
-        "score": 9.2,
-        "subscores": {
-          "hr": 10.0,
-          "pace": 7.8,
-          "distance": 10
-        },
-        "flags": [],
-        "notes": [],
-        "cap_applied": null,
-        "scoring_version": 10
-      },
       "fc_max_at_date": 197,
       "has_gps": true,
       "te_label": "aerobic_base"
@@ -10115,18 +9610,6 @@
       "weather_temp": 18,
       "weather_condition": "Parzialmente nuvoloso",
       "fetched_at": "2026-10-18T13:40:45Z",
-      "score": {
-        "score": 9.3,
-        "subscores": {
-          "hr": 10.0,
-          "pace": 6.4,
-          "distance": 10
-        },
-        "flags": [],
-        "notes": [],
-        "cap_applied": null,
-        "scoring_version": 10
-      },
       "fc_max_at_date": 197,
       "has_gps": true,
       "te_label": "aerobic_base"
@@ -10458,21 +9941,6 @@
       "weather_temp": 19,
       "weather_condition": "Sereno",
       "fetched_at": "2026-10-18T13:40:49Z",
-      "score": {
-        "score": 9.1,
-        "subscores": {
-          "fast_blocks": 8.84,
-          "structure": 9.38,
-          "recoveries": 8.75,
-          "wu_cd": 10.0,
-          "hr": 9.65,
-          "distance": 7.0
-        },
-        "flags": [],
-        "notes": [],
-        "cap_applied": null,
-        "scoring_version": 10
-      },
       "fc_max_at_date": 197,
       "has_gps": true,
       "te_label": "lactate_threshold"
@@ -10944,22 +10412,6 @@
       "weather_temp": 18,
       "weather_condition": "Nuvoloso",
       "fetched_at": "2026-10-12T14:18:15Z",
-      "score": {
-        "score": 7.3,
-        "subscores": {
-          "hr": 7.55,
-          "pace": 4.6,
-          "distance": 10
-        },
-        "flags": [
-          "TOO_FAST"
-        ],
-        "notes": [
-          "Passo 4:43 piu veloce del target (5:10)."
-        ],
-        "cap_applied": null,
-        "scoring_version": 10
-      },
       "fc_max_at_date": 197,
       "has_gps": true,
       "te_label": "vo2max"
@@ -11123,18 +10575,6 @@
       "weather_temp": 22,
       "weather_condition": "Parzialmente nuvoloso",
       "fetched_at": "2026-10-12T14:18:18Z",
-      "score": {
-        "score": 10.0,
-        "subscores": {
-          "hr": 10.0,
-          "pace": 10.0,
-          "distance": 10
-        },
-        "flags": [],
-        "notes": [],
-        "cap_applied": null,
-        "scoring_version": 10
-      },
       "fc_max_at_date": 197,
       "has_gps": true,
       "te_label": "aerobic_base"
@@ -11354,18 +10794,6 @@
       "weather_temp": 18,
       "weather_condition": "Pioggia",
       "fetched_at": "2026-10-09T10:37:04Z",
-      "score": {
-        "score": 10.0,
-        "subscores": {
-          "hr": 10.0,
-          "pace": 10.0,
-          "distance": 10
-        },
-        "flags": [],
-        "notes": [],
-        "cap_applied": null,
-        "scoring_version": 10
-      },
       "fc_max_at_date": 197,
       "has_gps": true,
       "te_label": "aerobic_base"
@@ -11627,24 +11055,6 @@
       "weather_temp": 17,
       "weather_condition": "Pioggia leggera",
       "fetched_at": "2026-10-07T10:42:17Z",
-      "score": {
-        "score": 5.8,
-        "subscores": {
-          "fast_blocks": 3.31,
-          "structure": 10.0,
-          "wu_cd": 10.0,
-          "hr": 4.75,
-          "distance": 10
-        },
-        "flags": [
-          "HR_HIGH"
-        ],
-        "notes": [
-          "FC media 174 bpm supera il target di 15 bpm."
-        ],
-        "cap_applied": null,
-        "scoring_version": 10
-      },
       "fc_max_at_date": 197,
       "has_gps": true,
       "te_label": "vo2max"
@@ -11836,18 +11246,6 @@
       "weather_temp": 20,
       "weather_condition": "Nuvoloso",
       "fetched_at": "2026-10-07T10:42:20Z",
-      "score": {
-        "score": 10.0,
-        "subscores": {
-          "hr": 10.0,
-          "pace": 10.0,
-          "distance": 10
-        },
-        "flags": [],
-        "notes": [],
-        "cap_applied": null,
-        "scoring_version": 10
-      },
       "fc_max_at_date": 199,
       "has_gps": true,
       "te_label": "aerobic_base"
@@ -12319,18 +11717,6 @@
       "weather_temp": 23,
       "weather_condition": "Sereno",
       "fetched_at": "2026-10-04T21:10:42Z",
-      "score": {
-        "score": 10.0,
-        "subscores": {
-          "hr_drift": 10.0,
-          "pace": 10.0,
-          "distance": 10
-        },
-        "flags": [],
-        "notes": [],
-        "cap_applied": null,
-        "scoring_version": 10
-      },
       "fc_max_at_date": 199,
       "has_gps": true,
       "te_label": "aerobic_base"
@@ -12494,18 +11880,6 @@
       "weather_temp": 24,
       "weather_condition": "Nuvoloso",
       "fetched_at": "2026-10-04T21:10:45Z",
-      "score": {
-        "score": 9.3,
-        "subscores": {
-          "hr": 10.0,
-          "pace": 10.0,
-          "distance": 7.53
-        },
-        "flags": [],
-        "notes": [],
-        "cap_applied": null,
-        "scoring_version": 10
-      },
       "fc_max_at_date": 199,
       "has_gps": true,
       "te_label": "aerobic_base"
@@ -12683,22 +12057,6 @@
       "weather_temp": 23,
       "weather_condition": "Prevalentemente sereno",
       "fetched_at": "2026-10-03T06:00:18Z",
-      "score": {
-        "score": 8.8,
-        "subscores": {
-          "hr": 10.0,
-          "pace": 4.0,
-          "distance": 10
-        },
-        "flags": [
-          "TOO_FAST"
-        ],
-        "notes": [
-          "Passo 5:05 piu veloce del target (5:25)."
-        ],
-        "cap_applied": null,
-        "scoring_version": 10
-      },
       "fc_max_at_date": 199,
       "has_gps": true,
       "te_label": "aerobic_base"
@@ -12918,27 +12276,6 @@
       "weather_temp": 22,
       "weather_condition": "Parzialmente nuvoloso",
       "fetched_at": "2026-10-03T06:00:22Z",
-      "score": {
-        "score": 4.3,
-        "subscores": {
-          "fast_blocks": 3.0,
-          "structure": 2.5,
-          "wu_cd": 2.5,
-          "hr": 10.0,
-          "distance": 10
-        },
-        "flags": [
-          "MISSING_WARMUP",
-          "MISSING_COOLDOWN"
-        ],
-        "notes": [
-          "Warm-up assente o molto breve.",
-          "Cooldown assente o molto breve.",
-          "Cap: Qualita: warm-up e cooldown assenti (previsti nel piano)."
-        ],
-        "cap_applied": "Qualita: warm-up e cooldown assenti (previsti nel piano)",
-        "scoring_version": 10
-      },
       "fc_max_at_date": 199,
       "has_gps": true,
       "te_label": "tempo"
@@ -13130,18 +12467,6 @@
       "weather_temp": 23,
       "weather_condition": "Parzialmente nuvoloso",
       "fetched_at": "2026-10-03T06:00:26Z",
-      "score": {
-        "score": 10.0,
-        "subscores": {
-          "hr": 10.0,
-          "pace": 10.0,
-          "distance": 10
-        },
-        "flags": [],
-        "notes": [],
-        "cap_applied": null,
-        "scoring_version": 10
-      },
       "fc_max_at_date": 199,
       "has_gps": true,
       "te_label": "aerobic_base"
@@ -13305,18 +12630,6 @@
       "weather_temp": 23,
       "weather_condition": "Nuvoloso",
       "fetched_at": "2026-10-03T06:00:30Z",
-      "score": {
-        "score": 10.0,
-        "subscores": {
-          "hr": 10.0,
-          "pace": 10.0,
-          "distance": 10
-        },
-        "flags": [],
-        "notes": [],
-        "cap_applied": null,
-        "scoring_version": 10
-      },
       "fc_max_at_date": 199,
       "has_gps": true,
       "te_label": "aerobic_base"
@@ -13718,18 +13031,6 @@
       "weather_temp": 21,
       "weather_condition": "Sereno",
       "fetched_at": "2026-10-03T06:00:34Z",
-      "score": {
-        "score": 8.7,
-        "subscores": {
-          "hr_drift": 10.0,
-          "pace": 4.9,
-          "distance": 10
-        },
-        "flags": [],
-        "notes": [],
-        "cap_applied": null,
-        "scoring_version": 10
-      },
       "fc_max_at_date": 199,
       "has_gps": true,
       "te_label": "tempo"
@@ -13893,18 +13194,6 @@
       "weather_temp": 21,
       "weather_condition": "Prevalentemente sereno",
       "fetched_at": "2026-10-03T06:00:37Z",
-      "score": {
-        "score": 9.9,
-        "subscores": {
-          "hr": 10.0,
-          "pace": 9.6,
-          "distance": 10
-        },
-        "flags": [],
-        "notes": [],
-        "cap_applied": null,
-        "scoring_version": 10
-      },
       "fc_max_at_date": 199,
       "has_gps": true,
       "te_label": "aerobic_base"
@@ -14068,18 +13357,6 @@
       "weather_temp": 20,
       "weather_condition": "Prevalentemente sereno",
       "fetched_at": "2026-10-03T06:00:40Z",
-      "score": {
-        "score": 10.0,
-        "subscores": {
-          "hr": 10.0,
-          "pace": 10.0,
-          "distance": 10
-        },
-        "flags": [],
-        "notes": [],
-        "cap_applied": null,
-        "scoring_version": 10
-      },
       "fc_max_at_date": 199,
       "has_gps": true,
       "te_label": "aerobic_base"
@@ -14355,21 +13632,6 @@
       "weather_temp": 22,
       "weather_condition": "Prevalentemente sereno",
       "fetched_at": "2026-10-03T06:00:43Z",
-      "score": {
-        "score": 8.7,
-        "subscores": {
-          "fast_blocks": 7.63,
-          "structure": 9.25,
-          "recoveries": 8.49,
-          "wu_cd": 10.0,
-          "hr": 10.0,
-          "distance": 10
-        },
-        "flags": [],
-        "notes": [],
-        "cap_applied": null,
-        "scoring_version": 10
-      },
       "fc_max_at_date": 199,
       "has_gps": true,
       "te_label": "vo2max"
@@ -14533,18 +13795,6 @@
       "weather_temp": 20,
       "weather_condition": "Sereno",
       "fetched_at": "2026-10-03T06:00:46Z",
-      "score": {
-        "score": 9.9,
-        "subscores": {
-          "hr": 10.0,
-          "pace": 9.7,
-          "distance": 10
-        },
-        "flags": [],
-        "notes": [],
-        "cap_applied": null,
-        "scoring_version": 10
-      },
       "fc_max_at_date": 199,
       "has_gps": true,
       "te_label": "aerobic_base"
@@ -15002,22 +14252,6 @@
       "weather_temp": 16,
       "weather_condition": "Sereno",
       "fetched_at": "2026-09-22T22:37:30Z",
-      "score": {
-        "score": 8.7,
-        "subscores": {
-          "hr_drift": 7.0,
-          "pace": 7.6,
-          "distance": 10
-        },
-        "flags": [
-          "CARDIAC_DRIFT"
-        ],
-        "notes": [
-          "Deriva cardiaca elevata (14 bpm)."
-        ],
-        "cap_applied": null,
-        "scoring_version": 10
-      },
       "fc_max_at_date": 199,
       "has_gps": true,
       "te_label": "aerobic_base"
@@ -15181,18 +14415,6 @@
       "weather_temp": 12,
       "weather_condition": "Sereno",
       "fetched_at": "2026-09-22T22:37:33Z",
-      "score": {
-        "score": 10.0,
-        "subscores": {
-          "hr": 10.0,
-          "pace": 10.0,
-          "distance": 10
-        },
-        "flags": [],
-        "notes": [],
-        "cap_applied": null,
-        "scoring_version": 10
-      },
       "fc_max_at_date": 199,
       "has_gps": true,
       "te_label": "aerobic_base"
@@ -15440,23 +14662,6 @@
       "weather_temp": 16,
       "weather_condition": "Nuvoloso",
       "fetched_at": "2026-09-22T22:37:36Z",
-      "score": {
-        "score": 7.0,
-        "subscores": {
-          "hr": 10.0,
-          "pace": 3,
-          "distance": 10
-        },
-        "flags": [
-          "TOO_FAST"
-        ],
-        "notes": [
-          "Passo 4:42 piu veloce del target (5:25).",
-          "Cap: Recovery corsa troppo veloce."
-        ],
-        "cap_applied": "Recovery corsa troppo veloce",
-        "scoring_version": 10
-      },
       "fc_max_at_date": 199,
       "has_gps": true,
       "te_label": "tempo"
@@ -15648,18 +14853,6 @@
       "weather_temp": 27,
       "weather_condition": "Prevalentemente sereno",
       "fetched_at": "2026-09-22T22:37:40Z",
-      "score": {
-        "score": 10.0,
-        "subscores": {
-          "hr": 10.0,
-          "pace": 10.0,
-          "distance": 10
-        },
-        "flags": [],
-        "notes": [],
-        "cap_applied": null,
-        "scoring_version": 10
-      },
       "fc_max_at_date": 199,
       "has_gps": true,
       "te_label": "aerobic_base"
@@ -15935,25 +15128,6 @@
       "weather_temp": 24,
       "weather_condition": "Sereno",
       "fetched_at": "2026-09-22T22:37:43Z",
-      "score": {
-        "score": 9.2,
-        "subscores": {
-          "fast_blocks": 8.87,
-          "structure": 9.29,
-          "recoveries": 8.58,
-          "wu_cd": 10.0,
-          "hr": 9.36,
-          "distance": 10
-        },
-        "flags": [
-          "HR_LOW"
-        ],
-        "notes": [
-          "FC 167 bpm sotto target di 8 bpm — controlla le soglie."
-        ],
-        "cap_applied": null,
-        "scoring_version": 10
-      },
       "fc_max_at_date": 199,
       "has_gps": true,
       "te_label": "vo2max"
@@ -16355,18 +15529,6 @@
       "weather_temp": 19,
       "weather_condition": "Sereno",
       "fetched_at": "2026-09-22T22:37:46Z",
-      "score": {
-        "score": 8.9,
-        "subscores": {
-          "hr": 10.0,
-          "pace": 7.0,
-          "distance": 10
-        },
-        "flags": [],
-        "notes": [],
-        "cap_applied": null,
-        "scoring_version": 10
-      },
       "fc_max_at_date": 199,
       "has_gps": true,
       "te_label": "lactate_threshold"
@@ -16530,18 +15692,6 @@
       "weather_temp": 18,
       "weather_condition": "Prevalentemente sereno",
       "fetched_at": "2026-09-22T22:37:49Z",
-      "score": {
-        "score": 10.0,
-        "subscores": {
-          "hr": 10.0,
-          "pace": 10.0,
-          "distance": 10
-        },
-        "flags": [],
-        "notes": [],
-        "cap_applied": null,
-        "scoring_version": 10
-      },
       "fc_max_at_date": 199,
       "has_gps": true,
       "te_label": "aerobic_base"
@@ -16789,18 +15939,6 @@
       "weather_temp": 21,
       "weather_condition": "Parzialmente nuvoloso",
       "fetched_at": "2026-09-10T23:41:18Z",
-      "score": {
-        "score": 6.5,
-        "subscores": {
-          "fast_blocks": 5.19,
-          "hr": 10.0,
-          "distance": 10
-        },
-        "flags": [],
-        "notes": [],
-        "cap_applied": null,
-        "scoring_version": 10
-      },
       "fc_max_at_date": 199,
       "has_gps": true,
       "te_label": "tempo"
@@ -16992,18 +16130,6 @@
       "weather_temp": 23,
       "weather_condition": "Nuvoloso",
       "fetched_at": "2026-09-10T23:41:21Z",
-      "score": {
-        "score": 9.9,
-        "subscores": {
-          "hr": 10.0,
-          "pace": 9.6,
-          "distance": 10
-        },
-        "flags": [],
-        "notes": [],
-        "cap_applied": null,
-        "scoring_version": 10
-      },
       "fc_max_at_date": 199,
       "has_gps": true,
       "te_label": "aerobic_base"
@@ -17348,21 +16474,6 @@
       "weather_temp": 24,
       "weather_condition": "Parzialmente nuvoloso",
       "fetched_at": "2026-09-08T09:52:21Z",
-      "score": {
-        "score": 8.9,
-        "subscores": {
-          "fast_blocks": 8.71,
-          "structure": 9.26,
-          "recoveries": 8.52,
-          "wu_cd": 10.0,
-          "hr": 8.6,
-          "distance": 7.0
-        },
-        "flags": [],
-        "notes": [],
-        "cap_applied": null,
-        "scoring_version": 10
-      },
       "fc_max_at_date": 199,
       "sweat_loss_ml": 1136,
       "has_gps": true,
@@ -17722,22 +16833,6 @@
       "weather_temp": 32,
       "weather_condition": "Prevalentemente sereno",
       "fetched_at": "2026-09-06T18:29:34Z",
-      "score": {
-        "score": 8.5,
-        "subscores": {
-          "hr_drift": 7.0,
-          "pace": 7.0,
-          "distance": 10
-        },
-        "flags": [
-          "CARDIAC_DRIFT"
-        ],
-        "notes": [
-          "Deriva cardiaca elevata (15 bpm)."
-        ],
-        "cap_applied": null,
-        "scoring_version": 10
-      },
       "fc_max_at_date": 199,
       "sweat_loss_ml": 1804,
       "has_gps": true,
@@ -18069,18 +17164,6 @@
       "weather_temp": 32,
       "weather_condition": "Nuvoloso",
       "fetched_at": "2026-09-05T19:04:58Z",
-      "score": {
-        "score": 9.9,
-        "subscores": {
-          "hr": 9.65,
-          "pace": 10.0,
-          "distance": 10
-        },
-        "flags": [],
-        "notes": [],
-        "cap_applied": null,
-        "scoring_version": 10
-      },
       "fc_max_at_date": 199,
       "sweat_loss_ml": 797,
       "has_gps": true,
@@ -18233,18 +17316,6 @@
       "weather_temp": 32,
       "weather_condition": "Sereno",
       "fetched_at": "2026-09-04T19:13:44Z",
-      "score": {
-        "score": 10.0,
-        "subscores": {
-          "hr": 10.0,
-          "pace": 10.0,
-          "distance": 10
-        },
-        "flags": [],
-        "notes": [],
-        "cap_applied": null,
-        "scoring_version": 10
-      },
       "fc_max_at_date": 199,
       "hr_zones": {
         "z1": 2076,
@@ -18487,20 +17558,6 @@
       "weather_temp": 30,
       "weather_condition": "Sereno",
       "fetched_at": "2026-09-03T20:52:15Z",
-      "score": {
-        "score": 9.2,
-        "subscores": {
-          "fast_blocks": 8.68,
-          "structure": 10.0,
-          "wu_cd": 10.0,
-          "hr": 8.95,
-          "distance": 10
-        },
-        "flags": [],
-        "notes": [],
-        "cap_applied": null,
-        "scoring_version": 10
-      },
       "fc_max_at_date": 205,
       "hr_zones": {
         "z1": 299,
@@ -18717,18 +17774,6 @@
       "weather_temp": 29,
       "weather_condition": "Sereno",
       "fetched_at": "2026-09-03T20:52:17Z",
-      "score": {
-        "score": 9.6,
-        "subscores": {
-          "hr": 9.3,
-          "pace": 9.6,
-          "distance": 10
-        },
-        "flags": [],
-        "notes": [],
-        "cap_applied": null,
-        "scoring_version": 10
-      },
       "fc_max_at_date": 205,
       "hr_zones": {
         "z2": 3394,
@@ -18916,7 +17961,6 @@
       "weather_temp": 18,
       "weather_condition": "Pioggia leggera",
       "fetched_at": "2026-09-03T20:52:54Z",
-      "score": null,
       "fc_max_at_date": 205,
       "hr_zones": {
         "z2": 2530,
@@ -19104,7 +18148,6 @@
       "weather_temp": 26,
       "weather_condition": "Prevalentemente sereno",
       "fetched_at": "2026-08-25T13:38:02Z",
-      "score": null,
       "fc_max_at_date": 205,
       "hr_zones": {
         "z1": 1587,
@@ -19405,18 +18448,6 @@
       "weather_temp": 23,
       "weather_condition": "Prevalentemente sereno",
       "fetched_at": "2026-08-25T13:38:04Z",
-      "score": {
-        "score": 8.9,
-        "subscores": {
-          "hr": 10.0,
-          "pace": 4.3,
-          "distance": 10
-        },
-        "flags": [],
-        "notes": [],
-        "cap_applied": null,
-        "scoring_version": 10
-      },
       "fc_max_at_date": 205,
       "hr_zones": {
         "z1": 5241,
@@ -19590,18 +18621,6 @@
       "weather_temp": 23,
       "weather_condition": "Rovesci leggeri",
       "fetched_at": "2026-08-25T13:38:06Z",
-      "score": {
-        "score": 8.4,
-        "subscores": {
-          "hr": 10.0,
-          "pace": 10.0,
-          "distance": 4.76
-        },
-        "flags": [],
-        "notes": [],
-        "cap_applied": null,
-        "scoring_version": 10
-      },
       "fc_max_at_date": 205,
       "hr_zones": {
         "z1": 2951
@@ -19844,21 +18863,6 @@
       "weather_temp": 26,
       "weather_condition": "Sereno",
       "fetched_at": "2026-08-25T13:38:09Z",
-      "score": {
-        "score": 9.1,
-        "subscores": {
-          "fast_blocks": 8.71,
-          "structure": 9.56,
-          "recoveries": 9.12,
-          "wu_cd": 10.0,
-          "hr": 8.25,
-          "distance": 10
-        },
-        "flags": [],
-        "notes": [],
-        "cap_applied": null,
-        "scoring_version": 10
-      },
       "fc_max_at_date": 205,
       "hr_zones": {
         "z1": 316,
@@ -20048,18 +19052,6 @@
       "weather_temp": 33,
       "weather_condition": "Nuvoloso",
       "fetched_at": "2026-08-25T13:38:11Z",
-      "score": {
-        "score": 8.7,
-        "subscores": {
-          "hr": 10.0,
-          "pace": 6.4,
-          "distance": 10
-        },
-        "flags": [],
-        "notes": [],
-        "cap_applied": null,
-        "scoring_version": 10
-      },
       "fc_max_at_date": 205,
       "hr_zones": {
         "z1": 295,
@@ -20275,24 +19267,6 @@
       "weather_temp": 35,
       "weather_condition": "Nuvoloso",
       "fetched_at": "2026-08-17T07:10:27Z",
-      "score": {
-        "score": 5.9,
-        "subscores": {
-          "hr_drift": 5.78,
-          "pace": 3.7,
-          "distance": 7.0
-        },
-        "flags": [
-          "TOO_FAST",
-          "CARDIAC_DRIFT"
-        ],
-        "notes": [
-          "Passo 4:54 piu veloce del target (5:15).",
-          "Deriva cardiaca elevata (17 bpm)."
-        ],
-        "cap_applied": null,
-        "scoring_version": 10
-      },
       "fc_max_at_date": 205,
       "hr_zones": {
         "z1": 299,
@@ -20440,18 +19414,6 @@
       "weather_temp": 28,
       "weather_condition": "Nuvoloso",
       "fetched_at": "2026-08-17T07:10:29Z",
-      "score": {
-        "score": 7.8,
-        "subscores": {
-          "hr": 10.0,
-          "pace": 6.2,
-          "distance": 7.0
-        },
-        "flags": [],
-        "notes": [],
-        "cap_applied": null,
-        "scoring_version": 10
-      },
       "fc_max_at_date": 205,
       "hr_zones": {
         "z1": 1817,
@@ -20681,24 +19643,6 @@
       "weather_temp": 30,
       "weather_condition": "Nuvoloso",
       "fetched_at": "2026-08-17T07:10:31Z",
-      "score": {
-        "score": 5.7,
-        "subscores": {
-          "hr_drift": 5.78,
-          "pace": 3,
-          "distance": 7.0
-        },
-        "flags": [
-          "TOO_FAST",
-          "CARDIAC_DRIFT"
-        ],
-        "notes": [
-          "Passo 4:30 piu veloce del target (5:15).",
-          "Deriva cardiaca elevata (25 bpm)."
-        ],
-        "cap_applied": null,
-        "scoring_version": 10
-      },
       "fc_max_at_date": 205,
       "hr_zones": {
         "z1": 321,
@@ -20758,22 +19702,6 @@
       "weather_temp": 26,
       "weather_condition": "Sereno",
       "fetched_at": "2026-11-21T22:58:37Z",
-      "score": {
-        "score": 8.8,
-        "subscores": {
-          "hr": 9.12,
-          "pace": 10.0,
-          "distance": 7.0
-        },
-        "flags": [
-          "HR_LOW"
-        ],
-        "notes": [
-          "FC 123 bpm sotto target di 11 bpm — controlla le soglie."
-        ],
-        "cap_applied": null,
-        "scoring_version": 10
-      },
       "fc_max_at_date": 205,
       "has_gps": true
     },
@@ -20811,22 +19739,6 @@
       "weather_temp": 27,
       "weather_condition": "Sereno",
       "fetched_at": "2026-08-17T07:10:33Z",
-      "score": {
-        "score": 7.1,
-        "subscores": {
-          "hr": 10.0,
-          "pace": 4.4,
-          "distance": 7.0
-        },
-        "flags": [
-          "TOO_FAST"
-        ],
-        "notes": [
-          "Passo 4:47 piu veloce del target (5:15)."
-        ],
-        "cap_applied": null,
-        "scoring_version": 10
-      },
       "fc_max_at_date": 205,
       "hr_zones": {
         "z1": 65
@@ -20943,18 +19855,6 @@
       "weather_temp": 28,
       "weather_condition": "Pioviggine leggera",
       "fetched_at": "2026-08-17T07:10:35Z",
-      "score": {
-        "score": 8.7,
-        "subscores": {
-          "hr": 10.0,
-          "pace": 8.8,
-          "distance": 7.0
-        },
-        "flags": [],
-        "notes": [],
-        "cap_applied": null,
-        "scoring_version": 10
-      },
       "fc_max_at_date": 205,
       "hr_zones": {
         "z1": 319,
@@ -21185,7 +20085,6 @@
       "weather_temp": 18,
       "weather_condition": "Sereno",
       "fetched_at": "2026-08-17T07:10:55Z",
-      "score": null,
       "fc_max_at_date": 205,
       "hr_zones": {
         "z1": 390,
@@ -21304,24 +20203,6 @@
       "weather_temp": 21,
       "weather_condition": "Prevalentemente sereno",
       "fetched_at": "2026-08-17T07:10:59Z",
-      "score": {
-        "score": 7.7,
-        "subscores": {
-          "hr_drift": 6.72,
-          "pace": 10.0,
-          "distance": 7.0
-        },
-        "flags": [
-          "HR_LOW",
-          "CARDIAC_DRIFT"
-        ],
-        "notes": [
-          "FC 145 bpm sotto target di 7 bpm — controlla le soglie.",
-          "Deriva cardiaca elevata (13 bpm)."
-        ],
-        "cap_applied": null,
-        "scoring_version": 10
-      },
       "fc_max_at_date": 205,
       "hr_zones": {
         "z1": 1318,
@@ -21467,18 +20348,6 @@
       "weather_temp": 27,
       "weather_condition": "Prevalentemente sereno",
       "fetched_at": "2026-08-17T07:11:10Z",
-      "score": {
-        "score": 7.9,
-        "subscores": {
-          "hr": 9.3,
-          "pace": 7.2,
-          "distance": 7.0
-        },
-        "flags": [],
-        "notes": [],
-        "cap_applied": null,
-        "scoring_version": 10
-      },
       "fc_max_at_date": 205,
       "hr_zones": {
         "z2": 1240,
@@ -21834,18 +20703,6 @@
       "weather_temp": 30,
       "weather_condition": "Nuvoloso",
       "fetched_at": "2026-08-17T07:11:15Z",
-      "score": {
-        "score": 9.5,
-        "subscores": {
-          "hr": 10.0,
-          "pace": 8.6,
-          "distance": 10
-        },
-        "flags": [],
-        "notes": [],
-        "cap_applied": null,
-        "scoring_version": 10
-      },
       "fc_max_at_date": 205,
       "hr_zones": {
         "z1": 3988,
@@ -22145,23 +21002,6 @@
       "weather_temp": 25,
       "weather_condition": "Sereno",
       "fetched_at": "2026-08-17T07:11:17Z",
-      "score": {
-        "score": 7.0,
-        "subscores": {
-          "hr": 8.95,
-          "pace": 3,
-          "distance": 10
-        },
-        "flags": [
-          "TOO_FAST"
-        ],
-        "notes": [
-          "Passo 4:49 piu veloce del target (5:25).",
-          "Cap: Recovery corsa troppo veloce."
-        ],
-        "cap_applied": "Recovery corsa troppo veloce",
-        "scoring_version": 10
-      },
       "fc_max_at_date": 205,
       "hr_zones": {
         "z1": 927,
@@ -22349,24 +21189,6 @@
       "weather_temp": 31,
       "weather_condition": "Prevalentemente sereno",
       "fetched_at": "2026-08-17T07:11:19Z",
-      "score": {
-        "score": 7.4,
-        "subscores": {
-          "fast_blocks": 8.92,
-          "structure": 4.5,
-          "wu_cd": 4.5,
-          "hr": 9.6,
-          "distance": 4.47
-        },
-        "flags": [
-          "MISSING_COOLDOWN"
-        ],
-        "notes": [
-          "Cooldown assente o molto breve."
-        ],
-        "cap_applied": null,
-        "scoring_version": 10
-      },
       "fc_max_at_date": 205,
       "hr_zones": {
         "z1": 297,
@@ -22681,21 +21503,6 @@
       "weather_temp": 28,
       "weather_condition": "Sereno",
       "fetched_at": "2026-08-17T07:11:22Z",
-      "score": {
-        "score": 7.0,
-        "subscores": {
-          "fast_blocks": 3.34,
-          "structure": 9.68,
-          "recoveries": 9.36,
-          "wu_cd": 10.0,
-          "hr": 10.0,
-          "distance": 7.0
-        },
-        "flags": [],
-        "notes": [],
-        "cap_applied": null,
-        "scoring_version": 10
-      },
       "fc_max_at_date": 205,
       "hr_zones": {
         "z1": 1269,
@@ -23108,24 +21915,6 @@
       "weather_temp": 32,
       "weather_condition": "Prevalentemente sereno",
       "fetched_at": "2026-08-17T07:11:24Z",
-      "score": {
-        "score": 8.0,
-        "subscores": {
-          "hr_drift": 8.0,
-          "pace": 4.0,
-          "distance": 10
-        },
-        "flags": [
-          "TOO_FAST",
-          "CARDIAC_DRIFT"
-        ],
-        "notes": [
-          "Passo 4:45 piu veloce del target (5:05).",
-          "Deriva cardiaca di 11 bpm nella seconda meta."
-        ],
-        "cap_applied": null,
-        "scoring_version": 10
-      },
       "fc_max_at_date": 205,
       "hr_zones": {
         "z1": 899,
@@ -23314,18 +22103,6 @@
       "weather_temp": 30,
       "weather_condition": "Parzialmente nuvoloso",
       "fetched_at": "2026-07-19T07:45:11Z",
-      "score": {
-        "score": 10.0,
-        "subscores": {
-          "hr": 10.0,
-          "pace": 10.0,
-          "distance": 10
-        },
-        "flags": [],
-        "notes": [],
-        "cap_applied": null,
-        "scoring_version": 10
-      },
       "fc_max_at_date": 205,
       "hr_zones": {
         "z1": 1272,
@@ -23485,18 +22262,6 @@
       "weather_temp": 32,
       "weather_condition": "Sereno",
       "fetched_at": "2026-07-19T07:45:13Z",
-      "score": {
-        "score": 10.0,
-        "subscores": {
-          "hr": 10.0,
-          "pace": 10.0,
-          "distance": 10
-        },
-        "flags": [],
-        "notes": [],
-        "cap_applied": null,
-        "scoring_version": 10
-      },
       "fc_max_at_date": 205,
       "hr_zones": {
         "z1": 2496,
@@ -23754,27 +22519,6 @@
       "weather_temp": 32,
       "weather_condition": "Parzialmente nuvoloso",
       "fetched_at": "2026-07-17T09:41:45Z",
-      "score": {
-        "score": 7.2,
-        "subscores": {
-          "fast_blocks": 8.3,
-          "structure": 2.5,
-          "wu_cd": 2.5,
-          "hr": 9.6,
-          "distance": 10
-        },
-        "flags": [
-          "MISSING_WARMUP",
-          "MISSING_COOLDOWN"
-        ],
-        "notes": [
-          "Warm-up assente o molto breve.",
-          "Cooldown assente o molto breve.",
-          "Cap: Qualita: warm-up e cooldown assenti (previsti nel piano)."
-        ],
-        "cap_applied": "Qualita: warm-up e cooldown assenti (previsti nel piano)",
-        "scoring_version": 10
-      },
       "fc_max_at_date": 205,
       "hr_zones": {
         "z2": 3959,
@@ -23990,18 +22734,6 @@
       "weather_temp": 24,
       "weather_condition": "Sereno",
       "fetched_at": "2026-07-15T22:33:27Z",
-      "score": {
-        "score": 10.0,
-        "subscores": {
-          "hr": 10.0,
-          "pace": 10.0,
-          "distance": 10
-        },
-        "flags": [],
-        "notes": [],
-        "cap_applied": null,
-        "scoring_version": 10
-      },
       "fc_max_at_date": 205,
       "hr_zones": {
         "z1": 2490,
@@ -24273,21 +23005,6 @@
       "weather_temp": 25,
       "weather_condition": "Nuvoloso",
       "fetched_at": "2026-07-14T08:12:23Z",
-      "score": {
-        "score": 9.3,
-        "subscores": {
-          "fast_blocks": 8.73,
-          "structure": 9.62,
-          "recoveries": 9.24,
-          "wu_cd": 10.0,
-          "hr": 10.0,
-          "distance": 10
-        },
-        "flags": [],
-        "notes": [],
-        "cap_applied": null,
-        "scoring_version": 10
-      },
       "fc_max_at_date": 205,
       "hr_zones": {
         "z1": 652,
@@ -24700,18 +23417,6 @@
       "weather_temp": 33,
       "weather_condition": "Sereno",
       "fetched_at": "2026-07-14T08:12:25Z",
-      "score": {
-        "score": 10.0,
-        "subscores": {
-          "hr_drift": 10.0,
-          "pace": 10.0,
-          "distance": 10
-        },
-        "flags": [],
-        "notes": [],
-        "cap_applied": null,
-        "scoring_version": 10
-      },
       "fc_max_at_date": 205,
       "hr_zones": {
         "z1": 1253,
@@ -24927,18 +23632,6 @@
       "weather_temp": 25,
       "weather_condition": "Prevalentemente sereno",
       "fetched_at": "2026-07-11T08:13:55Z",
-      "score": {
-        "score": 10.0,
-        "subscores": {
-          "hr": 10.0,
-          "pace": 10.0,
-          "distance": 10
-        },
-        "flags": [],
-        "notes": [],
-        "cap_applied": null,
-        "scoring_version": 10
-      },
       "fc_max_at_date": 205,
       "hr_zones": {
         "z1": 649,
@@ -25098,18 +23791,6 @@
       "weather_temp": 33,
       "weather_condition": "Nuvoloso",
       "fetched_at": "2026-07-10T21:32:25Z",
-      "score": {
-        "score": 9.7,
-        "subscores": {
-          "hr": 9.3,
-          "pace": 10.0,
-          "distance": 10
-        },
-        "flags": [],
-        "notes": [],
-        "cap_applied": null,
-        "scoring_version": 10
-      },
       "fc_max_at_date": 205,
       "hr_zones": {
         "z1": 667,
@@ -25381,20 +24062,6 @@
       "weather_temp": 25,
       "weather_condition": "Sereno",
       "fetched_at": "2026-07-09T11:09:28Z",
-      "score": {
-        "score": 9.4,
-        "subscores": {
-          "fast_blocks": 8.96,
-          "structure": 10.0,
-          "wu_cd": 10.0,
-          "hr": 10.0,
-          "distance": 10
-        },
-        "flags": [],
-        "notes": [],
-        "cap_applied": null,
-        "scoring_version": 10
-      },
       "fc_max_at_date": 205,
       "hr_zones": {
         "z1": 314,
@@ -25611,18 +24278,6 @@
       "weather_temp": 36,
       "weather_condition": "Sereno",
       "fetched_at": "2026-07-09T11:09:30Z",
-      "score": {
-        "score": 10.0,
-        "subscores": {
-          "hr": 10.0,
-          "pace": 10.0,
-          "distance": 10
-        },
-        "flags": [],
-        "notes": [],
-        "cap_applied": null,
-        "scoring_version": 10
-      },
       "fc_max_at_date": 205,
       "hr_zones": {
         "z1": 617,
@@ -25894,21 +24549,6 @@
       "weather_temp": 23,
       "weather_condition": "Sereno",
       "fetched_at": "2026-07-09T11:09:33Z",
-      "score": {
-        "score": 9.5,
-        "subscores": {
-          "fast_blocks": 8.81,
-          "structure": 9.93,
-          "recoveries": 9.86,
-          "wu_cd": 10.0,
-          "hr": 10.0,
-          "distance": 10
-        },
-        "flags": [],
-        "notes": [],
-        "cap_applied": null,
-        "scoring_version": 10
-      },
       "fc_max_at_date": 205,
       "hr_zones": {
         "z1": 330,
@@ -26293,22 +24933,6 @@
       "weather_temp": 24,
       "weather_condition": "Prevalentemente sereno",
       "fetched_at": "2026-07-09T11:09:35Z",
-      "score": {
-        "score": 8.9,
-        "subscores": {
-          "hr_drift": 8.0,
-          "pace": 7.6,
-          "distance": 10
-        },
-        "flags": [
-          "CARDIAC_DRIFT"
-        ],
-        "notes": [
-          "Deriva cardiaca di 11 bpm nella seconda meta."
-        ],
-        "cap_applied": null,
-        "scoring_version": 10
-      },
       "fc_max_at_date": 205,
       "hr_zones": {
         "z1": 299,
@@ -26497,18 +25121,6 @@
       "weather_temp": 23,
       "weather_condition": "Parzialmente nuvoloso",
       "fetched_at": "2026-07-09T11:09:37Z",
-      "score": {
-        "score": 10.0,
-        "subscores": {
-          "hr": 10.0,
-          "pace": 10.0,
-          "distance": 10
-        },
-        "flags": [],
-        "notes": [],
-        "cap_applied": null,
-        "scoring_version": 10
-      },
       "fc_max_at_date": 205,
       "hr_zones": {
         "z1": 2199,
@@ -26668,18 +25280,6 @@
       "weather_temp": 33,
       "weather_condition": "Sereno",
       "fetched_at": "2026-07-09T11:09:40Z",
-      "score": {
-        "score": 9.2,
-        "subscores": {
-          "hr": 8.95,
-          "pace": 8.8,
-          "distance": 10
-        },
-        "flags": [],
-        "notes": [],
-        "cap_applied": null,
-        "scoring_version": 10
-      },
       "fc_max_at_date": 205,
       "hr_zones": {
         "z1": 318,
@@ -26938,27 +25538,6 @@
       "weather_temp": 21,
       "weather_condition": "Sereno",
       "fetched_at": "2026-07-09T11:09:43Z",
-      "score": {
-        "score": 7.2,
-        "subscores": {
-          "fast_blocks": 8.46,
-          "structure": 2.5,
-          "wu_cd": 2.5,
-          "hr": 9.6,
-          "distance": 10
-        },
-        "flags": [
-          "MISSING_WARMUP",
-          "MISSING_COOLDOWN"
-        ],
-        "notes": [
-          "Warm-up assente o molto breve.",
-          "Cooldown assente o molto breve.",
-          "Cap: Qualita: warm-up e cooldown assenti (previsti nel piano)."
-        ],
-        "cap_applied": "Qualita: warm-up e cooldown assenti (previsti nel piano)",
-        "scoring_version": 10
-      },
       "fc_max_at_date": 205,
       "hr_zones": {
         "z1": 277,
@@ -27175,18 +25754,6 @@
       "weather_temp": 27,
       "weather_condition": "Sereno",
       "fetched_at": "2026-07-09T11:09:45Z",
-      "score": {
-        "score": 10.0,
-        "subscores": {
-          "hr": 10.0,
-          "pace": 10.0,
-          "distance": 10
-        },
-        "flags": [],
-        "notes": [],
-        "cap_applied": null,
-        "scoring_version": 10
-      },
       "fc_max_at_date": 205,
       "hr_zones": {
         "z1": 313,
@@ -27402,20 +25969,6 @@
       "weather_temp": 22,
       "weather_condition": "Nuvoloso",
       "fetched_at": "2026-07-09T11:09:49Z",
-      "score": {
-        "score": 9.2,
-        "subscores": {
-          "fast_blocks": 8.66,
-          "structure": 10.0,
-          "wu_cd": 10.0,
-          "hr": 8.95,
-          "distance": 10
-        },
-        "flags": [],
-        "notes": [],
-        "cap_applied": null,
-        "scoring_version": 10
-      },
       "fc_max_at_date": 205,
       "hr_zones": {
         "z1": 325,
@@ -27801,18 +26354,6 @@
       "weather_temp": 23,
       "weather_condition": "Sereno",
       "fetched_at": "2026-07-09T11:09:52Z",
-      "score": {
-        "score": 9.9,
-        "subscores": {
-          "hr_drift": 10.0,
-          "pace": 9.7,
-          "distance": 10
-        },
-        "flags": [],
-        "notes": [],
-        "cap_applied": null,
-        "scoring_version": 10
-      },
       "fc_max_at_date": 205,
       "hr_zones": {
         "z1": 3044,
@@ -27986,18 +26527,6 @@
       "weather_temp": 35,
       "weather_condition": "Prevalentemente sereno",
       "fetched_at": "2026-07-09T11:09:56Z",
-      "score": {
-        "score": 9.1,
-        "subscores": {
-          "hr": 10.0,
-          "pace": 10.0,
-          "distance": 7.0
-        },
-        "flags": [],
-        "notes": [],
-        "cap_applied": null,
-        "scoring_version": 10
-      },
       "fc_max_at_date": 205,
       "hr_zones": {
         "z1": 1604,
@@ -28241,25 +26770,6 @@
       "weather_temp": 36,
       "weather_condition": "Nuvoloso",
       "fetched_at": "2026-07-09T11:10:00Z",
-      "score": {
-        "score": 5.6,
-        "subscores": {
-          "hr": 4.05,
-          "pace": 3,
-          "distance": 10
-        },
-        "flags": [
-          "TOO_FAST",
-          "HR_HIGH"
-        ],
-        "notes": [
-          "FC media 169 bpm supera il target di 17 bpm.",
-          "Passo 4:50 piu veloce del target (5:25).",
-          "Cap: Recovery: FC molto sopra il range."
-        ],
-        "cap_applied": "Recovery: FC molto sopra il range",
-        "scoring_version": 10
-      },
       "fc_max_at_date": 205,
       "hr_zones": {
         "z1": 283,
@@ -28448,29 +26958,6 @@
       "weather_temp": 34,
       "weather_condition": "Nuvoloso",
       "fetched_at": "2026-07-09T11:10:02Z",
-      "score": {
-        "score": 3.1,
-        "subscores": {
-          "fast_blocks": 2.0,
-          "structure": 2.5,
-          "wu_cd": 2.5,
-          "hr": 9.68,
-          "distance": 4.27
-        },
-        "flags": [
-          "MISSING_WARMUP",
-          "NO_FAST_BLOCKS",
-          "MISSING_COOLDOWN"
-        ],
-        "notes": [
-          "Nessun blocco veloce rilevato.",
-          "Warm-up assente o molto breve.",
-          "Cooldown assente o molto breve.",
-          "Cap: Qualita: nessun blocco veloce."
-        ],
-        "cap_applied": "Qualita: nessun blocco veloce",
-        "scoring_version": 10
-      },
       "fc_max_at_date": 205,
       "hr_zones": {
         "z2": 2194,
@@ -28672,18 +27159,6 @@
       "weather_temp": 34,
       "weather_condition": "Sereno",
       "fetched_at": "2026-06-25T06:00:14Z",
-      "score": {
-        "score": 9.9,
-        "subscores": {
-          "hr": 10.0,
-          "pace": 9.8,
-          "distance": 10
-        },
-        "flags": [],
-        "notes": [],
-        "cap_applied": null,
-        "scoring_version": 10
-      },
       "fc_max_at_date": 205,
       "hr_zones": {
         "z1": 316,
@@ -28956,21 +27431,6 @@
       "weather_temp": 20,
       "weather_condition": "Sereno",
       "fetched_at": "2026-06-25T06:00:17Z",
-      "score": {
-        "score": 9.6,
-        "subscores": {
-          "fast_blocks": 9.11,
-          "structure": 9.92,
-          "recoveries": 9.84,
-          "wu_cd": 10.0,
-          "hr": 10.0,
-          "distance": 10
-        },
-        "flags": [],
-        "notes": [],
-        "cap_applied": null,
-        "scoring_version": 10
-      },
       "fc_max_at_date": 205,
       "hr_zones": {
         "z1": 658,
@@ -29285,18 +27745,6 @@
       "weather_temp": 30,
       "weather_condition": "Prevalentemente sereno",
       "fetched_at": "2026-06-25T06:00:19Z",
-      "score": {
-        "score": 9.0,
-        "subscores": {
-          "hr_drift": 10.0,
-          "pace": 6.1,
-          "distance": 10
-        },
-        "flags": [],
-        "notes": [],
-        "cap_applied": null,
-        "scoring_version": 10
-      },
       "fc_max_at_date": 205,
       "hr_zones": {
         "z2": 3885,
@@ -29456,18 +27904,6 @@
       "weather_temp": 29,
       "weather_condition": "Prevalentemente sereno",
       "fetched_at": "2026-06-25T06:00:21Z",
-      "score": {
-        "score": 9.6,
-        "subscores": {
-          "hr": 10.0,
-          "pace": 8.8,
-          "distance": 10
-        },
-        "flags": [],
-        "notes": [],
-        "cap_applied": null,
-        "scoring_version": 10
-      },
       "fc_max_at_date": 205,
       "hr_zones": {
         "z1": 1372,
@@ -29655,18 +28091,6 @@
       "weather_temp": 26,
       "weather_condition": "Nuvoloso",
       "fetched_at": "2026-06-25T06:00:23Z",
-      "score": {
-        "score": 10.0,
-        "subscores": {
-          "hr": 10.0,
-          "pace": 10.0,
-          "distance": 10
-        },
-        "flags": [],
-        "notes": [],
-        "cap_applied": null,
-        "scoring_version": 10
-      },
       "fc_max_at_date": 205,
       "hr_zones": {
         "z1": 1271,
@@ -29854,24 +28278,6 @@
       "weather_temp": 31,
       "weather_condition": "Nuvoloso",
       "fetched_at": "2026-06-18T20:53:40Z",
-      "score": {
-        "score": 5.9,
-        "subscores": {
-          "fast_blocks": 3.2,
-          "structure": 10.0,
-          "wu_cd": 10.0,
-          "hr": 6.15,
-          "distance": 10
-        },
-        "flags": [
-          "HR_HIGH"
-        ],
-        "notes": [
-          "FC media 171 bpm supera il target di 11 bpm."
-        ],
-        "cap_applied": null,
-        "scoring_version": 10
-      },
       "fc_max_at_date": 198,
       "hr_zones": {
         "z1": 331,
@@ -30034,18 +28440,6 @@
       "weather_temp": 28,
       "weather_condition": "Prevalentemente sereno",
       "fetched_at": "2026-06-17T20:45:16Z",
-      "score": {
-        "score": 10.0,
-        "subscores": {
-          "hr": 10.0,
-          "pace": 10.0,
-          "distance": 10
-        },
-        "flags": [],
-        "notes": [],
-        "cap_applied": null,
-        "scoring_version": 10
-      },
       "fc_max_at_date": 198,
       "hr_zones": {
         "z1": 2336,
@@ -30233,18 +28627,6 @@
       "weather_temp": 21,
       "weather_condition": "Parzialmente nuvoloso",
       "fetched_at": "2026-06-16T22:21:13Z",
-      "score": {
-        "score": 10.0,
-        "subscores": {
-          "hr": 10.0,
-          "pace": 10.0,
-          "distance": 10
-        },
-        "flags": [],
-        "notes": [],
-        "cap_applied": null,
-        "scoring_version": 10
-      },
       "fc_max_at_date": 198,
       "hr_zones": {
         "z1": 339,
@@ -30600,18 +28982,6 @@
       "weather_temp": 16,
       "weather_condition": "Sereno",
       "fetched_at": "2026-06-14T21:54:19Z",
-      "score": {
-        "score": 9.7,
-        "subscores": {
-          "hr_drift": 10.0,
-          "pace": 8.8,
-          "distance": 10
-        },
-        "flags": [],
-        "notes": [],
-        "cap_applied": null,
-        "scoring_version": 10
-      },
       "fc_max_at_date": 198,
       "hr_zones": {
         "z1": 1259,
@@ -30800,18 +29170,6 @@
       "weather_temp": 17,
       "weather_condition": "Prevalentemente sereno",
       "fetched_at": "2026-06-13T19:33:49Z",
-      "score": {
-        "score": 10.0,
-        "subscores": {
-          "hr": 10.0,
-          "pace": 10.0,
-          "distance": 10
-        },
-        "flags": [],
-        "notes": [],
-        "cap_applied": null,
-        "scoring_version": 10
-      },
       "fc_max_at_date": 198,
       "hr_zones": {
         "z1": 2877,
@@ -30971,18 +29329,6 @@
       "weather_temp": 15,
       "weather_condition": "Pioviggine leggera",
       "fetched_at": "2026-06-12T11:25:31Z",
-      "score": {
-        "score": 9.8,
-        "subscores": {
-          "hr": 9.65,
-          "pace": 10.0,
-          "distance": 10
-        },
-        "flags": [],
-        "notes": [],
-        "cap_applied": null,
-        "scoring_version": 10
-      },
       "fc_max_at_date": 198,
       "hr_zones": {
         "z2": 1392,
@@ -31226,27 +29572,6 @@
       "weather_temp": 12,
       "weather_condition": "Pioviggine",
       "fetched_at": "2026-06-11T21:43:14Z",
-      "score": {
-        "score": 7.5,
-        "subscores": {
-          "fast_blocks": 9.0,
-          "structure": 2.5,
-          "wu_cd": 2.5,
-          "hr": 9.52,
-          "distance": 10
-        },
-        "flags": [
-          "MISSING_WARMUP",
-          "MISSING_COOLDOWN"
-        ],
-        "notes": [
-          "Warm-up assente o molto breve.",
-          "Cooldown assente o molto breve.",
-          "Cap: Qualita: warm-up e cooldown assenti (previsti nel piano)."
-        ],
-        "cap_applied": "Qualita: warm-up e cooldown assenti (previsti nel piano)",
-        "scoring_version": 10
-      },
       "fc_max_at_date": 198,
       "hr_zones": {
         "z1": 285,
@@ -31447,18 +29772,6 @@
         }
       ],
       "fetched_at": "2026-06-10T19:38:49Z",
-      "score": {
-        "score": 10.0,
-        "subscores": {
-          "hr": 10.0,
-          "pace": 10.0,
-          "distance": 10
-        },
-        "flags": [],
-        "notes": [],
-        "cap_applied": null,
-        "scoring_version": 10
-      },
       "weather_temp": 12,
       "weather_condition": "Parzialmente nuvoloso",
       "fc_max_at_date": 198,
@@ -31660,20 +29973,6 @@
         }
       ],
       "fetched_at": "2026-06-09T19:41:27Z",
-      "score": {
-        "score": 8.9,
-        "subscores": {
-          "fast_blocks": 7.98,
-          "structure": 10.0,
-          "wu_cd": 10.0,
-          "hr": 9.65,
-          "distance": 10
-        },
-        "flags": [],
-        "notes": [],
-        "cap_applied": null,
-        "scoring_version": 10
-      },
       "weather_temp": 14,
       "weather_condition": "Prevalentemente sereno",
       "fc_max_at_date": 198,
@@ -32031,18 +30330,6 @@
         }
       ],
       "fetched_at": "2026-06-07T21:44:17Z",
-      "score": {
-        "score": 10.0,
-        "subscores": {
-          "hr_drift": 9.96,
-          "pace": 10.0,
-          "distance": 10
-        },
-        "flags": [],
-        "notes": [],
-        "cap_applied": null,
-        "scoring_version": 10
-      },
       "weather_temp": 15,
       "weather_condition": "Prevalentemente sereno",
       "fc_max_at_date": 198,
@@ -32230,18 +30517,6 @@
         }
       ],
       "fetched_at": "2026-06-06T21:01:24Z",
-      "score": {
-        "score": 10.0,
-        "subscores": {
-          "hr": 10.0,
-          "pace": 10.0,
-          "distance": 10
-        },
-        "flags": [],
-        "notes": [],
-        "cap_applied": null,
-        "scoring_version": 10
-      },
       "weather_temp": 14,
       "weather_condition": "Nuvoloso",
       "fc_max_at_date": 198,
@@ -32401,18 +30676,6 @@
         }
       ],
       "fetched_at": "2026-06-05T18:30:33Z",
-      "score": {
-        "score": 10.0,
-        "subscores": {
-          "hr": 10.0,
-          "pace": 10.0,
-          "distance": 10
-        },
-        "flags": [],
-        "notes": [],
-        "cap_applied": null,
-        "scoring_version": 10
-      },
       "weather_temp": 15,
       "weather_condition": "Pioviggine leggera",
       "fc_max_at_date": 198,
@@ -32698,24 +30961,6 @@
         }
       ],
       "fetched_at": "2026-06-04T05:50:25Z",
-      "score": {
-        "score": 9.2,
-        "subscores": {
-          "fast_blocks": 8.73,
-          "structure": 10.0,
-          "wu_cd": 10.0,
-          "hr": 9.44,
-          "distance": 10
-        },
-        "flags": [
-          "HR_LOW"
-        ],
-        "notes": [
-          "FC 154 bpm sotto target di 7 bpm — controlla le soglie."
-        ],
-        "cap_applied": null,
-        "scoring_version": 10
-      },
       "weather_temp": 14,
       "weather_condition": "Nuvoloso",
       "fc_max_at_date": 198,
@@ -32903,18 +31148,6 @@
         }
       ],
       "fetched_at": "2026-06-03T18:44:36Z",
-      "score": {
-        "score": 9.7,
-        "subscores": {
-          "hr": 10.0,
-          "pace": 9.0,
-          "distance": 10
-        },
-        "flags": [],
-        "notes": [],
-        "cap_applied": null,
-        "scoring_version": 10
-      },
       "weather_temp": 16,
       "weather_condition": "Pioviggine leggera",
       "fc_max_at_date": 198,
@@ -33158,21 +31391,6 @@
         }
       ],
       "fetched_at": "2026-06-02T19:36:49Z",
-      "score": {
-        "score": 9.6,
-        "subscores": {
-          "fast_blocks": 9.17,
-          "structure": 9.94,
-          "recoveries": 9.88,
-          "wu_cd": 10.0,
-          "hr": 10.0,
-          "distance": 10
-        },
-        "flags": [],
-        "notes": [],
-        "cap_applied": null,
-        "scoring_version": 10
-      },
       "weather_temp": 16,
       "weather_condition": "Nuvoloso",
       "fc_max_at_date": 198,
@@ -33501,18 +31719,6 @@
         }
       ],
       "fetched_at": "2026-06-01T10:42:19Z",
-      "score": {
-        "score": 9.9,
-        "subscores": {
-          "hr_drift": 10.0,
-          "pace": 9.7,
-          "distance": 10
-        },
-        "flags": [],
-        "notes": [],
-        "cap_applied": null,
-        "scoring_version": 10
-      },
       "weather_temp": 20,
       "weather_condition": "Nuvoloso",
       "fc_max_at_date": 198,
@@ -33698,18 +31904,6 @@
         }
       ],
       "fetched_at": "2026-05-30T21:34:58Z",
-      "score": {
-        "score": 10.0,
-        "subscores": {
-          "hr": 10.0,
-          "pace": 10.0,
-          "distance": 10
-        },
-        "flags": [],
-        "notes": [],
-        "cap_applied": null,
-        "scoring_version": 10
-      },
       "gear_name": "Nike Vomero",
       "gear_km": 237.9,
       "weather_temp": 20,
@@ -33869,18 +32063,6 @@
         }
       ],
       "fetched_at": "2026-05-30T21:35:00Z",
-      "score": {
-        "score": 10.0,
-        "subscores": {
-          "hr": 10.0,
-          "pace": 10.0,
-          "distance": 10
-        },
-        "flags": [],
-        "notes": [],
-        "cap_applied": null,
-        "scoring_version": 10
-      },
       "gear_name": "Nike Vomero",
       "gear_km": 227.2,
       "weather_temp": 19,
@@ -34095,18 +32277,6 @@
         }
       ],
       "fetched_at": "2026-05-28T13:02:50Z",
-      "score": {
-        "score": 9.6,
-        "subscores": {
-          "hr": 8.95,
-          "pace": 10.0,
-          "distance": 10
-        },
-        "flags": [],
-        "notes": [],
-        "cap_applied": null,
-        "scoring_version": 10
-      },
       "gear_name": "Nike Vomero",
       "gear_km": 219.2,
       "weather_temp": 26,
@@ -34295,22 +32465,6 @@
         }
       ],
       "fetched_at": "2026-05-28T13:02:51Z",
-      "score": {
-        "score": 8.2,
-        "subscores": {
-          "hr": 6.15,
-          "pace": 8.8,
-          "distance": 10
-        },
-        "flags": [
-          "HR_HIGH"
-        ],
-        "notes": [
-          "FC media 166 bpm supera il target di 11 bpm."
-        ],
-        "cap_applied": null,
-        "scoring_version": 10
-      },
       "gear_name": "Nike Vomero",
       "gear_km": 207.2,
       "weather_temp": 27,
@@ -34596,21 +32750,6 @@
         }
       ],
       "fetched_at": "2026-05-28T13:02:53Z",
-      "score": {
-        "score": 7.8,
-        "subscores": {
-          "fast_blocks": 4.77,
-          "structure": 9.94,
-          "recoveries": 9.88,
-          "wu_cd": 10.0,
-          "hr": 9.3,
-          "distance": 10
-        },
-        "flags": [],
-        "notes": [],
-        "cap_applied": null,
-        "scoring_version": 10
-      },
       "gear_name": "Nike Vomero",
       "gear_km": 197.2,
       "weather_temp": 26,
@@ -34911,24 +33050,6 @@
         }
       ],
       "fetched_at": "2026-05-28T13:02:55Z",
-      "score": {
-        "score": 8.2,
-        "subscores": {
-          "hr_drift": 6.25,
-          "pace": 6.4,
-          "distance": 10
-        },
-        "flags": [
-          "HR_HIGH",
-          "CARDIAC_DRIFT"
-        ],
-        "notes": [
-          "FC media 170 bpm supera il target di 10 bpm.",
-          "Deriva cardiaca di 8 bpm nella seconda meta."
-        ],
-        "cap_applied": null,
-        "scoring_version": 10
-      },
       "gear_name": "Nike Vomero",
       "gear_km": 185.3,
       "weather_temp": 26,
@@ -35117,22 +33238,6 @@
         }
       ],
       "fetched_at": "2026-05-28T13:02:56Z",
-      "score": {
-        "score": 7.4,
-        "subscores": {
-          "hr": 4.75,
-          "pace": 7.8,
-          "distance": 10
-        },
-        "flags": [
-          "HR_HIGH"
-        ],
-        "notes": [
-          "FC media 170 bpm supera il target di 15 bpm."
-        ],
-        "cap_applied": null,
-        "scoring_version": 10
-      },
       "gear_name": "Nike Vomero",
       "gear_km": 167.3,
       "weather_temp": 25,
@@ -35293,23 +33398,6 @@
         }
       ],
       "fetched_at": "2026-05-28T13:02:58Z",
-      "score": {
-        "score": 6.5,
-        "subscores": {
-          "hr": 4.4,
-          "pace": 9.4,
-          "distance": 10
-        },
-        "flags": [
-          "HR_HIGH"
-        ],
-        "notes": [
-          "FC media 163 bpm supera il target di 16 bpm.",
-          "Cap: Recovery: FC molto sopra il range."
-        ],
-        "cap_applied": "Recovery: FC molto sopra il range",
-        "scoring_version": 10
-      },
       "gear_name": "Nike Vomero",
       "gear_km": 157.2,
       "weather_temp": 25,
@@ -35539,20 +33627,6 @@
         }
       ],
       "fetched_at": "2026-05-28T13:03:00Z",
-      "score": {
-        "score": 7.6,
-        "subscores": {
-          "fast_blocks": 6.27,
-          "structure": 10.0,
-          "wu_cd": 10.0,
-          "hr": 10.0,
-          "distance": 7.0
-        },
-        "flags": [],
-        "notes": [],
-        "cap_applied": null,
-        "scoring_version": 10
-      },
       "gear_name": "Nike Vomero",
       "gear_km": 149.2,
       "weather_temp": 20,
@@ -35727,18 +33801,6 @@
         }
       ],
       "fetched_at": "2026-05-28T13:03:02Z",
-      "score": {
-        "score": 9.6,
-        "subscores": {
-          "hr": 10.0,
-          "pace": 8.8,
-          "distance": 10
-        },
-        "flags": [],
-        "notes": [],
-        "cap_applied": null,
-        "scoring_version": 10
-      },
       "gear_name": "Nike Vomero",
       "gear_km": 139.6,
       "weather_temp": 16,
@@ -35940,18 +34002,6 @@
         }
       ],
       "fetched_at": "2026-05-28T13:03:03Z",
-      "score": {
-        "score": 9.1,
-        "subscores": {
-          "hr": 10.0,
-          "pace": 7.4,
-          "distance": 10
-        },
-        "flags": [],
-        "notes": [],
-        "cap_applied": null,
-        "scoring_version": 10
-      },
       "gear_name": "Nike Vomero",
       "gear_km": 130.6,
       "weather_temp": 16,
@@ -36224,18 +34274,6 @@
         }
       ],
       "fetched_at": "2026-05-28T13:03:05Z",
-      "score": {
-        "score": 9.4,
-        "subscores": {
-          "hr_drift": 9.84,
-          "pace": 7.6,
-          "distance": 10
-        },
-        "flags": [],
-        "notes": [],
-        "cap_applied": null,
-        "scoring_version": 10
-      },
       "gear_name": "Nike Vomero",
       "gear_km": 119.6,
       "weather_temp": 12,
@@ -36423,18 +34461,6 @@
         }
       ],
       "fetched_at": "2026-05-28T13:03:06Z",
-      "score": {
-        "score": 10.0,
-        "subscores": {
-          "hr": 10.0,
-          "pace": 10.0,
-          "distance": 10
-        },
-        "flags": [],
-        "notes": [],
-        "cap_applied": null,
-        "scoring_version": 10
-      },
       "gear_name": "Nike Vomero",
       "gear_km": 103.6,
       "weather_temp": 11,
@@ -36580,18 +34606,6 @@
         }
       ],
       "fetched_at": "2026-05-28T13:03:08Z",
-      "score": {
-        "score": 8.8,
-        "subscores": {
-          "hr": 7.55,
-          "pace": 10.0,
-          "distance": 10
-        },
-        "flags": [],
-        "notes": [],
-        "cap_applied": null,
-        "scoring_version": 10
-      },
       "gear_name": "Nike Vomero",
       "gear_km": 92.8,
       "weather_temp": 7,
@@ -36824,24 +34838,6 @@
       "fetched_at": "2026-05-28T13:03:10Z",
       "gear_name": "Nike Vomero",
       "gear_km": 85.7,
-      "score": {
-        "score": 7.6,
-        "subscores": {
-          "fast_blocks": 4.91,
-          "structure": 10,
-          "recoveries": 10,
-          "hr": 9.12,
-          "distance": 10
-        },
-        "flags": [
-          "HR_LOW"
-        ],
-        "notes": [
-          "FC 150 bpm sotto target di 11 bpm — controlla le soglie."
-        ],
-        "cap_applied": null,
-        "scoring_version": 10
-      },
       "weather_temp": 7,
       "weather_condition": "Pioviggine leggera",
       "fc_max_at_date": 198,
@@ -37000,18 +34996,6 @@
         }
       ],
       "fetched_at": "2026-05-28T13:03:12Z",
-      "score": {
-        "score": 9.8,
-        "subscores": {
-          "hr": 10.0,
-          "pace": 9.4,
-          "distance": 10
-        },
-        "flags": [],
-        "notes": [],
-        "cap_applied": null,
-        "scoring_version": 10
-      },
       "gear_name": "Nike Vomero",
       "gear_km": 75.3,
       "weather_temp": 11,
@@ -37199,18 +35183,6 @@
         }
       ],
       "fetched_at": "2026-05-28T13:03:13Z",
-      "score": {
-        "score": 8.6,
-        "subscores": {
-          "hr": 8.6,
-          "pace": 7.4,
-          "distance": 10
-        },
-        "flags": [],
-        "notes": [],
-        "cap_applied": null,
-        "scoring_version": 10
-      },
       "gear_name": "Kiprun KS900 light",
       "gear_km": 404.0,
       "weather_temp": 10,
@@ -37441,18 +35413,6 @@
         }
       ],
       "fetched_at": "2026-05-28T13:03:15Z",
-      "score": {
-        "score": 8.5,
-        "subscores": {
-          "hr_drift": 10.0,
-          "pace": 10.0,
-          "distance": 7.0
-        },
-        "flags": [],
-        "notes": [],
-        "cap_applied": null,
-        "scoring_version": 10
-      },
       "gear_name": "Kiprun KS900 light",
       "gear_km": 394.0,
       "weather_temp": 11,
@@ -37655,18 +35615,6 @@
         }
       ],
       "fetched_at": "2026-05-28T13:03:17Z",
-      "score": {
-        "score": 8.7,
-        "subscores": {
-          "hr": 10.0,
-          "pace": 8.8,
-          "distance": 7.0
-        },
-        "flags": [],
-        "notes": [],
-        "cap_applied": null,
-        "scoring_version": 10
-      },
       "gear_name": "Nike Vomero",
       "gear_km": 67.0,
       "weather_temp": 14,
@@ -37799,18 +35747,6 @@
         }
       ],
       "fetched_at": "2026-05-28T13:03:18Z",
-      "score": {
-        "score": 9.1,
-        "subscores": {
-          "hr": 10.0,
-          "pace": 10.0,
-          "distance": 7.0
-        },
-        "flags": [],
-        "notes": [],
-        "cap_applied": null,
-        "scoring_version": 10
-      },
       "gear_name": "Nike Vomero",
       "gear_km": 56.4,
       "weather_temp": 13,
@@ -38067,18 +36003,6 @@
         }
       ],
       "fetched_at": "2026-05-28T13:03:20Z",
-      "score": {
-        "score": 9.1,
-        "subscores": {
-          "hr": 10.0,
-          "pace": 10.0,
-          "distance": 7.0
-        },
-        "flags": [],
-        "notes": [],
-        "cap_applied": null,
-        "scoring_version": 10
-      },
       "gear_name": "Nike Vomero",
       "gear_km": 49.7,
       "weather_temp": 11,
@@ -38238,22 +36162,6 @@
         }
       ],
       "fetched_at": "2026-05-28T13:03:22Z",
-      "score": {
-        "score": 5.9,
-        "subscores": {
-          "hr": 3.7,
-          "pace": 7.2,
-          "distance": 7.0
-        },
-        "flags": [
-          "HR_HIGH"
-        ],
-        "notes": [
-          "FC media 173 bpm supera il target di 18 bpm."
-        ],
-        "cap_applied": null,
-        "scoring_version": 10
-      },
       "gear_name": "Kiprun KS900 light",
       "gear_km": 380.7,
       "weather_temp": 12,
@@ -38428,22 +36336,6 @@
         }
       ],
       "fetched_at": "2026-05-28T13:03:23Z",
-      "score": {
-        "score": 7.0,
-        "subscores": {
-          "hr": 4.75,
-          "pace": 9.2,
-          "distance": 7.0
-        },
-        "flags": [
-          "HR_HIGH"
-        ],
-        "notes": [
-          "FC media 170 bpm supera il target di 15 bpm."
-        ],
-        "cap_applied": null,
-        "scoring_version": 10
-      },
       "gear_name": "Kiprun KS900 light",
       "gear_km": 371.8,
       "weather_temp": 14,
@@ -38632,18 +36524,6 @@
         }
       ],
       "fetched_at": "2026-05-28T13:03:25Z",
-      "score": {
-        "score": 8.7,
-        "subscores": {
-          "hr": 8.95,
-          "pace": 10.0,
-          "distance": 7.0
-        },
-        "flags": [],
-        "notes": [],
-        "cap_applied": null,
-        "scoring_version": 10
-      },
       "gear_name": "Nike Vomero",
       "gear_km": 38.1,
       "weather_temp": 21,
@@ -38860,18 +36740,6 @@
         }
       ],
       "fetched_at": "2026-05-28T13:03:27Z",
-      "score": {
-        "score": 8.5,
-        "subscores": {
-          "hr": 10.0,
-          "pace": 8.2,
-          "distance": 7.0
-        },
-        "flags": [],
-        "notes": [],
-        "cap_applied": null,
-        "scoring_version": 10
-      },
       "gear_name": "Nike Vomero",
       "gear_km": 28.1,
       "weather_temp": 22,
@@ -39004,18 +36872,6 @@
         }
       ],
       "fetched_at": "2026-05-28T13:03:28Z",
-      "score": {
-        "score": 8.0,
-        "subscores": {
-          "hr": 10.0,
-          "pace": 6.8,
-          "distance": 7.0
-        },
-        "flags": [],
-        "notes": [],
-        "cap_applied": null,
-        "scoring_version": 10
-      },
       "gear_name": "Nike Vomero",
       "gear_km": 18.1,
       "weather_temp": 18,
@@ -39161,18 +37017,6 @@
         }
       ],
       "fetched_at": "2026-05-28T13:03:30Z",
-      "score": {
-        "score": 9.1,
-        "subscores": {
-          "hr": 10.0,
-          "pace": 10.0,
-          "distance": 7.0
-        },
-        "flags": [],
-        "notes": [],
-        "cap_applied": null,
-        "scoring_version": 10
-      },
       "gear_name": "Kiprun KS900 light",
       "gear_km": 362.3,
       "weather_temp": 16,
@@ -39293,7 +37137,6 @@
       "fetched_at": "2026-05-28T13:03:32Z",
       "gear_name": "Kiprun KS900 light",
       "gear_km": 355.3,
-      "score": null,
       "weather_temp": 10,
       "weather_condition": "Sereno",
       "fc_max_at_date": 198,
@@ -39424,7 +37267,6 @@
       "fetched_at": "2026-05-28T13:03:33Z",
       "gear_name": "Nike Vomero",
       "gear_km": 11.3,
-      "score": null,
       "weather_temp": 13,
       "weather_condition": "Sereno",
       "fc_max_at_date": 198,
@@ -39541,7 +37383,6 @@
       "fetched_at": "2026-05-28T13:03:35Z",
       "gear_name": "Nike Vomero",
       "gear_km": 5.3,
-      "score": null,
       "weather_temp": 16,
       "weather_condition": "Sereno",
       "fc_max_at_date": 198,
@@ -40177,7 +38018,6 @@
       "fetched_at": "2026-05-28T13:03:37Z",
       "gear_name": "Kiprun KS900 light",
       "gear_km": 349.5,
-      "score": null,
       "weather_temp": 11,
       "weather_condition": "Sereno",
       "fc_max_at_date": 198,
@@ -40311,7 +38151,6 @@
       "fetched_at": "2026-05-28T13:03:38Z",
       "gear_name": "Kiprun KS900 light",
       "gear_km": 306.9,
-      "score": null,
       "weather_temp": 15,
       "weather_condition": "Prevalentemente sereno",
       "fc_max_at_date": 198,
@@ -40820,7 +38659,6 @@
       "weather_temp": 16,
       "weather_condition": "Nuvoloso",
       "fetched_at": "2026-11-21T22:58:40Z",
-      "score": null,
       "fc_max_at_date": 198,
       "has_gps": true
     },
@@ -40981,7 +38819,6 @@
       "weather_temp": 10,
       "weather_condition": "Nuvoloso",
       "fetched_at": "2026-11-21T22:58:44Z",
-      "score": null,
       "fc_max_at_date": 198,
       "has_gps": true
     },
@@ -41255,7 +39092,6 @@
       "weather_temp": 12,
       "weather_condition": "Nuvoloso",
       "fetched_at": "2026-11-21T22:58:49Z",
-      "score": null,
       "fc_max_at_date": 198,
       "has_gps": true
     },
@@ -41417,7 +39253,6 @@
       "weather_temp": 10,
       "weather_condition": "Nuvoloso",
       "fetched_at": "2026-11-21T22:58:52Z",
-      "score": null,
       "fc_max_at_date": 198,
       "has_gps": true
     },
@@ -41608,7 +39443,6 @@
       "weather_temp": 14,
       "weather_condition": "Nuvoloso",
       "fetched_at": "2026-11-21T22:58:55Z",
-      "score": null,
       "fc_max_at_date": 198,
       "has_gps": true
     },
@@ -41755,7 +39589,6 @@
       "weather_temp": 9,
       "weather_condition": "Sereno",
       "fetched_at": "2026-11-21T22:58:58Z",
-      "score": null,
       "fc_max_at_date": 198,
       "has_gps": true
     },
@@ -42224,7 +40057,6 @@
       "weather_temp": 12,
       "weather_condition": "Nuvoloso",
       "fetched_at": "2026-11-21T22:59:01Z",
-      "score": null,
       "fc_max_at_date": 198,
       "has_gps": true
     },
@@ -42386,7 +40218,6 @@
       "weather_temp": 11,
       "weather_condition": "Nuvoloso",
       "fetched_at": "2026-11-21T22:59:04Z",
-      "score": null,
       "fc_max_at_date": 198,
       "has_gps": true
     },
@@ -42604,7 +40435,6 @@
       "weather_temp": 9,
       "weather_condition": "Nuvoloso",
       "fetched_at": "2026-11-21T22:59:07Z",
-      "score": null,
       "fc_max_at_date": 198,
       "has_gps": true
     },
@@ -42764,7 +40594,6 @@
       "weather_temp": 7,
       "weather_condition": "Sereno",
       "fetched_at": "2026-11-21T22:59:10Z",
-      "score": null,
       "fc_max_at_date": 198,
       "has_gps": true
     },
@@ -43179,7 +41008,6 @@
       "weather_temp": 10,
       "weather_condition": "Nuvoloso",
       "fetched_at": "2026-11-21T22:59:13Z",
-      "score": null,
       "fc_max_at_date": 198,
       "has_gps": true
     },
@@ -43409,7 +41237,6 @@
       "weather_temp": 9,
       "weather_condition": "Nuvoloso",
       "fetched_at": "2026-11-21T22:59:16Z",
-      "score": null,
       "fc_max_at_date": 198,
       "has_gps": true
     },
@@ -43628,7 +41455,6 @@
       "weather_temp": 7,
       "weather_condition": "Pioviggine leggera",
       "fetched_at": "2026-11-21T22:59:19Z",
-      "score": null,
       "fc_max_at_date": 198,
       "has_gps": true
     },
@@ -43788,7 +41614,6 @@
       "weather_temp": 10,
       "weather_condition": "Nuvoloso",
       "fetched_at": "2026-11-21T22:59:22Z",
-      "score": null,
       "fc_max_at_date": 198,
       "has_gps": true
     },
@@ -44175,7 +42000,6 @@
       "weather_temp": 10,
       "weather_condition": "Sereno",
       "fetched_at": "2026-11-21T22:59:27Z",
-      "score": null,
       "fc_max_at_date": 198,
       "has_gps": true
     },
@@ -44337,7 +42161,6 @@
       "weather_temp": 12,
       "weather_condition": "Nuvoloso",
       "fetched_at": "2026-11-21T22:59:30Z",
-      "score": null,
       "fc_max_at_date": 198,
       "has_gps": true
     },
@@ -44555,7 +42378,6 @@
       "weather_temp": 13,
       "weather_condition": "Sereno",
       "fetched_at": "2026-11-21T22:59:34Z",
-      "score": null,
       "fc_max_at_date": 198,
       "has_gps": true
     },
@@ -44716,7 +42538,6 @@
       "weather_temp": 10,
       "weather_condition": "Nuvoloso",
       "fetched_at": "2026-11-21T22:59:37Z",
-      "score": null,
       "fc_max_at_date": 198,
       "has_gps": true
     },
@@ -45018,7 +42839,6 @@
       "weather_temp": 8,
       "weather_condition": "Sereno",
       "fetched_at": "2026-11-21T22:59:40Z",
-      "score": null,
       "fc_max_at_date": 198,
       "has_gps": true
     },
@@ -45179,7 +42999,6 @@
       "weather_temp": 6,
       "weather_condition": "Pioviggine leggera",
       "fetched_at": "2026-11-21T22:59:43Z",
-      "score": null,
       "fc_max_at_date": 198,
       "has_gps": true
     },
@@ -45329,7 +43148,6 @@
       "weather_temp": 10,
       "weather_condition": "Prevalentemente sereno",
       "fetched_at": "2026-11-21T22:59:46Z",
-      "score": null,
       "fc_max_at_date": 198,
       "has_gps": true
     },
@@ -45476,7 +43294,6 @@
       "weather_temp": 10,
       "weather_condition": "Sereno",
       "fetched_at": "2026-11-21T22:59:49Z",
-      "score": null,
       "fc_max_at_date": 198,
       "has_gps": true
     },
@@ -45833,7 +43650,6 @@
       "weather_temp": 8,
       "weather_condition": "Nuvoloso",
       "fetched_at": "2026-11-21T22:59:51Z",
-      "score": null,
       "fc_max_at_date": 198,
       "has_gps": true
     },
@@ -45994,7 +43810,6 @@
       "weather_temp": 15,
       "weather_condition": "Nuvoloso",
       "fetched_at": "2026-11-21T22:59:55Z",
-      "score": null,
       "fc_max_at_date": 198,
       "has_gps": true
     },
@@ -46042,7 +43857,6 @@
       "weather_temp": 19,
       "weather_condition": "Sereno",
       "fetched_at": "2026-11-21T22:59:57Z",
-      "score": null,
       "fc_max_at_date": 198,
       "has_gps": false
     }

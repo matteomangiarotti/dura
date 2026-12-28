@@ -62,7 +62,7 @@ def main():
     targets = [a for a in data["activities"] if a.get("date", "") >= cutoff]
 
     if not targets:
-        print(f"Nessuna attivita trovata.")
+        print("Nessuna attivita trovata.")
         return
 
     label = "TUTTE le attivita" if days_arg.lower() == "all" else f"ultimi {days_arg} giorni"

@@ -56,8 +56,10 @@ data/
   preparazioni.json         elenco delle gare (in corso e passate)
   preparazioni/             piani archiviati delle gare passate
   activities.json           corse da Garmin Connect
+  fc_max_history.json       FC massima nel tempo
   strava.json               corse 2026 fatte prima dell'orologio (da Strava, fisso)
   gear.json, gear/          scarpe e foto
+  gear_prima_garmin.json    km delle scarpe prima di Garmin (fisso)
   gps.enc.json              percorsi GPS, orari e nomi completi, cifrati
   salute.enc.json           sonno, HRV e passi, cifrati
 scripts/
@@ -66,10 +68,14 @@ scripts/
   garmin_allenamenti.py     mette su Garmin le sedute con variazioni di ritmo
   gps_vault.py              cifratura dei dati privati
   backfill_dettagli.py      riscarica i dettagli delle corse passate
-  strava_sync.py            allinea le scarpe su Strava (spento)
+  strava_sync.py            allinea le scarpe su Strava
   strava_autorizza.py       collega Strava una volta sola
   importa_strava.py         importa le corse dall'archivio esportato da Strava
-.github/workflows/          azioni automatiche
+automazione/
+  avvio-mattina.gs          la sveglia: script Google che avvia il download
+.github/workflows/
+  sync_garmin.yml           download da Garmin e allenamenti sull'orologio
+  fetch-ics.yml             copia del piano da Google Calendar
 ```
 
 ## Aggiungere una preparazione
@@ -90,6 +96,7 @@ Segreti del repository (Settings → Secrets → Actions):
 | `CALENDAR_ICS_URL` | indirizzo privato del calendario degli allenamenti |
 | `GARMINTOKENS` | accesso a Garmin Connect (rinnovato a ogni download) |
 | `MAP_PASSWORD` | password con cui si cifrano GPS e salute |
+| `STRAVA_CLIENT_ID`, `STRAVA_CLIENT_SECRET`, `STRAVA_REFRESH_TOKEN` | allineamento delle scarpe su Strava |
 | `SECRETS_PAT` | token che permette all'azione di salvare i token rinnovati |
 
 In locale gli stessi valori stanno in `scripts/.env`, che non va mai pubblicato.
