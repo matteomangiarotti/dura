@@ -34,8 +34,14 @@ jobs:
       - name: Installa le librerie
         run: pip install --quiet garminconnect==0.3.3 curl_cffi==0.15.0 cryptography==46.0.3 pillow==12.1.1 requests==2.32.5
 
+      # Il piano del repo si aggiorna in ritardo: per gli allenamenti serve quello di adesso.
+      - name: Piano di oggi
+        continue-on-error: true
+        run: curl -L -A "Mozilla/5.0" "${{ secrets.CALENDAR_ICS_URL }}" -o "$RUNNER_TEMP/piano.ics" --fail --silent
+
       - name: Scarica, cifra e pubblica
         env:
+          PIANO_FRESCO: ${{ runner.temp }}/piano.ics
           GARMINTOKENS: ${{ secrets.GARMINTOKENS }}
           MAP_PASSWORD: ${{ secrets.MAP_PASSWORD }}
           REPO_PATH: ${{ github.workspace }}

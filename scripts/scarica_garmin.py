@@ -18,6 +18,7 @@ from dataclasses import dataclass, field, asdict
 from typing import Optional
 import math
 
+import garmin_allenamenti
 import garmin_extra
 import gps_vault
 import strava_sync
@@ -1806,6 +1807,14 @@ def main():
     except Exception as e:
         log.warning("Salute non aggiornata, restano i dati precedenti: %s", e)
     strava.join()
+
+    # Prossime sedute con variazioni di ritmo nel calendario di Garmin.
+    if IN_GITHUB:
+        fresco = Path(os.environ.get("PIANO_FRESCO", ""))
+        try:
+            garmin_allenamenti.sincronizza(client, (fresco if fresco.is_file() else ics_path).read_text(encoding="utf-8"))
+        except Exception as e:
+            print(f"Allenamenti non mandati a Garmin: {type(e).__name__} {str(e)[:200]}")
 
     save_tokens(client)
     if SOLO_LOCALE:

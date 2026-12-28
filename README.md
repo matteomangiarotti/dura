@@ -60,6 +60,7 @@ data/
 scripts/
   scarica_garmin.py         scarica da Garmin, cifra e pubblica
   garmin_extra.py           dati di salute e zone cardio
+  garmin_allenamenti.py     mette su Garmin le sedute con variazioni di ritmo
   gps_vault.py              cifratura dei dati privati
   backfill_dettagli.py      riscarica i dettagli delle corse passate
   strava_sync.py            allinea le scarpe su Strava (spento)
