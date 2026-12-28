@@ -37,7 +37,7 @@ Garmin Connect ──(prima delle 9)▶ data/*.json ────┘
 - **Allenamenti**: ogni mattina prima delle 9 (la avvia `automazione/avvio-mattina.gs` da Google), o col pulsante *Aggiorna*, parte l'azione
   `sync_garmin.yml`, che esegue `scripts/scarica_garmin.py` e pubblica i dati.
 - **Allenamenti sull'orologio**: nello stesso giro le sedute con variazioni di ritmo dei
-  prossimi 14 giorni vanno nel calendario di Garmin Connect; quelle delle settimane
+  prossimi 7 giorni vanno nel calendario di Garmin Connect; quelle delle settimane
   passate si cancellano da sole.
 - **Dati privati**: percorsi GPS, ore di partenza, nomi col comune e salute sono cifrati (AES-GCM, chiave da
   password con PBKDF2) prima di arrivare nel repository. La password non è mai
