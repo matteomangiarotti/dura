@@ -504,12 +504,25 @@ html[data-dir="back"]::view-transition-new(root){animation-name:vt-in-back;}
 .wr-row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:11px 0;border-bottom:.5px solid var(--sep);font-size:15px;}
 .wr-row span{color:var(--text2);}
 .wr-row b{font-weight:600;font-variant-numeric:tabular-nums;text-align:right;}
-.wr-months{display:flex;align-items:flex-end;gap:6px;height:180px;margin-top:30px;}
-.wr-m{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:6px;}
-.wr-m i{display:block;width:100%;border-radius:4px;background:#D6E6FF;height:0;transition:height .8s cubic-bezier(.32,.72,0,1);}
-.wr-m.top i{background:var(--brand);}
-.wr-m span{font-size:12px;color:var(--text2);}
-.wr-m.top span{color:var(--brand);font-weight:600;}
+.wr-res-h{display:flex;justify-content:space-between;align-items:center;gap:12px;}
+.wr-month{margin-top:16px;background:#141416;color:#fff;border-radius:var(--r);padding:6px 14px 8px;}
+.wr-wk{padding:6px 0 5px;border-bottom:.5px solid rgba(255,255,255,.16);}
+.wr-wk:last-child{border-bottom:none;}
+.wr-wk-h{display:flex;justify-content:space-between;font-size:11px;color:rgba(255,255,255,.66);}
+.wr-wk-h b{font-weight:600;color:#fff;font-variant-numeric:tabular-nums;}
+.wr-days{display:grid;grid-template-columns:repeat(7,1fr);margin-top:2px;}
+.wr-days div{display:flex;align-items:center;justify-content:center;}
+.wr-days i{display:block;border-radius:50%;background:var(--brand);color:#fff;font-size:11px;font-style:normal;font-weight:600;text-align:center;}
+.wr-days i.off{background:rgba(255,255,255,.35);}
+.wr-badge{flex-shrink:0;width:88px;height:88px;border-radius:50%;background:var(--brand);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;}
+.wr-badge b{font-size:30px;font-weight:700;line-height:1;letter-spacing:-.03em;}
+.wr-badge span{font-size:10px;line-height:1.15;margin-top:2px;}
+.wr-chart-h{display:flex;justify-content:space-between;font-size:12px;color:var(--text2);margin:18px 0 6px;}
+.wr-chart-h b{font-weight:600;color:var(--text);}
+.wr-chart{display:block;width:100%;height:auto;flex-shrink:0;}
+@media (max-height:700px){#wr .wr-days{height:28px!important;margin-top:0;}#wr .wr-days i{zoom:.82;}#wr .wr-wk{padding:3px 0 2px;}#wr .wr-chart-h{margin-top:10px;}#wr .wr-slide{padding-top:14px;padding-bottom:16px;}}
+.wr-key{display:flex;align-items:center;gap:6px;}
+.wr-key i{width:9px;height:9px;border-radius:50%;border:2px solid var(--text);box-sizing:border-box;}
 .wr-zbar{display:flex;height:14px;border-radius:7px;overflow:hidden;margin-top:28px;}
 .wr-zbar i{display:block;height:100%;}
 .wr-zleg{display:flex;justify-content:space-between;margin-top:8px;font-size:12px;color:var(--text2);}
@@ -533,8 +546,7 @@ html[data-dir="back"]::view-transition-new(root){animation-name:vt-in-back;}
 /* copia fuori schermo da cui si ricavano i fotogrammi del video (9:16) */
 .wr-export{position:fixed;left:-10000px;top:0;width:432px;height:768px;background:#fff;overflow:hidden;}
 .wr-export .wr-slide{opacity:1;transform:none;transition:none;padding:64px 30px 56px;}
-.wr-export .wr-m i{transition:none;}
-@media (prefers-reduced-motion:reduce){.wr-slide,.wr-m i,.wr-bar i{transition:none;}}
+@media (prefers-reduced-motion:reduce){.wr-slide,.wr-bar i{transition:none;}}
 </style>
 
 
@@ -2481,7 +2493,6 @@ if('serviceWorker' in navigator){
 // L'anno di corsa in poche schermate. Tocco a destra (o →) avanti, a sinistra
 // (o ←) indietro, Esc chiude. Si apre anche con ?wrapped nell'indirizzo.
 const WR_MESI=['gennaio','febbraio','marzo','aprile','maggio','giugno','luglio','agosto','settembre','ottobre','novembre','dicembre'];
-const WR_GIORNI=['lunedì','martedì','mercoledì','giovedì','venerdì','sabato','domenica'];
 const wrKm=v=>Math.round(v).toLocaleString('it-IT',{useGrouping:'always'});
 const wrKm1=v=>v.toLocaleString('it-IT',{minimumFractionDigits:1,maximumFractionDigits:1});
 const wrSec=t=>{const m=String(t||'').match(/(\d+)h\s*(\d+)'(?:\s*(\d+))?/);return m?(+m[1])*3600+(+m[2])*60+(+(m[3]||0)):null;};
@@ -2497,11 +2508,6 @@ function wrappedStats(year){
   const elev=runs.reduce((s,a)=>s+(a.elevation_gain||0),0);
   const months=Array(12).fill(0);runs.forEach(a=>months[+a.date.slice(5,7)-1]+=a.distance_m/1000);
   const topM=months.indexOf(Math.max(...months));
-  const wd=Array(7).fill(0);runs.forEach(a=>{const d=new Date(a.date+'T12:00:00').getDay();wd[d===0?6:d-1]++;});
-  const topWd=wd.indexOf(Math.max(...wd));
-  const withTime=runs.filter(a=>a.start_time);
-  const sera=withTime.filter(a=>+a.start_time.slice(11,13)>=17).length;
-  const mattina=withTime.filter(a=>+a.start_time.slice(11,13)<12).length;
   const longest=runs.reduce((m,a)=>a.distance_m>m.distance_m?a:m);
   // settimane: la piu' carica e la serie piu' lunga di settimane con almeno una corsa
   const wk={};runs.forEach(a=>{const w=getWMon(a.date);wk[w]=(wk[w]||0)+a.distance_m/1000;});
@@ -2509,50 +2515,61 @@ function wrappedStats(year){
   const topW=wks.reduce((m,w)=>wk[w]>wk[m]?w:m,wks[0]);
   let streak=1,cur=1;
   for(let i=1;i<wks.length;i++){cur=dateAdd(wks[i-1],7)===wks[i]?cur+1:1;streak=Math.max(streak,cur);}
-  const days=new Set(runs.map(a=>a.date)).size;
   const shoes={};runs.forEach(a=>{if(a.gear_name)shoes[a.gear_name]=(shoes[a.gear_name]||0)+a.distance_m/1000;});
   const shoeList=Object.entries(shoes).sort((a,b)=>b[1]-a[1]);
   const zones={z1:0,z2:0,z3:0,z4:0,z5:0};runs.forEach(a=>Object.keys(zones).forEach(z=>zones[z]+=(a.hr_zones||{})[z]||0));
   const races=PREPS.filter(p=>p.data.startsWith(year)&&p.risultato&&wrSec(p.risultato.tempo)).sort((a,b)=>a.data.localeCompare(b.data));
   const next=PREPS.filter(p=>p.data>TODAY&&p.obiettivo).sort((a,b)=>a.data.localeCompare(b.data))[0]||null;
   const strava=runs.filter(a=>a.source==='strava');
-  return {year,runs,km,sec,elev,months,topM,wd,topWd,sera,mattina,timed:withTime.length,longest,wk,topW,streak,weeks:wks.length,days,shoeList,zones,races,next,
+  return {year,runs,km,sec,elev,months,topM,longest,wk,wks,topW,streak,shoeList,zones,races,next,
     stravaKm:strava.reduce((s,a)=>s+a.distance_m/1000,0),stravaN:strava.length};
+}
+
+// "Il risultato": un cerchio per ogni giorno del mese piu' forte (piu' grande = piu' km),
+// il bollo con le settimane di fila e i km di ogni settimana dell'anno.
+function wrResultHtml(S){
+  const byDay={};S.runs.forEach(a=>byDay[a.date]=(byDay[a.date]||0)+a.distance_m/1000);
+  const mm=String(S.topM+1).padStart(2,'0'),from=`${S.year}-${mm}-01`,to=`${S.year}-${mm}-${String(new Date(+S.year,S.topM+1,0).getDate()).padStart(2,'0')}`;
+  const weeks=[];for(let w=getWMon(from);w<=to;w=dateAdd(w,7))weeks.push(w);
+  const all=weeks.flatMap(w=>[0,1,2,3,4,5,6].map(i=>byDay[dateAdd(w,i)]||0)),max=Math.max(...all);
+  const short=d=>`${+d.slice(8)} ${WR_MESI[+d.slice(5,7)-1].slice(0,3)}`;
+  const size=weeks.length>5?.8:1; // un mese su sei settimane: cerchi piu' piccoli, cosi' ci sta tutto
+  const rows=weeks.map((w,r)=>{
+    const k=all.slice(r*7,r*7+7);
+    return `<div class="wr-wk"><div class="wr-wk-h"><span>${short(w)} – ${short(dateAdd(w,6))}</span><b>${wrKm1(k.reduce((a,b)=>a+b,0))} km</b></div>
+      <div class="wr-days" style="height:${36*size}px">${k.map(v=>{const d=v?Math.round((19+15*Math.sqrt(v/max))*size):4;
+        return `<div><i class="${v?'':'off'}" style="width:${d}px;height:${d}px;line-height:${d}px">${v?Math.round(v):''}</i></div>`;}).join('')}</div></div>`;}).join('');
+  // grafico: colori scritti per intero perche' nel video l'SVG diventa un'immagine a parte
+  const ws=[];for(let w=S.wks[0];w<=S.wks[S.wks.length-1];w=dateAdd(w,7))ws.push(w);
+  const W=372,H=92,top=Math.max(...ws.map(w=>S.wk[w]||0)),X=i=>ws.length>1?4+i/(ws.length-1)*(W-8):W/2,Y=v=>H-(v/top)*(H-10);
+  const line=ws.map((w,i)=>`${i?'L':'M'}${X(i).toFixed(1)} ${Y(S.wk[w]||0).toFixed(1)}`).join('');
+  const races=S.races.map(r=>ws.indexOf(getWMon(r.data))).filter(i=>i>=0);
+  let lastX=-99;
+  const labels=ws.map((w,i)=>{const x=X(i);if((i&&w.slice(5,7)===ws[i-1].slice(5,7))||x-lastX<44||x>W-24)return '';lastX=x;
+    return `<text x="${x.toFixed(1)}" y="${H+17}" font-size="11" fill="#6E6E73" font-family="sans-serif">${WR_MESI[+w.slice(5,7)-1].slice(0,3)}</text>`;}).join('');
+  return `<div class="wr-res-h"><div><div class="wr-ey">Il mese più forte</div>
+      <div class="wr-mid"><b>${WR_MESI[S.topM][0].toUpperCase()+WR_MESI[S.topM].slice(1)}</b><br>${wrKm(S.months[S.topM])} km</div></div>
+      <div class="wr-badge"><b>${S.streak}</b><span>settimane<br>di fila</span></div></div>
+    <div class="wr-month">${rows}</div>
+    <div class="wr-chart-h"><span>Km a settimana</span>${races.length?`<span class="wr-key"><i></i>gara</span>`:''}<b>max ${wrKm(top)} km</b></div>
+    <svg class="wr-chart" width="${W}" height="${H+22}" viewBox="0 0 ${W} ${H+22}" role="img" aria-label="Km di ogni settimana">
+      <path d="${line}L${X(ws.length-1).toFixed(1)} ${H}L${X(0).toFixed(1)} ${H}Z" fill="#D6E6FF"/>
+      <path d="M0 ${H}H${W}" stroke="#D1D1D6" stroke-width="1"/>
+      <path d="${line}" fill="none" stroke="#007AFF" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+      ${races.map(i=>`<circle cx="${X(i).toFixed(1)}" cy="${Y(S.wk[ws[i]]||0).toFixed(1)}" r="5" fill="#FFFFFF" stroke="#1C1C1E" stroke-width="2.5"/>`).join('')}${labels}
+    </svg>`;
 }
 
 function wrappedSlides(S){
   const out=[];
   const big=(v,unit,dec)=>`<div class="wr-big"><span data-count="${v}"${dec?' data-dec="1"':''}>0</span>${unit?`<small>${unit}</small>`:''}</div>`;
-  // 1. copertina
-  out.push(`<div class="wr-ey">Il tuo anno di corsa</div><div class="wr-big">${S.year}</div>`);
-  // 2. km
-  const mar=S.km/42.195;
-  out.push(`<div class="wr-ey">Quest'anno hai corso</div>${big(Math.round(S.km),'km')}
-    <div class="wr-txt">In <b>${S.runs.length} corse</b> e <b>${Math.round(S.sec/3600)} ore</b>. Come ${Math.floor(mar)} maratone una dopo l'altra.</div>
+  // 1. i chilometri
+  out.push(`<div class="wr-ey">Il tuo ${S.year} di corsa</div>${big(Math.round(S.km),'km')}
+    <div class="wr-txt">In <b>${S.runs.length} corse</b> e <b>${Math.round(S.sec/3600)} ore</b>. Come ${Math.floor(S.km/42.195)} maratone una dopo l'altra.</div>
     ${S.stravaN?`<div class="wr-note">Comprese ${S.stravaN} corse registrate con Strava prima dell'orologio (${wrKm(S.stravaKm)} km).</div>`:''}`);
-  // 3. mesi
-  const maxM=Math.max(...S.months)||1,lastM=S.year===TODAY.slice(0,4)?+TODAY.slice(5,7):12;
-  out.push(`<div class="wr-ey">Il mese più forte</div><div class="wr-mid"><b>${WR_MESI[S.topM][0].toUpperCase()+WR_MESI[S.topM].slice(1)}</b>, ${wrKm(S.months[S.topM])} km</div>
-    <div class="wr-months">${S.months.map((v,i)=>i<lastM?`<div class="wr-m${i===S.topM?' top':''}"><i data-h="${Math.max(v/maxM*150,v?4:0)}"></i><span>${WR_MESI[i][0].toUpperCase()}</span></div>`:`<div class="wr-m"><i></i><span>${WR_MESI[i][0].toUpperCase()}</span></div>`).join('')}</div>`);
-  // 4. abitudini
-  const pSera=S.timed?Math.round(S.sera/S.timed*100):0,pMatt=S.timed?Math.round(S.mattina/S.timed*100):0;
-  const fascia=pSera>=pMatt?{t:'di sera',p:pSera,d:'dopo le 17'}:{t:'di mattina',p:pMatt,d:'prima di mezzogiorno'};
-  out.push(`<div class="wr-ey">Le tue abitudini</div><div class="wr-mid">Corri soprattutto <b>${fascia.t}</b></div>
-    <div class="wr-txt">Il ${fascia.p}% delle corse è partito ${fascia.d}.</div>
-    <div class="wr-list">
-      <div class="wr-row"><span>Giorno preferito</span><b>${WR_GIORNI[S.topWd]} · ${S.wd[S.topWd]} corse</b></div>
-      <div class="wr-row"><span>Giorni di corsa</span><b>${S.days}</b></div>
-      <div class="wr-row"><span>Settimane di fila</span><b>${S.streak}</b></div>
-    </div>`);
-  // 5. corsa piu' lunga e settimana piu' carica
-  const L=S.longest;
-  out.push(`<div class="wr-ey">La corsa più lunga</div>${big(L.distance_m/1000,'km',1)}
-    <div class="wr-txt"><b>${escGear(L.name||'Corsa')}</b>, ${fmtLong(L.date)}, in ${fmtT(L.duration_s)}.</div>
-    <div class="wr-list">
-      <div class="wr-row"><span>Settimana più carica</span><b>${wrKm1(S.wk[S.topW])} km · dal ${fmtLong(S.topW)}</b></div>
-      <div class="wr-row"><span>Dislivello positivo</span><b>${wrKm(S.elev)} m</b></div>
-    </div>`);
-  // 6. gare
+  // 2. il risultato: mese piu' forte giorno per giorno, settimane di fila, km per settimana
+  out.push(wrResultHtml(S));
+  // 3. gare
   if(S.races.length){
     const best=S.races.reduce((m,r)=>wrSec(r.risultato.tempo)<wrSec(m.risultato.tempo)?r:m);
     const first=S.races[0],last=S.races[S.races.length-1];
@@ -2561,7 +2578,7 @@ function wrappedSlides(S){
       ${gain>0?`<div class="wr-mid">Hai tolto <b>${wrHMS(gain)}</b> in ${S.races.length===2?'una':S.races.length-1} preparazion${S.races.length===2?'e':'i'}</div>`:`<div class="wr-mid">${S.races.length===1?'Una gara':S.races.length+' gare'}, <b>${best.risultato.tempo}</b></div>`}
       <div class="wr-list" style="border-top:none;margin-top:18px;">${S.races.map(r=>`<div class="wr-race${r===best?' best':''}"><div>${escGear(r.gara)}<span>${fmtLong(r.data)} · ${r.risultato.passo}</span></div><b>${r.risultato.tempo}</b></div>`).join('')}</div>`);
   }
-  // 7. cuore (solo corse con orologio)
+  // 4. cuore (solo corse con orologio)
   const zt=Object.values(S.zones).reduce((a,b)=>a+b,0);
   if(zt>3600){
     const z2=(S.zones.z1+S.zones.z2)/zt;
@@ -2570,32 +2587,23 @@ function wrappedSlides(S){
       <div class="wr-zbar">${Object.keys(S.zones).map(z=>`<i style="width:${S.zones[z]/zt*100}%;background:${HRZONE_COLORS[z]}"></i>`).join('')}</div>
       <div class="wr-zleg">${Object.keys(S.zones).map(z=>`<span>${HRZONE_LABELS[z]} ${Math.round(S.zones[z]/zt*100)}%</span>`).join('')}</div>`);
   }
-  // 8. scarpe
+  // 5. scarpe
   if(S.shoeList.length){
     const [n,k]=S.shoeList[0];
     out.push(`<div class="wr-ey">La scarpa dell'anno</div><div class="wr-mid"><b>${escGear(n)}</b></div>
       <div class="wr-txt">${wrKm(k)} km insieme, il ${Math.round(k/S.km*100)}% di tutto l'anno.</div>
       <div class="wr-list">${S.shoeList.slice(1,4).map(([n,k])=>`<div class="wr-row"><span>${escGear(n)}</span><b>${wrKm(k)} km</b></div>`).join('')}</div>`);
   }
-  // 9. altri sport
-  const oth=OTHER_ACTIVITIES.filter(a=>a.date&&a.date.startsWith(S.year));
-  if(oth.length){
-    const by={};oth.forEach(a=>{const n=sportName(a.type);by[n]=by[n]||{n:0,s:0};by[n].n++;by[n].s+=a.duration_s||0;});
-    const list=Object.entries(by).sort((a,b)=>b[1].s-a[1].s);
-    out.push(`<div class="wr-ey">Non solo corsa</div><div class="wr-mid"><b>${oth.length}</b> attività di altri sport</div>
-      <div class="wr-txt">${fmtT(oth.reduce((t,a)=>t+(a.duration_s||0),0))} lontano dalla corsa.</div>
-      <div class="wr-list">${list.map(([n,v])=>`<div class="wr-row"><span>${escGear(n)}</span><b>${v.n} · ${fmtT(v.s)}</b></div>`).join('')}</div>`);
-  }
-  // 10. riepilogo
+  // 6. riepilogo
   const pb=S.races.length?S.races.reduce((m,r)=>wrSec(r.risultato.tempo)<wrSec(m.risultato.tempo)?r:m):null;
   out.push(`<div class="wr-sum">
       <div class="wr-sum-h"><svg class="brand-word" aria-label="Dura"><use href="#dura-word"/></svg><span>${S.year}</span></div>
       <div class="wr-list">
         <div class="wr-row"><span>Chilometri</span><b>${wrKm(S.km)}</b></div>
         <div class="wr-row"><span>Corse</span><b>${S.runs.length}</b></div>
-        <div class="wr-row"><span>Ore</span><b>${Math.round(S.sec/3600)}</b></div>
-        <div class="wr-row"><span>Corsa più lunga</span><b>${wrKm1(L.distance_m/1000)} km</b></div>
-        <div class="wr-row"><span>Mese più forte</span><b>${WR_MESI[S.topM]}</b></div>
+        <div class="wr-row"><span>Corsa più lunga</span><b>${wrKm1(S.longest.distance_m/1000)} km</b></div>
+        <div class="wr-row"><span>Settimana più carica</span><b>${wrKm1(S.wk[S.topW])} km</b></div>
+        <div class="wr-row"><span>Dislivello</span><b>${wrKm(S.elev)} m</b></div>
         ${pb?`<div class="wr-row"><span>Miglior gara</span><b>${pb.risultato.tempo}</b></div>`:''}
       </div>
     </div>
@@ -2641,8 +2649,7 @@ function wrShow(){
   const hint=el.querySelector('.wr-hint');if(!hint.classList.contains('busy'))hint.style.visibility=WR.i===0?'visible':'hidden';
   const s=el.querySelectorAll('.wr-slide')[WR.i];
   const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  // barre dei mesi che crescono e numeri che contano fino al valore
-  s.querySelectorAll('.wr-m i[data-h]').forEach(b=>{b.style.height='0';requestAnimationFrame(()=>requestAnimationFrame(()=>b.style.height=b.dataset.h+'px'));});
+  // i numeri contano fino al valore
   s.querySelectorAll('[data-count]').forEach(n=>{
     const to=+n.dataset.count,dec=!!n.dataset.dec,fmt=v=>dec?wrKm1(v):wrKm(v);
     if(still){n.textContent=fmt(to);return;}
@@ -2675,7 +2682,7 @@ async function wrSlideImages(onStep){
       box.innerHTML=`<section class="wr-slide on">${inlineWord(WR.slides[i])}</section>`;
       const base=box.getBoundingClientRect();
       const rel=el=>{const r=el.getBoundingClientRect();return {x:r.left-base.left,y:r.top-base.top,w:r.width,h:r.height};};
-      // numeri e barre si animano nel video come nell'app: si misurano qui,
+      // i numeri si animano nel video come nell'app: si misurano qui,
       // si nascondono nella foto della schermata e si disegnano fotogramma per fotogramma
       const counts=[...box.querySelectorAll('[data-count]')].map(n=>{
         const v=+n.dataset.count,dec=!!n.dataset.dec;n.textContent=dec?wrKm1(v):wrKm(v);
@@ -2683,12 +2690,8 @@ async function wrSlideImages(onStep){
         const c={...rel(n),v,dec,font:`${cs.fontWeight} ${parseFloat(cs.fontSize)*WR_SCALE}px ${cs.fontFamily}`,color:cs.color,ls:parseFloat(cs.letterSpacing)||0};
         n.style.visibility='hidden';return c;
       });
-      const bars=[...box.querySelectorAll('.wr-m i[data-h]')].map(b=>{
-        b.style.height=b.dataset.h+'px';const c={...rel(b),color:getComputedStyle(b).backgroundColor};
-        b.style.visibility='hidden';return c;
-      });
       const img=await html2canvas(box,{scale:WR_SCALE,backgroundColor:'#ffffff',logging:false});
-      slides.push({img,counts,bars});
+      slides.push({img,counts});
       onStep(i+1,WR.slides.length);
     }
   }finally{box.remove();}
@@ -2699,7 +2702,7 @@ function wrDrawSlide(ctx,sl,local,dx,alpha){
   const k=WR_SCALE,ease=x=>1-Math.pow(1-Math.max(0,Math.min(1,x)),3);
   ctx.globalAlpha=alpha;
   ctx.drawImage(sl.img,dx,0,WR_VW,WR_VH);
-  const pc=ease(local/1.1),pb=ease((local-.15)/.9);
+  const pc=ease(local/1.1);
   sl.counts.forEach(c=>{
     ctx.font=c.font;ctx.fillStyle=c.color;ctx.textBaseline='alphabetic';
     if('letterSpacing' in ctx)ctx.letterSpacing=(c.ls*k)+'px';
@@ -2708,10 +2711,6 @@ function wrDrawSlide(ctx,sl,local,dx,alpha){
     const asc=m.fontBoundingBoxAscent||m.actualBoundingBoxAscent,desc=m.fontBoundingBoxDescent||0;
     ctx.fillText(txt,c.x*k+dx,c.y*k+(c.h*k-(asc+desc))/2+asc);
     if('letterSpacing' in ctx)ctx.letterSpacing='0px';
-  });
-  sl.bars.forEach(b=>{
-    const h=b.h*k*pb;if(h<1)return;
-    ctx.fillStyle=b.color;ctx.beginPath();ctx.roundRect(b.x*k+dx,(b.y+b.h)*k-h,b.w*k,h,Math.min(4*k,h/2));ctx.fill();
   });
   ctx.globalAlpha=1;
 }
