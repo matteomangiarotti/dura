@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-12-30T07:37:53Z",
+  "last_updated": "2026-12-30T15:15:32Z",
   "activities": [
     {
       "garmin_id": 25549138832,
@@ -44225,6 +44225,19 @@
     }
   ],
   "other_activities": [
+    {
+      "garmin_id": 25555603649,
+      "date": "2026-12-30",
+      "type": "walking",
+      "distance_m": 1036,
+      "distance_km": 1.04,
+      "duration_s": 773,
+      "avg_hr": 107,
+      "max_hr": 126,
+      "calories": 141.0,
+      "elevation_gain": 41,
+      "fetched_at": "2026-12-30T15:15:28Z"
+    },
     {
       "garmin_id": 25407876414,
       "date": "2026-12-15",
