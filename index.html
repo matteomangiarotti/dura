@@ -1743,6 +1743,7 @@ async function scaricaGarmin(){
     setStatus('err',e.message);
   }finally{
     _downloading=false;
+    setTimeout(reloadIfNewApp,2*60e3); // quando anche il sito ha pubblicato i dati nuovi
   }
 }
 
@@ -2342,6 +2343,31 @@ const _h=location.hash.slice(1);if(['piano','allenamento','lifestyle'].includes(
 sync().then(()=>{if(new URLSearchParams(location.search).has('wrapped'))openWrapped();});
 
 // ── SERVICE WORKER ────────────────────────────────────────────────────────────
+// ── APP SEMPRE AGGIORNATA ────────────────────────────────────────────────────
+// Il telefono puo' tenere l'app aperta in memoria per giorni: quando ci si torna
+// (o dopo "Aggiorna") si guarda se index.html e' cambiato e nel caso si ricarica.
+let _appVersion=null,_appChecked=Date.now();
+async function appVersion(){
+  const r=await fetch('./index.html',{cache:'no-cache'});
+  if(!r.ok)throw new Error('index.html '+r.status);
+  const h=await crypto.subtle.digest('SHA-256',await r.arrayBuffer());
+  return Array.from(new Uint8Array(h).slice(0,8)).join('-');
+}
+async function reloadIfNewApp(){
+  _appChecked=Date.now();
+  try{
+    const v=await appVersion();
+    if(!_appVersion){_appVersion=v;return;}
+    // Mai mentre si guarda il recap, un dettaglio o si scrive qualcosa.
+    const busy=_downloading||document.body.style.overflow==='hidden'||document.querySelector('.act-modal,.fcmax-modal')||/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName);
+    if(v!==_appVersion&&!busy)location.reload();
+  }catch(e){/* offline: si riprova la prossima volta */}
+}
+reloadIfNewApp();
+document.addEventListener('visibilitychange',()=>{
+  if(!document.hidden&&Date.now()-_appChecked>5*60e3)reloadIfNewApp();
+});
+
 if('serviceWorker' in navigator){
   window.addEventListener('load',()=>{
     navigator.serviceWorker.register('./sw.js')
