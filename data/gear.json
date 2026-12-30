@@ -1,5 +1,396 @@
 [
   {
+    "name": "adidas Adizero EVO SL",
+    "label": "Adidas Evo SL bianche",
+    "km": 921.1,
+    "activities": 63,
+    "max_km": 800,
+    "first_used": "2026-06-18",
+    "last_used": "2026-12-29",
+    "photo": "./data/gear/5f07cc7e.jpg",
+    "runs": [
+      {
+        "date": "2026-12-29",
+        "garmin_id": 25549138832,
+        "name": "2026/12/29 5 x 1,2 km soglia",
+        "km": 11.84
+      },
+      {
+        "date": "2026-12-24",
+        "garmin_id": 25490458083,
+        "name": "Fartlek piramide 1-2-3-4-3-2-1'",
+        "km": 10.48
+      },
+      {
+        "date": "2026-11-24",
+        "garmin_id": 25188620950,
+        "name": "Corsa",
+        "km": 7.93
+      },
+      {
+        "date": "2026-11-22",
+        "garmin_id": 25164655121,
+        "name": "Progressivo leggero 16 km",
+        "km": 17.32
+      },
+      {
+        "date": "2026-11-21",
+        "garmin_id": 25148564438,
+        "name": "Corsa",
+        "km": 6.74
+      },
+      {
+        "date": "2026-11-18",
+        "garmin_id": 25124077427,
+        "name": "Corsa",
+        "km": 8.06
+      },
+      {
+        "date": "2026-11-17",
+        "garmin_id": 25112291290,
+        "name": "3 x 2 km a ritmo maratona",
+        "km": 13.1
+      },
+      {
+        "date": "2026-11-15",
+        "garmin_id": 25091394027,
+        "name": "Corsa",
+        "km": 24.01
+      },
+      {
+        "date": "2026-11-14",
+        "garmin_id": 25079670783,
+        "name": "Corsa",
+        "km": 6.09
+      },
+      {
+        "date": "2026-11-13",
+        "garmin_id": 25067882484,
+        "name": "Corsa",
+        "km": 5.31
+      },
+      {
+        "date": "2026-11-12",
+        "garmin_id": 25056767300,
+        "name": "12 km con 8 km a ritmo maratona",
+        "km": 9.1
+      },
+      {
+        "date": "2026-11-07",
+        "garmin_id": 25001657467,
+        "name": "Corsa",
+        "km": 6.08
+      },
+      {
+        "date": "2026-11-03",
+        "garmin_id": 24956268690,
+        "name": "3 x 2 km a ritmo maratona",
+        "km": 14.09
+      },
+      {
+        "date": "2026-11-02",
+        "garmin_id": 24943947957,
+        "name": "Lungo progressivo specifico 24 k",
+        "km": 24.19
+      },
+      {
+        "date": "2026-10-31",
+        "garmin_id": 24920394688,
+        "name": "Corsa",
+        "km": 10.0
+      },
+      {
+        "date": "2026-10-29",
+        "garmin_id": 24897081687,
+        "name": "Corsa",
+        "km": 11.53
+      },
+      {
+        "date": "2026-10-28",
+        "garmin_id": 24880961202,
+        "name": "4 x 2 km",
+        "km": 15.14
+      },
+      {
+        "date": "2026-10-25",
+        "garmin_id": 24850844912,
+        "name": "Lungo 28 km con 2 x 6 km a ritmo",
+        "km": 28.01
+      },
+      {
+        "date": "2026-10-22",
+        "garmin_id": 24817765956,
+        "name": "Progressivo marathon-support 14",
+        "km": 14.18
+      },
+      {
+        "date": "2026-10-21",
+        "garmin_id": 24803715818,
+        "name": "Corsa",
+        "km": 9.12
+      },
+      {
+        "date": "2026-10-19",
+        "garmin_id": 24783327644,
+        "name": "Corsa",
+        "km": 32.15
+      },
+      {
+        "date": "2026-10-17",
+        "garmin_id": 24752022124,
+        "name": "Corsa",
+        "km": 7.64
+      },
+      {
+        "date": "2026-10-13",
+        "garmin_id": 24712918953,
+        "name": "5 x 1600 m",
+        "km": 15.15
+      },
+      {
+        "date": "2026-10-10",
+        "garmin_id": 24675598305,
+        "name": "Lungo 30 km con 12 km a ritmo ma",
+        "km": 30.09
+      },
+      {
+        "date": "2026-10-07",
+        "garmin_id": 24637709036,
+        "name": "Test 10 km",
+        "km": 15.01
+      },
+      {
+        "date": "2026-10-04",
+        "garmin_id": 24607360254,
+        "name": "Corsa",
+        "km": 30.01
+      },
+      {
+        "date": "2026-10-01",
+        "garmin_id": 24570601731,
+        "name": "Progressivo 12 km",
+        "km": 12.11
+      },
+      {
+        "date": "2026-09-27",
+        "garmin_id": 24522050480,
+        "name": "Lungo variato aerobico 25 km",
+        "km": 25.01
+      },
+      {
+        "date": "2026-09-24",
+        "garmin_id": 24485346119,
+        "name": "5 x 1 km",
+        "km": 13.0
+      },
+      {
+        "date": "2026-09-20",
+        "garmin_id": 24429907090,
+        "name": "Lungo progressivo 28 km",
+        "km": 29.51
+      },
+      {
+        "date": "2026-09-19",
+        "garmin_id": 24415917137,
+        "name": "Corsa",
+        "km": 8.16
+      },
+      {
+        "date": "2026-09-18",
+        "garmin_id": 24405522209,
+        "name": "14 km con 8 km a ritmo maratona",
+        "km": 14.13
+      },
+      {
+        "date": "2026-09-15",
+        "garmin_id": 24369680564,
+        "name": "Fartlek lungo 12 km",
+        "km": 14.0
+      },
+      {
+        "date": "2026-09-12",
+        "garmin_id": 24330630307,
+        "name": "Lungo progressivo 25 km",
+        "km": 25.0
+      },
+      {
+        "date": "2026-09-10",
+        "garmin_id": 24313336441,
+        "name": "Progressivo aerobico 12 km",
+        "km": 14.65
+      },
+      {
+        "date": "2026-09-09",
+        "garmin_id": 24300233696,
+        "name": "Corsa facile 10 km",
+        "km": 10.01
+      },
+      {
+        "date": "2026-09-08",
+        "garmin_id": 24280314444,
+        "name": "8 x 800 m",
+        "km": 14.61
+      },
+      {
+        "date": "2026-09-06",
+        "garmin_id": 24263627785,
+        "name": "Lungo progressivo 22 km",
+        "km": 22.0
+      },
+      {
+        "date": "2026-09-03",
+        "garmin_id": 24226960302,
+        "name": "14 km con 8 km a 4:35–4:40",
+        "km": 14.15
+      },
+      {
+        "date": "2026-08-31",
+        "garmin_id": 24185055953,
+        "name": "Corsa",
+        "km": 10.82
+      },
+      {
+        "date": "2026-08-25",
+        "garmin_id": 24106168980,
+        "name": "Corsa",
+        "km": 10.19
+      },
+      {
+        "date": "2026-08-21",
+        "garmin_id": 24064827199,
+        "name": "Corsa",
+        "km": 18.11
+      },
+      {
+        "date": "2026-08-20",
+        "garmin_id": 24052413516,
+        "name": "Corsa",
+        "km": 9.01
+      },
+      {
+        "date": "2026-08-19",
+        "garmin_id": 24032984347,
+        "name": "5 x 1km",
+        "km": 10.94
+      },
+      {
+        "date": "2026-08-18",
+        "garmin_id": 24025848926,
+        "name": "Corsa",
+        "km": 10.01
+      },
+      {
+        "date": "2026-08-09",
+        "garmin_id": 23908403533,
+        "name": "Corsa",
+        "km": 13.88
+      },
+      {
+        "date": "2026-08-05",
+        "garmin_id": 23858767462,
+        "name": "Corsa",
+        "km": 5.5
+      },
+      {
+        "date": "2026-08-03",
+        "garmin_id": 23830384650,
+        "name": "Corsa",
+        "km": 13.55
+      },
+      {
+        "date": "2026-08-01",
+        "garmin_id": 23809705404,
+        "name": "Corsa",
+        "km": 7.09
+      },
+      {
+        "date": "2026-07-21",
+        "garmin_id": 23682308183,
+        "name": "5 x 1200",
+        "km": 11.95
+      },
+      {
+        "date": "2026-07-19",
+        "garmin_id": 23658409523,
+        "name": "Corsa",
+        "km": 26.01
+      },
+      {
+        "date": "2026-07-16",
+        "garmin_id": 23622852566,
+        "name": "steady 15km",
+        "km": 15.0
+      },
+      {
+        "date": "2026-07-14",
+        "garmin_id": 23590252613,
+        "name": "3 x 10' soglia",
+        "km": 13.02
+      },
+      {
+        "date": "2026-07-09",
+        "garmin_id": 23532319820,
+        "name": "16km con 10km @ 4:35-4:40/km",
+        "km": 16.09
+      },
+      {
+        "date": "2026-07-07",
+        "garmin_id": 23507055302,
+        "name": "6 x 1km",
+        "km": 12.18
+      },
+      {
+        "date": "2026-07-05",
+        "garmin_id": 23485085064,
+        "name": "Corsa",
+        "km": 24.01
+      },
+      {
+        "date": "2026-07-02",
+        "garmin_id": 23450429023,
+        "name": "medio aerobico 15km",
+        "km": 15.0
+      },
+      {
+        "date": "2026-07-01",
+        "garmin_id": 23438993947,
+        "name": "Corsa",
+        "km": 12.01
+      },
+      {
+        "date": "2026-06-30",
+        "garmin_id": 23428667459,
+        "name": "tempo continuo 30'",
+        "km": 11.36
+      },
+      {
+        "date": "2026-06-26",
+        "garmin_id": 23388224816,
+        "name": "steady 14km",
+        "km": 14.01
+      },
+      {
+        "date": "2026-06-23",
+        "garmin_id": 23347993887,
+        "name": "4 x 2km",
+        "km": 13.48
+      },
+      {
+        "date": "2026-06-21",
+        "garmin_id": 23332852626,
+        "name": "Corsa",
+        "km": 19.21
+      },
+      {
+        "date": "2026-06-18",
+        "garmin_id": 23299150853,
+        "name": "test 5km",
+        "km": 10.01
+      }
+    ],
+    "status": "active"
+  },
+  {
     "name": "Nike Vomero",
     "label": "Nike Vomero Plus bianche",
     "km": 986.5,
@@ -566,391 +957,6 @@
         "garmin_id": 22633929850,
         "name": "Corsa",
         "km": 5.31
-      }
-    ],
-    "status": "active"
-  },
-  {
-    "name": "adidas Adizero EVO SL",
-    "label": "Adidas Evo SL bianche",
-    "km": 909.3,
-    "activities": 62,
-    "max_km": 800,
-    "first_used": "2026-06-18",
-    "last_used": "2026-12-24",
-    "photo": "./data/gear/5f07cc7e.jpg",
-    "runs": [
-      {
-        "date": "2026-12-24",
-        "garmin_id": 25490458083,
-        "name": "Fartlek piramide 1-2-3-4-3-2-1'",
-        "km": 10.48
-      },
-      {
-        "date": "2026-11-24",
-        "garmin_id": 25188620950,
-        "name": "Corsa",
-        "km": 7.93
-      },
-      {
-        "date": "2026-11-22",
-        "garmin_id": 25164655121,
-        "name": "Progressivo leggero 16 km",
-        "km": 17.32
-      },
-      {
-        "date": "2026-11-21",
-        "garmin_id": 25148564438,
-        "name": "Corsa",
-        "km": 6.74
-      },
-      {
-        "date": "2026-11-18",
-        "garmin_id": 25124077427,
-        "name": "Corsa",
-        "km": 8.06
-      },
-      {
-        "date": "2026-11-17",
-        "garmin_id": 25112291290,
-        "name": "3 x 2 km a ritmo maratona",
-        "km": 13.1
-      },
-      {
-        "date": "2026-11-15",
-        "garmin_id": 25091394027,
-        "name": "Corsa",
-        "km": 24.01
-      },
-      {
-        "date": "2026-11-14",
-        "garmin_id": 25079670783,
-        "name": "Corsa",
-        "km": 6.09
-      },
-      {
-        "date": "2026-11-13",
-        "garmin_id": 25067882484,
-        "name": "Corsa",
-        "km": 5.31
-      },
-      {
-        "date": "2026-11-12",
-        "garmin_id": 25056767300,
-        "name": "12 km con 8 km a ritmo maratona",
-        "km": 9.1
-      },
-      {
-        "date": "2026-11-07",
-        "garmin_id": 25001657467,
-        "name": "Corsa",
-        "km": 6.08
-      },
-      {
-        "date": "2026-11-03",
-        "garmin_id": 24956268690,
-        "name": "3 x 2 km a ritmo maratona",
-        "km": 14.09
-      },
-      {
-        "date": "2026-11-02",
-        "garmin_id": 24943947957,
-        "name": "Lungo progressivo specifico 24 k",
-        "km": 24.19
-      },
-      {
-        "date": "2026-10-31",
-        "garmin_id": 24920394688,
-        "name": "Corsa",
-        "km": 10.0
-      },
-      {
-        "date": "2026-10-29",
-        "garmin_id": 24897081687,
-        "name": "Corsa",
-        "km": 11.53
-      },
-      {
-        "date": "2026-10-28",
-        "garmin_id": 24880961202,
-        "name": "4 x 2 km",
-        "km": 15.14
-      },
-      {
-        "date": "2026-10-25",
-        "garmin_id": 24850844912,
-        "name": "Lungo 28 km con 2 x 6 km a ritmo",
-        "km": 28.01
-      },
-      {
-        "date": "2026-10-22",
-        "garmin_id": 24817765956,
-        "name": "Progressivo marathon-support 14",
-        "km": 14.18
-      },
-      {
-        "date": "2026-10-21",
-        "garmin_id": 24803715818,
-        "name": "Corsa",
-        "km": 9.12
-      },
-      {
-        "date": "2026-10-19",
-        "garmin_id": 24783327644,
-        "name": "Corsa",
-        "km": 32.15
-      },
-      {
-        "date": "2026-10-17",
-        "garmin_id": 24752022124,
-        "name": "Corsa",
-        "km": 7.64
-      },
-      {
-        "date": "2026-10-13",
-        "garmin_id": 24712918953,
-        "name": "5 x 1600 m",
-        "km": 15.15
-      },
-      {
-        "date": "2026-10-10",
-        "garmin_id": 24675598305,
-        "name": "Lungo 30 km con 12 km a ritmo ma",
-        "km": 30.09
-      },
-      {
-        "date": "2026-10-07",
-        "garmin_id": 24637709036,
-        "name": "Test 10 km",
-        "km": 15.01
-      },
-      {
-        "date": "2026-10-04",
-        "garmin_id": 24607360254,
-        "name": "Corsa",
-        "km": 30.01
-      },
-      {
-        "date": "2026-10-01",
-        "garmin_id": 24570601731,
-        "name": "Progressivo 12 km",
-        "km": 12.11
-      },
-      {
-        "date": "2026-09-27",
-        "garmin_id": 24522050480,
-        "name": "Lungo variato aerobico 25 km",
-        "km": 25.01
-      },
-      {
-        "date": "2026-09-24",
-        "garmin_id": 24485346119,
-        "name": "5 x 1 km",
-        "km": 13.0
-      },
-      {
-        "date": "2026-09-20",
-        "garmin_id": 24429907090,
-        "name": "Lungo progressivo 28 km",
-        "km": 29.51
-      },
-      {
-        "date": "2026-09-19",
-        "garmin_id": 24415917137,
-        "name": "Corsa",
-        "km": 8.16
-      },
-      {
-        "date": "2026-09-18",
-        "garmin_id": 24405522209,
-        "name": "14 km con 8 km a ritmo maratona",
-        "km": 14.13
-      },
-      {
-        "date": "2026-09-15",
-        "garmin_id": 24369680564,
-        "name": "Fartlek lungo 12 km",
-        "km": 14.0
-      },
-      {
-        "date": "2026-09-12",
-        "garmin_id": 24330630307,
-        "name": "Lungo progressivo 25 km",
-        "km": 25.0
-      },
-      {
-        "date": "2026-09-10",
-        "garmin_id": 24313336441,
-        "name": "Progressivo aerobico 12 km",
-        "km": 14.65
-      },
-      {
-        "date": "2026-09-09",
-        "garmin_id": 24300233696,
-        "name": "Corsa facile 10 km",
-        "km": 10.01
-      },
-      {
-        "date": "2026-09-08",
-        "garmin_id": 24280314444,
-        "name": "8 x 800 m",
-        "km": 14.61
-      },
-      {
-        "date": "2026-09-06",
-        "garmin_id": 24263627785,
-        "name": "Lungo progressivo 22 km",
-        "km": 22.0
-      },
-      {
-        "date": "2026-09-03",
-        "garmin_id": 24226960302,
-        "name": "14 km con 8 km a 4:35–4:40",
-        "km": 14.15
-      },
-      {
-        "date": "2026-08-31",
-        "garmin_id": 24185055953,
-        "name": "Corsa",
-        "km": 10.82
-      },
-      {
-        "date": "2026-08-25",
-        "garmin_id": 24106168980,
-        "name": "Corsa",
-        "km": 10.19
-      },
-      {
-        "date": "2026-08-21",
-        "garmin_id": 24064827199,
-        "name": "Corsa",
-        "km": 18.11
-      },
-      {
-        "date": "2026-08-20",
-        "garmin_id": 24052413516,
-        "name": "Corsa",
-        "km": 9.01
-      },
-      {
-        "date": "2026-08-19",
-        "garmin_id": 24032984347,
-        "name": "5 x 1km",
-        "km": 10.94
-      },
-      {
-        "date": "2026-08-18",
-        "garmin_id": 24025848926,
-        "name": "Corsa",
-        "km": 10.01
-      },
-      {
-        "date": "2026-08-09",
-        "garmin_id": 23908403533,
-        "name": "Corsa",
-        "km": 13.88
-      },
-      {
-        "date": "2026-08-05",
-        "garmin_id": 23858767462,
-        "name": "Corsa",
-        "km": 5.5
-      },
-      {
-        "date": "2026-08-03",
-        "garmin_id": 23830384650,
-        "name": "Corsa",
-        "km": 13.55
-      },
-      {
-        "date": "2026-08-01",
-        "garmin_id": 23809705404,
-        "name": "Corsa",
-        "km": 7.09
-      },
-      {
-        "date": "2026-07-21",
-        "garmin_id": 23682308183,
-        "name": "5 x 1200",
-        "km": 11.95
-      },
-      {
-        "date": "2026-07-19",
-        "garmin_id": 23658409523,
-        "name": "Corsa",
-        "km": 26.01
-      },
-      {
-        "date": "2026-07-16",
-        "garmin_id": 23622852566,
-        "name": "steady 15km",
-        "km": 15.0
-      },
-      {
-        "date": "2026-07-14",
-        "garmin_id": 23590252613,
-        "name": "3 x 10' soglia",
-        "km": 13.02
-      },
-      {
-        "date": "2026-07-09",
-        "garmin_id": 23532319820,
-        "name": "16km con 10km @ 4:35-4:40/km",
-        "km": 16.09
-      },
-      {
-        "date": "2026-07-07",
-        "garmin_id": 23507055302,
-        "name": "6 x 1km",
-        "km": 12.18
-      },
-      {
-        "date": "2026-07-05",
-        "garmin_id": 23485085064,
-        "name": "Corsa",
-        "km": 24.01
-      },
-      {
-        "date": "2026-07-02",
-        "garmin_id": 23450429023,
-        "name": "medio aerobico 15km",
-        "km": 15.0
-      },
-      {
-        "date": "2026-07-01",
-        "garmin_id": 23438993947,
-        "name": "Corsa",
-        "km": 12.01
-      },
-      {
-        "date": "2026-06-30",
-        "garmin_id": 23428667459,
-        "name": "tempo continuo 30'",
-        "km": 11.36
-      },
-      {
-        "date": "2026-06-26",
-        "garmin_id": 23388224816,
-        "name": "steady 14km",
-        "km": 14.01
-      },
-      {
-        "date": "2026-06-23",
-        "garmin_id": 23347993887,
-        "name": "4 x 2km",
-        "km": 13.48
-      },
-      {
-        "date": "2026-06-21",
-        "garmin_id": 23332852626,
-        "name": "Corsa",
-        "km": 19.21
-      },
-      {
-        "date": "2026-06-18",
-        "garmin_id": 23299150853,
-        "name": "test 5km",
-        "km": 10.01
       }
     ],
     "status": "active"
