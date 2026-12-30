@@ -539,6 +539,11 @@ html[data-dir="back"]::view-transition-new(root){animation-name:vt-in-back;}
 .wr-dl:hover{background:var(--fill);}
 .wr-dl svg{width:20px;height:20px;}
 .wr-dl[disabled]{opacity:.35;cursor:default;}
+.wr-ready{position:absolute;left:16px;right:16px;bottom:20px;max-width:448px;margin:0 auto;padding:16px;border-radius:20px;background:#fff;box-shadow:0 6px 30px rgba(0,0,0,.2);text-align:center;}
+.wr-ready b{font-size:16px;font-weight:600;}
+.wr-ready div{display:flex;gap:10px;margin-top:12px;}
+.wr-ready button{flex:1;padding:13px;border:none;border-radius:13px;background:var(--fill);color:var(--brand);font-family:var(--font);font-size:15px;font-weight:600;cursor:pointer;}
+.wr-ready button.main{background:var(--brand);color:#fff;}
 .wr-hint.busy{color:var(--brand);visibility:visible!important;}
 /* copia fuori schermo da cui si ricavano i fotogrammi del video (9:16) */
 .wr-export{position:fixed;left:-10000px;top:0;width:432px;height:768px;background:#fff;overflow:hidden;}
@@ -2522,6 +2527,7 @@ function closeWrapped(){
 }
 function wrKey(e){if(e.key==='Escape')closeWrapped();else if(e.key==='ArrowRight'||e.key===' ')wrGo(1);else if(e.key==='ArrowLeft')wrGo(-1);}
 function wrGo(d){
+  document.querySelector('#wr .wr-ready')?.remove(); // un tocco sul recap chiude i pulsanti del video
   const i=WR.i+d;
   if(i>=WR.n){closeWrapped();return;}
   if(i<0)return;
@@ -2624,7 +2630,7 @@ function wrDrawFrame(ctx,slides,t,hold,fade){
 const WR_FPS=30,WR_HOLD=2,WR_FADE=.7;
 const wrTotal=n=>n*(WR_HOLD+WR_FADE)-WR_FADE+1.5; // il riepilogo resta un po' di piu'
 async function wrEncodeMp4(imgs,progress){
-  if(!window.Mp4Muxer)await loadScript('https://cdn.jsdelivr.net/npm/mp4-muxer@5.2.2/build/mp4-muxer.min.js');
+  if(!window.Mp4Muxer)await loadScript('https://cdn.jsdelivr.net/npm/mp4-muxer@5.2.2/build/mp4-muxer.js');
   const base={width:WR_VW,height:WR_VH,bitrate:6e6,framerate:WR_FPS};
   let config=null;
   for(const codec of ['avc1.640028','avc1.4d0028','avc1.42e028','avc1.640033']){
@@ -2669,6 +2675,24 @@ async function wrRecordRealtime(imgs,type,progress){
   const ext=type.startsWith('video/mp4')?'mp4':'webm';
   return new File(chunks,`dura-${WR.year}.${ext}`,{type:type.split(';')[0]});
 }
+function wrSaveFile(file){
+  const a=document.createElement('a');a.href=URL.createObjectURL(file);a.download=file.name;
+  document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60e3);
+}
+function wrVideoReady(file){
+  const wr=document.getElementById('wr');
+  wr.querySelector('.wr-ready')?.remove();
+  const canShare=!!(navigator.canShare&&navigator.canShare({files:[file]}));
+  const box=document.createElement('div');box.className='wr-ready';
+  box.innerHTML=`<b>Video pronto</b><div><button id="wr-save">Salva</button>${canShare?'<button id="wr-share" class="main">Condividi</button>':''}</div>`;
+  box.addEventListener('click',e=>e.stopPropagation());
+  box.querySelector('#wr-save').onclick=()=>wrSaveFile(file);
+  if(canShare)box.querySelector('#wr-share').onclick=async()=>{
+    try{await navigator.share({files:[file]});}
+    catch(e){if(e.name!=='AbortError'){console.warn('Condivisione:',e);wrSaveFile(file);}}
+  };
+  wr.appendChild(box);
+}
 let _wrRecording=false;
 async function downloadWrappedVideo(){
   if(_wrRecording)return;
@@ -2676,6 +2700,7 @@ async function downloadWrappedVideo(){
   const say=t=>{hint.textContent=t;hint.classList.add('busy');hint.style.visibility='visible';};
   const type=wrVideoType();
   if(!window.VideoEncoder&&!type){say('Questo browser non può creare video');return;}
+  document.querySelector('#wr .wr-ready')?.remove();
   _wrRecording=true;btn.disabled=true;
   try{
     say('Preparo il video…');
@@ -2686,20 +2711,16 @@ async function downloadWrappedVideo(){
       if(!type)throw new Error('Nessun formato video');
       file=await wrRecordRealtime(imgs,type,progress);
     }
-    // sul telefono: condividi (Salva video, Instagram...); altrimenti download
-    if(matchMedia('(pointer:coarse)').matches&&navigator.canShare&&navigator.canShare({files:[file]})){
-      try{await navigator.share({files:[file],title:`Dura ${WR.year}`});}catch(e){if(e.name!=='AbortError')throw e;}
-    }else{
-      const a=document.createElement('a');a.href=URL.createObjectURL(file);a.download=file.name;
-      document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60e3);
-    }
+    // Android apre "Condividi" solo subito dopo un tocco, e qui ne e' passato di
+    // tempo: il video si tiene pronto e si aspetta che si prema un pulsante.
+    wrVideoReady(file);
     say('Video pronto');
   }catch(e){
     console.error('Video Wrapped:',e);
-    say('Video non riuscito, riprova');
+    say('Video non riuscito: '+(e.message||e.name));
   }finally{
     _wrRecording=false;btn.disabled=false;
-    setTimeout(()=>{hint.classList.remove('busy');hint.textContent='Tocca per andare avanti';hint.style.visibility=WR.i===0?'visible':'hidden';},2500);
+    setTimeout(()=>{hint.classList.remove('busy');hint.textContent='Tocca per andare avanti';hint.style.visibility=WR.i===0?'visible':'hidden';},6000);
   }
 }
 function renderWrappedEntry(){
