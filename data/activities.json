@@ -1,5 +1,5 @@
 {
-  "last_updated": "2027-01-01T07:37:32Z",
+  "last_updated": "2027-01-01T15:52:10Z",
   "activities": [
     {
       "garmin_id": 25549138832,
@@ -44225,6 +44225,19 @@
     }
   ],
   "other_activities": [
+    {
+      "garmin_id": 25578085572,
+      "date": "2027-01-01",
+      "type": "resort_skiing",
+      "distance_m": 39641,
+      "distance_km": 39.64,
+      "duration_s": 9750,
+      "avg_hr": 111,
+      "max_hr": 175,
+      "calories": 1265.0,
+      "elevation_gain": 0,
+      "fetched_at": "2027-01-01T15:52:05Z"
+    },
     {
       "garmin_id": 25568616607,
       "date": "2026-12-31",
